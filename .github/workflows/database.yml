@@ -1,0 +1,123 @@
+name: Collect and publish roads
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Recheck all agency feeds early
+        type: boolean
+        default: false
+  schedule:
+    - cron: '37 9 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: school-roads-production
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == '1tsbryann/gmo-school-zones' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    outputs:
+      changed: ${{ steps.build.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Offline regression tests including outages and interrupted publication
+        run: python3.12 -m unittest discover -s tests -v
+      - name: Check release history and verify the previous state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3.12 src/platform_release.py restore
+      - name: Install pinned regional reader
+        run: |
+          python3.12 -m venv build/venv
+          build/venv/bin/python -m pip install --no-deps --require-hashes --only-binary=:all: --disable-pip-version-check -r requirements-geo.txt
+      - id: build
+        name: Check due feeds and build only changed editions
+        env:
+          FORCE_CHECKS: ${{ inputs.full }}
+        run: |
+          options=()
+          if test -f build/previous.json.gz; then options+=(--previous build/previous.json.gz); fi
+          if test "$FORCE_CHECKS" = true; then options+=(--force); fi
+          build/venv/bin/python src/build.py "${options[@]}" --out build/candidate.json.gz
+      - name: Transfer the reviewed candidate without credentials or upstream downloads
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pending-zones
+          path: build/candidate.json.gz
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  release:
+    needs: collect
+    if: needs.collect.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: publication
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pending-zones
+          path: build
+      - name: Independently verify prior publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3.12 src/platform_release.py restore
+      - name: Validate and sign on a clean runner
+        env:
+          GMO_ZONES_SIGNER: ${{ secrets.GMO_ZONES_SIGNER }}
+        run: |
+          options=()
+          if test -d build/prior; then options+=(--prior build/prior); fi
+          python3.12 src/release.py sign dist --candidate build/candidate.json.gz "${options[@]}"
+      - name: Stage an immutable release and compare every uploaded byte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3.12 src/platform_release.py publish
+  coverage:
+    needs: [collect, release]
+    if: always() && needs.collect.result == 'success' && (needs.release.result == 'success' || needs.release.result == 'skipped')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify anonymous downloads and record actual coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3.12 src/platform_release.py pages
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: build/dashboard
+          retention-days: 1
+  dashboard:
+    needs: coverage
+    if: always() && needs.coverage.result == 'success'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - name: Deploy public coverage and source health
+        id: site
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
