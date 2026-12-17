@@ -19,6 +19,13 @@ class Changed(ValueError):
     pass
 
 
+class ServiceError(ValueError):
+    def __init__(self, code):
+        # Keep responses, request parameters and arbitrary provider text out of diagnostics.
+        self.code = code if type(code) is int and 100 <= code < 1000 else 0
+        super().__init__("service error")
+
+
 class HTTPS(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         u = urllib.parse.urlsplit(newurl)
@@ -78,9 +85,23 @@ def get(url, params=None, limit=20 * MIB, delay=0.65):
 
 
 def request(url, **params):
-    data = json.loads(get(url, {**params, "f": "json"}))
-    check(isinstance(data, dict) and "error" not in data, "upstream service error")
-    return data
+    for attempt in range(3):
+        # Leave space between ArcGIS service requests, including requests for adjacent pages.
+        data = json.loads(get(url, {**params, "f": "json"}, delay=2.0))
+        check(isinstance(data, dict), "invalid service response")
+        if "error" not in data:
+            return data
+        msg = data["error"] if isinstance(data["error"], dict) else {}
+        code = msg.get("code")
+        # Some public layers report a transient Invalid URL while the item is republished.
+        # Wait before another read. Stop on access or rate restrictions.
+        transient = code in (408, 500, 502, 503, 504) or (
+            code == 400 and msg.get("message") == "Invalid URL"
+        )
+        if attempt == 2 or not transient or "retryAfter" in msg:
+            raise ServiceError(code)
+        time.sleep((15, 45)[attempt])
+    raise ServiceError(0)
 
 
 def signature(metadata, names):
@@ -241,6 +262,8 @@ def inspect_feed(spec, prior, today, fetch=request):
 
 
 def problem(exc):
+    if isinstance(exc, ServiceError):
+        return "service error " + str(exc.code) if exc.code else "service error"
     if isinstance(exc, Changed):
         return "schema change"
     if isinstance(exc, urllib.error.HTTPError):

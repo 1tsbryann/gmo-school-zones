@@ -141,3 +141,58 @@ class ContextChanges(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             wire.data_body({**new, "format": 7})
+
+
+class PublishedServices(unittest.TestCase):
+    def test_transient_public_error_recovers(self):
+        from unittest.mock import patch
+
+        import collect
+
+        failure = b'{"error":{"code":400,"message":"Invalid URL"}}'
+        with (
+            patch.object(collect, "get", side_effect=[failure, failure, b'{"count":1}']) as get,
+            patch.object(collect.time, "sleep") as sleep,
+        ):
+            self.assertEqual(collect.request("https://example.invalid", where="1=1")["count"], 1)
+            self.assertEqual(get.call_count, 3)
+            self.assertEqual([x.args[0] for x in sleep.mock_calls], [15, 45])
+
+    def test_never_retry_access_controls_or_leak_responses(self):
+        from unittest.mock import patch
+
+        import collect
+        import common
+
+        for code in (400, 401, 403, 429, 498, 499):
+            data = common.canonical({"error": {"code": code, "message": "private field"}})
+            with (
+                patch.object(collect, "get", return_value=data) as get,
+                patch.object(collect.time, "sleep") as sleep,
+            ):
+                with self.assertRaises(collect.ServiceError) as err:
+                    collect.request("https://example.invalid")
+                self.assertEqual(collect.problem(err.exception), "service error " + str(code))
+                self.assertNotIn("private", str(err.exception))
+                self.assertEqual(get.call_count, 1)
+                self.assertFalse(sleep.called)
+
+    def test_two_county_beacon_interiors(self):
+        import common
+
+        rows = common.load(common.ROOT / "config/reviews/bc-zones.json.gz")
+        for prefix, length in [("fl-bc-433a8ea3-", 161.6), ("fl-bc-d5bf0386-", 149.5)]:
+            (road,) = (row for row in rows if row["id"].startswith(prefix))
+            self.assertEqual(
+                (road["mph"], road["activation"], road["direction"]), (15, "flashing", "both")
+            )
+            self.assertNotIn("rule", road)
+            evidence = road["speed_evidence"]
+            self.assertEqual(len({k for f, k, d in evidence if f == "beacons"}), 2)
+            self.assertGreaterEqual(len({k for f, k, d in evidence if f == "bc-crosscheck"}), 2)
+            metres = common.metres(road["line"])
+            inner = sum((y - x) / 1000000 for x, y in road["verified"])
+            self.assertAlmostEqual(inner * metres, length, delta=1.5)
+            for x, y in road["verified"]:
+                self.assertGreater(x * metres / 1e6, 21)
+                self.assertGreater((1 - y / 1e6) * metres, 21)

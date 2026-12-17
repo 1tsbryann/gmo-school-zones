@@ -98,6 +98,58 @@
     },
     "where": "1=1"
   },
+  "bc-crosscheck": {
+    "endpoint": "https://bcgishub.broward.org/server/rest/services/GeoHubDownloads/Broward_County_Streets/FeatureServer/0",
+    "every": 8,
+    "include": [
+      "PERMID",
+      "STREETNAME",
+      "L_CITY",
+      "R_CITY",
+      "ALIAS"
+    ],
+    "key": "GLOBALID",
+    "label": "Broward selected directional street checks",
+    "layout": "f7b2068b283ad0322f4413438b4cb4285cf790907f60c2f809f49ac0fd7d0fce",
+    "maximum": 450,
+    "minimum": 12,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ALIAS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GLOBALID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "L_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "PERMID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "R_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETNAME": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "PERMID IN (10321,12027,12802,13186,13189,13190,14534,14535,14549,16435,16446,31860,3428,3534,3545,3608,3628,3636,3637,37997,38020,42663,42664,42667,42668,42669,42671,42709,4331,4341,47511,53314,55829,60445,60446,60447,62132,70262,70268,70272,71575,76002,76009,76718,76719)"
+  },
   "bcfaces": {
     "endpoint": "https://bcgishub.broward.org/hosting/rest/services/Hosted/SchoolCollection_View_Layer/FeatureServer/0",
     "every": 7,
@@ -164,13 +216,19 @@
   "beacons": {
     "endpoint": "https://bcgishub.broward.org/eng/rest/services/TED/School_Beacons/FeatureServer/0",
     "every": 6,
+    "guard_field": "ZONE_1",
     "include": [
       "STREET_NAM",
       "CITY",
       "TRAVEL_DIR",
       "TYPE_1",
-      "ZONE_",
-      "ASSOC_SCHO"
+      "ZONE_1",
+      "ASSOC_SCHO",
+      "TIME_ON",
+      "TIME_OFF",
+      "OPERATION_DATE",
+      "STATE_ROAD",
+      "SIGN_ZONE"
     ],
     "key": "OBJECTID",
     "label": "Broward directional beacons",
@@ -192,8 +250,28 @@
           "esriFieldTypeOID",
           ""
         ],
+        "OPERATION_DATE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SIGN_ZONE": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "STATE_ROAD": [
+          "esriFieldTypeString",
+          ""
+        ],
         "STREET_NAM": [
           "esriFieldTypeString",
+          ""
+        ],
+        "TIME_OFF": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "TIME_ON": [
+          "esriFieldTypeDate",
           ""
         ],
         "TRAVEL_DIR": [
@@ -204,8 +282,8 @@
           "esriFieldTypeString",
           ""
         ],
-        "ZONE_": [
-          "esriFieldTypeString",
+        "ZONE_1": [
+          "esriFieldTypeSmallInteger",
           ""
         ]
       },
