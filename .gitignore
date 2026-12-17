@@ -1,0 +1,14 @@
+/build/
+/cache/
+/work/
+/dist/
+/.venv/
+*.apk
+*.jks
+*.p12
+*.pem
+*.key
+*.keystore
+.env*
+__pycache__/
+*.pyc
