@@ -1,0 +1,227 @@
+"""Read-only, paged collection. Only the reviewed public field projection is fetched."""
+
+import json
+import ssl
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from common import MIB, PROJECT, canonical, check, e7, sha, whole
+
+HOSTS = {}
+
+
+class Changed(ValueError):
+    pass
+
+
+class HTTPS(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        u = urllib.parse.urlsplit(newurl)
+        old = urllib.parse.urlsplit(req.full_url)
+        allowed = {old.hostname}
+        if old.hostname == "github.com":
+            allowed.update({"release-assets.githubusercontent.com", "objects.githubusercontent.com"})
+        check(
+            u.scheme == "https" and u.hostname in allowed and not u.username and u.port in (None, 443),
+            "unexpected origin",
+        )
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def get(url, params=None, limit=20 * MIB, delay=0.65):
+    u = urllib.parse.urlsplit(url)
+    check(
+        u.scheme == "https" and u.hostname and not u.username and u.port in (None, 443),
+        "expected HTTPS",
+    )
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": f"GMO-school-roads/1 (+https://github.com/{PROJECT})",
+            "Accept-Encoding": "identity",
+        },
+    )
+    opener = urllib.request.build_opener(HTTPS())
+    for attempt in range(3):
+        time.sleep(max(0, HOSTS.get(u.hostname, 0) + delay - time.monotonic()))
+        try:
+            with opener.open(req, timeout=35) as response:
+                check(response.status == 200, "partial HTTP response")
+                raw = response.read(limit + 1)
+                size = response.headers.get("Content-Length")
+                check(
+                    0 < len(raw) <= limit and (not size or int(size) == len(raw)),
+                    "download length mismatch",
+                )
+                return raw
+        except urllib.error.HTTPError as err:
+            # Respect a server's stop or Retry-After signal. Try again on the next scheduled pass.
+            if (
+                err.code not in (408, 500, 502, 503, 504)
+                or err.headers.get("Retry-After")
+                or attempt == 2
+            ):
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == 2:
+                raise
+        finally:
+            HOSTS[u.hostname] = time.monotonic()
+        time.sleep(2 ** (attempt + 1))
+
+
+def request(url, **params):
+    data = json.loads(get(url, {**params, "f": "json"}))
+    check(isinstance(data, dict) and "error" not in data, "upstream service error")
+    return data
+
+
+def signature(metadata, names):
+    """Domain changes can reverse coded meaning even when names/types stay identical."""
+    indexed = {f["name"]: f for f in metadata["fields"]}
+    if not set(names).issubset(indexed):
+        raise Changed("field removed")
+    result = {}
+    for name in sorted(names):
+        f = indexed[name]
+        result[name] = [f["type"], sha(canonical(f.get("domain"))) if f.get("domain") else ""]
+    return {
+        "geometry": metadata["geometryType"],
+        "fields": result,
+        "subtypes": sha(canonical(metadata.get("types") or [])),
+    }
+
+
+def identity(value):
+    if type(value) is float and value.is_integer():
+        value = int(value)
+    check(type(value) in (int, str), "invalid observation key")
+    ident = str(value).strip().lower().strip("{}")
+    check(ident and len(ident) <= 128, "empty observation key")
+    return ident
+
+
+def normalized(feature, spec):
+    attrs = feature["attributes"]
+    info = {k: attrs[k] for k in sorted(spec["include"])}
+    geom = feature.get("geometry")
+    points = []
+    if geom:
+        if spec["signature"]["geometry"] == "esriGeometryPoint":
+            points = [[e7(geom["x"], geom["y"])]]
+        elif spec["signature"]["geometry"] == "esriGeometryMultipoint":
+            points = [[e7(pt[0], pt[1]) for pt in geom["points"]]]
+        else:
+            check("paths" in geom, "unexpected shape")
+            for path in geom["paths"]:
+                points.append([e7(pt[0], pt[1]) for pt in path])
+    check(sum(map(len, points)) < 100000, "observation size")
+    return identity(attrs[spec["key"]]), {"fields": info, "paths": points}
+
+
+def query(spec, fetch=request):
+    """A failing count, duplicate ID, changed schema or truncated page invalidates the feed."""
+    url = spec["endpoint"]
+    meta = fetch(url)
+    fields = sorted(set(spec["include"] + [spec["oid"], spec["key"]]))
+    if signature(meta, fields) != spec["signature"]:
+        raise Changed("schema changed")
+    url += "/query"
+    where = spec.get("where", "1=1")
+    size = min(1000, int(meta["maxRecordCount"]))
+    check(size > 0, "unavailable service")
+
+    def count():
+        return whole(
+            fetch(url, where=where, returnCountOnly="true")["count"], spec["minimum"], spec["maximum"]
+        )
+
+    total = count()
+    result, last_oid, offset = {}, -1, 0
+    while offset < total:
+        n = min(size, total - offset)
+        ordered = meta.get("advancedQueryCapabilities", {}).get("supportsOrderBy", True)
+        check(ordered or size >= total, "cannot safely page unordered feed")
+        paging = (
+            dict(orderByFields=spec["oid"] + " ASC", resultOffset=offset, resultRecordCount=n)
+            if ordered
+            else {}
+        )
+        page = fetch(
+            url, where=where, returnGeometry="true", outSR=4326, outFields=",".join(fields), **paging
+        )
+        if not ordered:
+            page["features"].sort(key=lambda item: item["attributes"][spec["oid"]])
+        if page.get("spatialReference", {}).get("wkid") != 4326:
+            raise Changed("coordinate system changed")
+        check(len(page["features"]) == n, "incomplete page")
+        for feature in page["features"]:
+            oid = feature["attributes"][spec["oid"]]
+            check(type(oid) is int and oid > last_oid, "page order")
+            last_oid = oid
+            ident, obj = normalized(feature, spec)
+            check(ident not in result, "duplicate observation")
+            result[ident] = obj
+        offset += n
+        check(not page.get("exceededTransferLimit") or offset < total, "unread final page")
+    check(count() == total == len(result), "unstable count")
+    return result, sha(canonical(sorted([f["name"], f["type"]] for f in meta["fields"])))
+
+
+def fingerprint(observation):
+    return sha(canonical(observation))
+
+
+def inspect_feed(spec, prior, today, fetch=request):
+    records, layout = query(spec, fetch)
+    n = len(records)
+    if prior.get("count"):
+        check(0.8 <= n / prior["count"] <= 1.3, "abrupt inventory change")
+    hits = {k: fingerprint(v) for k, v in records.items()}
+    return records, dict(
+        success=today,
+        checked=today,
+        count=n,
+        digest=sha(canonical(hits)),
+        layout=layout,
+        extra_schema=layout != spec["layout"],
+    )
+
+
+def problem(exc):
+    if isinstance(exc, Changed):
+        return "schema change"
+    if isinstance(exc, urllib.error.HTTPError):
+        return "HTTP " + str(exc.code)
+    if isinstance(exc, (TimeoutError, ConnectionError, urllib.error.URLError, ssl.SSLError)):
+        return "connection failure"
+    return "invalid response"
+
+
+def discover(fetch=request):
+    """Surface possible agency services only. A catalog match never activates an adapter."""
+    hits = {}
+    for expr in [
+        '"school zones" AND (Florida OR Broward OR Miami OR Palm OR Jacksonville)',
+        '"school speed" OR "school beacons" OR "school flashers"',
+        '"school zones" AND (street OR transportation OR speed)',
+    ]:
+        doc = fetch(
+            "https://www.arcgis.com/sharing/rest/search",
+            q=f'({expr}) AND type:"Feature Service" AND access:public',
+            num=50,
+            start=1,
+            sortField="modified",
+            sortOrder="desc",
+        )
+        for row in doc["results"]:
+            item = row["id"]
+            if len(item) == 32 and all(c in "0123456789abcdef" for c in item):
+                # Store only public catalog IDs and change dates, no publisher profiles.
+                hits[item] = int(row["modified"])
+    check(hits, "empty discovery")
+    return hits

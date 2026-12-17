@@ -1,0 +1,824 @@
+{
+  "ak": {
+    "endpoint": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/arcgis/rest/services/School_Zones_AKDOT/FeatureServer/0",
+    "every": 14,
+    "include": [
+      "ROUTENAME",
+      "ROUTEID",
+      "DIRECTION",
+      "CONDITION"
+    ],
+    "key": "ID_SCHOOLZONE",
+    "label": "Alaska DOT&PF school zone inventory",
+    "layout": "6e076a01682349744b3baf32b7958d17dd7323e9cf2762e3bb1726528ca07eb5",
+    "maximum": 1100,
+    "minimum": 300,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "CONDITION": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "DIRECTION": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ID_SCHOOLZONE": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ROUTEID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ROUTENAME": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "austin": {
+    "endpoint": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/School_Zones/FeatureServer/0",
+    "every": 10,
+    "include": [
+      "STREET_NAME",
+      "ZONE",
+      "QC",
+      "BEGINNING",
+      "END_"
+    ],
+    "key": "SCHOOL_ZONE_ID",
+    "label": "Austin reviewed school streets",
+    "layout": "a77d6cd8d6fc7971c8c727ea9f506da1f7a51aecf84f9ee1a15b61d45a5469b4",
+    "maximum": 740,
+    "minimum": 240,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BEGINNING": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "END_": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "QC": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SCHOOL_ZONE_ID": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "STREET_NAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ZONE": [
+          "esriFieldTypeDouble",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "bcfaces": {
+    "endpoint": "https://bcgishub.broward.org/hosting/rest/services/Hosted/SchoolCollection_View_Layer/FeatureServer/0",
+    "every": 7,
+    "include": [
+      "assembly_condition",
+      "globalid",
+      "_date",
+      "direction_of_travel",
+      "primary_sign",
+      "supplementary_sign_",
+      "supplementary_sign_2",
+      "supplementary_sign_3"
+    ],
+    "key": "objectid",
+    "label": "Broward sign assemblies",
+    "layout": "57cdc83608e82502e21dc19d496b6482f2b1dd2cc5353eab23b728d215608e38",
+    "maximum": 5500,
+    "minimum": 2000,
+    "oid": "objectid",
+    "signature": {
+      "fields": {
+        "_date": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "assembly_condition": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "direction_of_travel": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "globalid": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "objectid": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "primary_sign": [
+          "esriFieldTypeString",
+          "c90825916ade81bd3b3ff75ed6c6d7a4c0721b49496e51d572103c7bbf5b3f2c"
+        ],
+        "supplementary_sign_": [
+          "esriFieldTypeString",
+          "e85f0a1d41dca13b248af30c5aa1c0383bd7391de51e786287a410dabb9e2c2c"
+        ],
+        "supplementary_sign_2": [
+          "esriFieldTypeString",
+          "03e67bfc8d598ce4b9bc9d4c51eb40b8b7f97c32eb32b440bf022229803812ef"
+        ],
+        "supplementary_sign_3": [
+          "esriFieldTypeString",
+          "7dbc7f4073d07109416b09ddce2b0a54e11eab4cc3d7b06edda680fa0fe3b179"
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "beacons": {
+    "endpoint": "https://bcgishub.broward.org/eng/rest/services/TED/School_Beacons/FeatureServer/0",
+    "every": 6,
+    "include": [
+      "STREET_NAM",
+      "CITY",
+      "TRAVEL_DIR",
+      "TYPE_1",
+      "ZONE_",
+      "ASSOC_SCHO"
+    ],
+    "key": "OBJECTID",
+    "label": "Broward directional beacons",
+    "layout": "189bb61f4e2aae6ea6f4a175da02d5a7a1f7d177ff5a7dc7cdc98c5be17bdb9e",
+    "maximum": 2200,
+    "minimum": 700,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ASSOC_SCHO": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "STREET_NAM": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "TRAVEL_DIR": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "TYPE_1": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ZONE_": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "broward": {
+    "endpoint": "https://bcgishub.broward.org/eng/rest/services/TED/SchoolZoneStreets/FeatureServer/0",
+    "every": 5,
+    "include": [
+      "STREETNAME",
+      "CITY",
+      "ZONE",
+      "SPEED_LIMIT",
+      "INDICATION_",
+      "JURISDICTION",
+      "ACTIVATION",
+      "SDS",
+      "ASSOCIATED_SCHOOL"
+    ],
+    "key": "GLOBALID",
+    "label": "Broward school streets",
+    "layout": "f21e2330aca60cb35653883f87a192fb18b3e36f991b1233a5ce520f3f8c9c8b",
+    "maximum": 1400,
+    "minimum": 500,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ACTIVATION": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ASSOCIATED_SCHOOL": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GLOBALID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "INDICATION_": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "JURISDICTION": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "SDS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SPEED_LIMIT": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ZONE": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "ct": {
+    "endpoint": "https://services1.arcgis.com/FCaUeJ5SOVtImake/arcgis/rest/services/CTDOT_Office_of_the_State_Traffic_Administration_OSTA1/FeatureServer/1",
+    "every": 10,
+    "include": [
+      "RoadName",
+      "Direction",
+      "SpeedLimit",
+      "SectionFromTown",
+      "SectionToTown",
+      "SectionFromLocation",
+      "SectionToLocation",
+      "ApprovedDate",
+      "SegmentTownName",
+      "SegmentLength",
+      "RouteID",
+      "OverlapStatus",
+      "Comments",
+      "ServiceMemo"
+    ],
+    "key": "GlobalID",
+    "label": "CTDOT OSTA school speed approvals",
+    "layout": "f42b0f95553b55cbb199131899e95742d9187785c88881b91ccd169bf7d65824",
+    "maximum": 720,
+    "minimum": 180,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ApprovedDate": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "Comments": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Direction": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GlobalID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "OverlapStatus": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RoadName": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RouteID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SectionFromLocation": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SectionFromTown": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SectionToLocation": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SectionToTown": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SegmentLength": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "SegmentTownName": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ServiceMemo": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SpeedLimit": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "12cec2ee4b2b975ac7f1144c7d2e27171e71635562056c393df2c8b27cefb9c8"
+    },
+    "where": "1=1"
+  },
+  "fdot4": {
+    "endpoint": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/OMD_ROADWAY/FeatureServer/1",
+    "every": 10,
+    "include": [
+      "SECTION_",
+      "SRNO",
+      "LOCAL_NAME",
+      "FROM_",
+      "BMP",
+      "TO_",
+      "EMP",
+      "SPEED",
+      "SCHLNAME"
+    ],
+    "key": "GlobalID",
+    "label": "Florida DOT District 4 school zones",
+    "layout": "798739e326a99a7aa189dbdf5e6da30870140a15be6c8769f357c2f9b0721d65",
+    "maximum": 130,
+    "minimum": 35,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BMP": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "EMP": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "FROM_": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GlobalID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "LOCAL_NAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "SCHLNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SECTION_": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SPEED": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SRNO": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "TO_": [
+          "esriFieldTypeDouble",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "fl-duval": {
+    "endpoint": "https://services9.arcgis.com/r24cv1JRnR3HZXVQ/arcgis/rest/services/School_Zones__111_/FeatureServer/76",
+    "every": 10,
+    "include": [
+      "LONGNAME",
+      "GGMID",
+      "STCODE",
+      "STATUS",
+      "CLASS",
+      "CLASSTYPE",
+      "ONEWAY",
+      "F_ZLEV",
+      "T_ZLEV",
+      "School"
+    ],
+    "key": "OBJECTID",
+    "label": "Jacksonville school roads",
+    "layout": "e3efc16e37a0d2c8c35e6b63c9a6cfb275f76f0c17a599bd8e86847b8c40e454",
+    "maximum": 1000,
+    "minimum": 290,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "CLASS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CLASSTYPE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "F_ZLEV": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "GGMID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "LONGNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ONEWAY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STATUS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STCODE": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "School": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "T_ZLEV": [
+          "esriFieldTypeInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "fl-hc": {
+    "endpoint": "https://maps.hillsboroughcounty.org/arcgis/rest/services/MaintStar/MapServiceBaseMap_20150801_Production_1/MapServer/39",
+    "every": 9,
+    "include": [
+      "ASSETTYPE",
+      "UNITID",
+      "STREET_ID",
+      "EXP_DATE",
+      "CONDITION",
+      "NAME"
+    ],
+    "key": "GlobalID",
+    "label": "Hillsborough maintained zones",
+    "layout": "c3983091161bde6221de80ea0d332e3c194d9ea9f47100a1e2993bfc1f7b442d",
+    "maximum": 850,
+    "minimum": 320,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ASSETTYPE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CONDITION": [
+          "esriFieldTypeSmallInteger",
+          "8c6c910b38d4ea7916b4fe9b9ef200dc87dd15b9d53b721b0a4b323b54321c45"
+        ],
+        "EXP_DATE": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "GlobalID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "NAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "STREET_ID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "UNITID": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "fl-pbc": {
+    "endpoint": "https://pbcmaps.pbcgov.org/arcgis/rest/services/OpenData/Transportation_Open_Data/MapServer/5",
+    "every": 8,
+    "include": [
+      "ENG.SIGNAL_DATA.EW_ST",
+      "ENG.SIGNAL_DATA.NS_ST",
+      "ENG.SIGNAL_DATA.DOT_RD",
+      "ENG.SIGNAL_DATA.ACTIVATION",
+      "ENG.SIGNAL_DATA.SIGNAL_STATUS",
+      "ENG.SIGNAL_TYPE_DESC_LOOKUP.SIG_TYP_DESC"
+    ],
+    "key": "ENG.SIGNAL_DATA.INT_NO",
+    "label": "Palm Beach school signals",
+    "layout": "91886f1d28ee0678fa89020798dc0e80517649d2fdbcde3e2d270e7c5ce4edce",
+    "maximum": 550,
+    "minimum": 95,
+    "oid": "ENG.SIGNAL_PTS_MULTI.OBJECTID",
+    "signature": {
+      "fields": {
+        "ENG.SIGNAL_DATA.ACTIVATION": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ENG.SIGNAL_DATA.DOT_RD": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ENG.SIGNAL_DATA.EW_ST": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ENG.SIGNAL_DATA.INT_NO": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "ENG.SIGNAL_DATA.NS_ST": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ENG.SIGNAL_DATA.SIGNAL_STATUS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ENG.SIGNAL_PTS_MULTI.OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ENG.SIGNAL_TYPE_DESC_LOOKUP.SIG_TYP_DESC": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryMultipoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "ENG.SIGNAL_TYPE_DESC_LOOKUP.SIG_TYP_DESC LIKE '%SCHOOL%'"
+  },
+  "fl-stp": {
+    "endpoint": "https://egis.stpete.org/arcgis/rest/services/ServicesTPD/TrafficManagementandData/MapServer/29",
+    "every": 9,
+    "include": [
+      "FULLNAME",
+      "SCHOOLZONE",
+      "STATUS",
+      "DESIGNATEDONEWAY",
+      "ROADTYPE",
+      "RAMPS"
+    ],
+    "key": "GLOBALID",
+    "label": "St. Petersburg street zones",
+    "layout": "9b2900d4ad0495d0083c4635f0ffb5be839d7635737a42e5ce3837cc61d4150f",
+    "maximum": 700,
+    "minimum": 220,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "DESIGNATEDONEWAY": [
+          "esriFieldTypeString",
+          "41dc4b144f2fcce711208c6b7a7fa866b4b820ba2b4901d4bdb8bbc83ff01764"
+        ],
+        "FULLNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GLOBALID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "RAMPS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ROADTYPE": [
+          "esriFieldTypeString",
+          "b37cc30f6454303eab9b60cb015c7b509300661bef44ef9a5d08b6fe83dcd7c2"
+        ],
+        "SCHOOLZONE": [
+          "esriFieldTypeString",
+          "c8bc0a3c571f0ab77104e9725473702c758c87e03295c92a1be5847d800d25c5"
+        ],
+        "STATUS": [
+          "esriFieldTypeString",
+          "cfbf9182b37069b09c8781336cb825b8e7d6fd08770ee46b18184f7aa09eb284"
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "miami": {
+    "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/TrafficSignals_gdb/FeatureServer/0",
+    "every": 5,
+    "include": [
+      "ASSETID",
+      "INTRSECTN",
+      "ASSETTYPE",
+      "CNSTRSTAT"
+    ],
+    "key": "GlobalID",
+    "label": "Miami-Dade school sign inventory",
+    "layout": "63ee488dc9fbcc41e6b69caa4b36dcae3373189a0750d0ffde48bb9af31a508c",
+    "maximum": 2300,
+    "minimum": 800,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ASSETID": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "ASSETTYPE": [
+          "esriFieldTypeSmallInteger",
+          "6517c57c33b3a99756e69ffdd7fdb0cc95047ab9e232357d2897c82fcf3f14b4"
+        ],
+        "CNSTRSTAT": [
+          "esriFieldTypeSmallInteger",
+          "4b458bd463cdf063493c805afa1baffaad0f6e046309a3d8b9ff131dea18b19d"
+        ],
+        "GlobalID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "INTRSECTN": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "ASSETTYPE=2"
+  },
+  "or-pbot": {
+    "endpoint": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/225",
+    "every": 14,
+    "include": [
+      "LocationID",
+      "RoadName",
+      "SchoolZone",
+      "SpeedLimit"
+    ],
+    "key": "TranPlanID",
+    "label": "Portland school blocks",
+    "layout": "c673001581d1cc5c90e2e508b6cb03924e694d0545d0b9c6326f4fd5057459ed",
+    "maximum": 1800,
+    "minimum": 800,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "LocationID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "RoadName": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SchoolZone": [
+          "esriFieldTypeString",
+          "f00ab47778b4fbe2a9ad9f2f94589c30a3050f5b8ad37c66a53d23b25121e625"
+        ],
+        "SpeedLimit": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "TranPlanID": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "SchoolZone='Y'"
+  },
+  "wa-sdot": {
+    "endpoint": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/School_Zones_CDL/FeatureServer/0",
+    "every": 16,
+    "include": [
+      "ZONE_NAME"
+    ],
+    "key": "OBJECTID",
+    "label": "Seattle school zone traces",
+    "layout": "d4818800d26fe12a1176d7c871cdbbf80230dc5474be0c036c2f96021528777d",
+    "maximum": 400,
+    "minimum": 115,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ZONE_NAME": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  }
+}

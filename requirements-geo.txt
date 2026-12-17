@@ -1,0 +1,3 @@
+# Optional regional OSM refresh, Python 3.12 on standard Ubuntu x64 only.
+# The libosmium streaming reader needs no HTTP library. Install with --no-deps.
+osmium==4.3.2 --hash=sha256:604a3145aa755790b91e3eefac7ddbb74d31f188fddbbbb988877cba50e88eb7

@@ -1,0 +1,305 @@
+"""Build a validated unsigned candidate from the last authenticated release."""
+
+import argparse
+import os
+from collections import Counter, defaultdict
+from copy import deepcopy
+from functools import lru_cache
+from pathlib import Path
+
+import collect
+import community
+import county
+import normalize
+import schools
+import wire
+from common import FIPS, REGIONS, ROOT, canonical, check, day, load, save, sha, uid
+
+
+@lru_cache(1)
+def areas():
+    return county.census()
+
+
+def due(status, interval, today):
+    if status.get("error"):
+        return status.get("checked", 0) < today
+    return status.get("success", 0) + interval <= today
+
+
+def next_version(today, previous):
+    last = previous.get("revision", 0)
+    check(today >= previous.get("revision_day", 0), "clock regression")
+    candidate = max(last + 1, today * 1000 + 1)
+    check(candidate < (today + 1) * 1000, "daily edition limit")
+    return candidate
+
+
+def failed(prior, exc, today):
+    # Never paste service responses, URL parameters or error tracebacks into public status.
+    return {**prior, "checked": today, "error": collect.problem(exc)}
+
+
+def agency_inputs(registry, previous, daily, today, force, online, fetch):
+    approvals, markers = normalize.inputs(registry)
+    feeds = load(ROOT / "config/feeds.json")
+    check(set(markers) <= set(feeds), "unknown reference")
+    check(all(s["region"] in REGIONS for s in registry.values()), "unknown region")
+    old_feeds = previous.get("feeds", {})
+    daily["feeds"] = {}
+    by_source = defaultdict(list)
+    for snap in previous.get("regions", {}).values():
+        for road in snap["roads"]:
+            by_source[road["src"]].append(road)
+
+    rows = []
+    for name, spec in sorted(feeds.items()):
+        pins = markers[name]
+        projection = sha(canonical([spec, sorted(pins)]))
+        before = old_feeds.get(name, {})
+        dynamic = [
+            src
+            for src, item in registry.items()
+            if item.get("feed") == name and item["adapter"] == "lines"
+        ]
+        status = before
+        generated = {}
+        required = projection != before.get("projection")
+        if online and (force or required or due(before, spec["every"], today)):
+            print("Checking", name, flush=True)
+            try:
+                obs, info = collect.inspect_feed(spec, before, today, fetch)
+                info["projection"] = projection
+                info["bad"] = normalize.verdicts(obs, pins)
+                info["referenced"] = len({i for i, _ in pins})
+                info["unreviewed"] = len(obs.keys() - {i for i, _ in pins}) if pins else len(obs)
+                for src in dynamic:
+                    result, omitted = normalize.directly_supported(
+                        src, registry[src], obs, today, areas()
+                    )
+                    generated[src] = result
+                    info.update(skipped=omitted, unreviewed=0, generated=len(result))
+                status = info
+            except (
+                ValueError,
+                KeyError,
+                TypeError,
+                OSError,
+                IndexError,
+                OverflowError,
+                UnicodeError,
+                EOFError,
+            ) as exc:
+                status = failed(before, exc, today)
+                print(name, status["error"], "retaining previously accepted evidence", flush=True)
+                generated.clear()
+        elif not before:
+            status = {"checked": today, "error": "offline test", "projection": projection}
+
+        if required and before.get("projection") and status.get("error") and pins:
+            # Never validate a changed dependency list using an earlier successful check.
+            status = {**status, "changed_projection": True}
+        daily["feeds"][name] = status
+        for src in dynamic:
+            if src in generated:
+                chosen = generated[src]
+            elif src in previous.get("sources", {}):
+                chosen = by_source[src]
+            else:
+                chosen = load(ROOT / "config/reviews" / (src + ".json.gz"))
+            previous_tombstones = (
+                previous.get("regions", {}).get(registry[src]["region"], {}).get("retired", [])
+            )
+            locked = set(previous_tombstones) | set(load(ROOT / "config/withdrawals.json"))
+            for r in chosen:
+                if uid(r) in locked and uid(r) not in daily["restore"]:
+                    continue
+                if r["until"] >= today:
+                    rows.append(r)
+
+    audit = Counter()
+    for src in sorted(approvals):
+        meta = registry[src]
+        prior = {uid(r): r for r in by_source[src]}
+        for base in approvals[src]:
+            deps = base["evidence"] + base.get("speed_evidence", [])
+            if any(daily["feeds"][feed].get("changed_projection") for feed, _, _ in deps):
+                row = prior.get(uid(base))
+                if row and row["until"] >= today:
+                    rows.append(row)
+                audit["pending recheck"] += 1
+                continue
+            row, outcome = normalize.recheck(
+                base, daily["feeds"], daily["held"], today, meta["baseline"]
+            )
+            audit[outcome] += 1
+            if row:
+                old = prior.get(uid(row))
+                if old and old["until"] < row["until"] and old["reviewed"] == row["reviewed"]:
+                    row["until"] = old["until"]
+                if row["until"] >= today:
+                    rows.append(row)
+    daily["audit"] = dict(audit)
+    return rows
+
+
+def community_input(registry, previous, daily, today, online):
+    latest = previous.get("regions", {}).get("community-us")
+    rows = list(latest["roads"] if latest else load(ROOT / "config/reviews/osm.json.gz"))
+    states = deepcopy(previous.get("states", {}))
+    order = ["FL", "TX", "CT", "GA", "CA", "OR", "WA"] + sorted(
+        set(FIPS) - {"FL", "TX", "CT", "GA", "CA", "OR", "WA"}
+    )
+    # Earliest attempt first avoids permanently starving other states after an outage.
+    key = min(order, key=lambda s: states.get(s, {}).get("checked", 0))
+    if online and today > previous.get("last_rotation", 0):
+        print("Checking community extract", key, flush=True)
+        try:
+            lines, info = community.download(key, areas(), today)
+            rows = community.rotate(rows, key, lines)
+            states[key] = info
+        except (
+            OSError,
+            ValueError,
+            TypeError,
+            KeyError,
+            RuntimeError,
+            ImportError,
+            IndexError,
+            EOFError,
+            OverflowError,
+        ) as exc:
+            states[key] = failed(states.get(key, {}), exc, today)
+            print(key, states[key]["error"], "retaining prior extract", flush=True)
+        daily["last_rotation"] = today
+    else:
+        daily["last_rotation"] = previous.get("last_rotation", 0)
+    daily["states"] = states
+    return [r for r in rows if r["until"] >= today]
+
+
+def reference(previous, daily, today, online, fetch):
+    old = previous.get("discovery", {})
+    daily["discovery"] = old
+    if online and due(old, 7, today):
+        try:
+            hits = collect.discover(fetch)
+            daily["discovery"] = {"checked": today, "success": today, "items": hits}
+        except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+            daily["discovery"] = failed(old, exc, today)
+    school = previous.get("schools", {})
+    if not school:
+        school = {
+            "success": day("2026-12-17"),
+            "edition": "2024–25",
+            "groups": load(ROOT / "config/schools-2425.json.gz"),
+        }
+    daily["schools"] = school
+    if online and due(school, 30, today):
+        try:
+            groups = schools.census_schools(fetch)
+            daily["schools"] = dict(success=today, checked=today, edition="2024–25", groups=groups)
+        except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+            daily["schools"] = failed(school, exc, today)
+
+
+def origins_for(name, registry, state, roads, prior):
+    origins = {}
+    for src, metadata in registry.items():
+        if metadata["region"] != name:
+            continue
+        item = {k: metadata[k] for k in ("name", "url", "license", "credit", "vintage")}
+        retrieved = metadata["baseline"]
+        if metadata["adapter"] == "community":
+            retrieved = max(
+                [retrieved] + [s["success"] for s in state["states"].values() if s.get("success")]
+            )
+            # Per-state extract dates are recorded in the report and in each community observation.
+            item["vintage"] = max([day("2026-12-14")] + [r["evidence"]["vintage"] for r in roads])
+            item["vintage"] = max(
+                item["vintage"], prior.get("origins", {}).get(src, {}).get("vintage", 0)
+            )
+        elif "feed" in metadata:
+            retrieved = max(retrieved, state["feeds"][metadata["feed"]].get("success", 0))
+        origins[src] = {**item, "retrieved": retrieved}
+    return origins
+
+
+def run(previous, today, online=True, force=False, fetch=collect.request):
+    sources = load(ROOT / "config/sources.json")
+    revision = next_version(today, previous)
+    baseline = {k: v["baseline"] for k, v in sources.items()}
+    check(min(baseline.values()) > 16000 and max(baseline.values()) <= today, "future baseline")
+    daily = {
+        "version": 1,
+        "revision": revision,
+        "revision_day": today,
+        "until": today + 35,
+        "regions": {},
+        "sources": sources,
+        "held": deepcopy(previous.get("held", {})),
+        "restore": load(ROOT / "config/restore.json"),
+        "prior": previous.get("revision"),
+    }
+    agency = agency_inputs(sources, previous, daily, today, force, online, fetch)
+    community_rows = community_input(sources, previous, daily, today, online)
+    reference(previous, daily, today, online, fetch)
+    rows, duplicates, conflicts = normalize.reconcile(agency)
+    public, collisions, _ = normalize.reconcile(community_rows)
+    daily["duplicates"] = {**duplicates, **collisions}
+    daily["conflicts"] = conflicts
+    superseded = set(load(ROOT / "config/withdrawals.json")) | set(daily["duplicates"])
+    superseded.difference_update(daily["restore"])
+    for name in sorted(REGIONS):
+        prior = previous.get("regions", {}).get(name, {})
+        filtered = [
+            r for r in rows + public if sources[r["src"]]["region"] == name and uid(r) not in superseded
+        ]
+        removed = {k for k in superseded if sources[k.split("/")[0]]["region"] == name}
+        origins = origins_for(name, sources, daily, filtered, prior)
+        snap = normalize.make_edition(name, origins, filtered, prior, revision, today, removed)
+        wire.data_body(snap)
+        daily["regions"][name] = snap
+    return daily
+
+
+def different(prior, candidate):
+    if not prior or prior["until"] <= candidate["revision_day"] + 10:
+        return True
+    # Do not produce a second immutable release for a retry with identical facts.
+    skip = {
+        "prior",
+        "revision",
+        "revision_day",
+        "until",
+        "summary",
+        "previous_summary",
+        "commit",
+        "published",
+    }
+    return {k: v for k, v in prior.items() if k not in skip} != {
+        k: v for k, v in candidate.items() if k not in skip
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--previous", type=Path)
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
+    before = load(args.previous) if args.previous else {}
+    candidate = run(before, day(), not args.offline, args.force)
+    changed = different(before, candidate)
+    if not args.offline:
+        check(any(x.get("success") for x in candidate["feeds"].values()), "no verified feed history")
+    save(args.out, candidate if changed else before)
+    print("Changed", changed, "revision", candidate["revision"] if changed else before["revision"])
+    if "GITHUB_OUTPUT" in os.environ:
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print("changed=" + str(changed).lower(), file=output)
+
+
+if __name__ == "__main__":
+    main()
