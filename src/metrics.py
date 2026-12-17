@@ -153,6 +153,7 @@ def dashboard(state, publication, checked, run_id):
         valid=state["until"],
         coverage=coverage,
         states=sorted(FIPS),
+        codes=FIPS,
         names=load(ROOT / "config/counties.json.gz"),
         sources=freshness,
         errors=sum(bool(r.get("error")) for r in freshness),

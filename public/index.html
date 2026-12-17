@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153d37">
+<meta name="description" content="Explore school road evidence by state and county. See which data support cautions, speeds and schedules.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; connect-src 'self'; form-action 'none'">
+<title>School road coverage · GMO Maps</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="school.css">
+<script src="school.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to coverage</a>
+<header><div class="frame">
+  <a class="brand" href="./"><img src="mark.svg" alt="" width="39" height="39"><span>GMO <b>Maps</b></span></a>
+  <nav aria-label="Page navigation"><a href="#coverage">Coverage</a><a href="#data">Downloads</a><a href="#health">Sources</a></nav>
+  <a class="outside" href="https://github.com/1tsbryann/gmo-school-zones">GitHub <span>↗</span></a>
+</div></header>
+<main class="frame" id="main">
+  <section class="intro" id="coverage">
+    <div><p class="eyebrow">United States · Public data</p>
+    <h1>School road coverage</h1>
+    <p class="introtext">Explore where road evidence supports a caution, a speed advisory or a schedule.</p></div>
+    <div class="statusbox"><a id="status" href="#health" role="status">Checking data</a>
+    <span id="version">Loading the latest published report…</span></div>
+  </section>
+  <noscript>JavaScript is needed for the interactive map. <a href="report.json">Open the complete data report</a>.</noscript>
+  <div id="warning" role="alert" hidden></div>
+  <section class="workspace" aria-label="Regional coverage">
+    <div class="atlas">
+      <div class="toolbar">
+        <label>State<select id="state" disabled><option>United States</option></select></label>
+        <label>County or equivalent<select id="county" disabled><option>All counties</option></select></label>
+        <button id="reset" disabled>Reset</button>
+      </div>
+      <div class="viewport">
+        <div class="maphead">
+          <button id="back" hidden>← United States</button>
+          <label class="mapselect">Shade by
+            <select id="measure">
+              <option value="traces">Road traces</option>
+              <option value="designated">Agency designations</option>
+              <option value="speed">Verified speeds</option>
+              <option value="scheduled">Usable schedules</option>
+              <option value="community">Community cautions</option>
+            </select>
+          </label>
+        </div>
+        <svg id="map" viewBox="0 0 1104 666" role="group" aria-label="Choose a state on the map"></svg>
+        <div class="caption"><span id="hover" aria-live="polite">Select a state to see its counties</span>
+        <div class="key" aria-label="Color scale">
+          <span>0</span><i class="t0"></i><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i><span id="max">Most</span>
+        </div></div>
+      </div>
+    </div>
+    <aside class="readout" aria-live="polite">
+      <p id="locationLabel" class="eyebrow">Coverage snapshot</p>
+      <h2 id="scope">United States</h2>
+      <div id="mainCount" class="maincount">—</div>
+      <p class="sub" id="spread">School road traces</p>
+      <dl id="breakdown"></dl>
+      <p class="summaryNote" id="summaryNote">Current signs and beacons take priority.</p>
+    </aside>
+  </section>
+  <div class="note"><span aria-hidden="true">i</span><div><strong>A school location alone never establishes a speed zone.</strong>
+  A verified speed applies only on the supported part of a road. Check signs for current hours, flashing lights and exceptions.</div></div>
+  <section class="group" aria-labelledby="detail">
+    <p class="eyebrow" id="local">Regional evidence</p>
+    <h2 id="detail">What the records support</h2>
+    <div id="details" class="facts"></div>
+    <details class="glossary"><summary>How these counts are calculated</summary>
+      <div class="explain">
+        <p><b>Observations</b> are distinct agency record IDs, sign or beacon records and OpenStreetMap way IDs used as evidence. A single road may be supported by several observations.</p>
+        <p><b>Agency designations</b> describe traceable school road records. Named roads count distinct published road names per county in that group. A single street can have multiple names or sections. Neither measure counts unique legal zones.</p>
+        <p><b>Inferred cautions</b> connect reviewed signs or inventory facts with named public roads. Exact boundaries can be uncertain. <b>Community cautions</b> require an explicit OpenStreetMap school tag. The two groups carry no numeric speed.</p>
+        <p><b>Approaches</b> count known travel directions along unique encoded traces. A bidirectional trace contributes two. Unknown direction contributes none. Trace miles count identical centerlines once, even if reversed. Partially overlapping sections and differently mapped lines can still overlap.</p>
+        <p><b>Schedules</b> count traces with a compiled activation rule. A calendar may omit exceptional days. Listed times alone do not imply activity. All evidence is measured at publication. Individual records can expire sooner than a download.</p>
+        <p><b>Public schools</b> come from the NCES 2024–25 public school location inventory. School records with inconsistent state and county codes are counted separately. Missing school data are shown as unavailable. Reference geography uses Census 2025 county equivalents.</p>
+      </div>
+    </details>
+  </section>
+  <section class="group publication" id="data">
+    <div class="sectiontitle"><div><p class="eyebrow">Signed downloads</p><h2>Regional packages</h2></div>
+      <a class="textlink" id="release" href="https://github.com/1tsbryann/gmo-school-zones/releases">View releases ↗</a>
+    </div>
+    <p class="muted" id="previous"></p>
+    <div class="packages" id="packages"></div>
+    <div class="links"><a id="manifest" href="https://github.com/1tsbryann/gmo-school-zones/releases/latest/download/manifest.json">Release manifest ↓</a>
+      <a href="report.json">Coverage JSON ↓</a>
+      <a href="https://github.com/1tsbryann/gmo-school-zones/blob/main/notices/NOTICE.md">Source rights ↗</a>
+    </div>
+  </section>
+  <section class="group" id="health">
+    <div class="sectiontitle"><div><p class="eyebrow">Collection health</p><h2>Source checks</h2></div>
+      <a id="run" class="textlink" href="https://github.com/1tsbryann/gmo-school-zones/actions">GitHub Actions ↗</a>
+    </div>
+    <p id="last" class="muted"></p>
+    <div id="review" class="chips"></div>
+    <div class="filters"><label>Find a source<input type="search" id="filter" placeholder="Agency or state code" autocomplete="off"></label>
+      <label class="toggle"><input type="checkbox" id="issues"> Show issues only</label>
+    </div>
+    <div class="scroll"><table><caption>Source collection status, in UTC</caption>
+    <thead><tr><th>Source</th><th>Last success</th><th>Interval</th><th>Observed</th><th>Status</th></tr></thead><tbody id="sources"></tbody></table></div>
+    <p class="footnote">A successful check can yield zero accepted roads. The collector retains valid evidence during outages. A changed or withdrawn source can remove a speed or a road. The community extract rotates by state.</p>
+  </section>
+</main>
+<footer><div class="frame"><div><b>GMO Maps</b> · School road data<span id="revision"></span></div>
+<div>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · U.S. Census Bureau · NCES</div>
+<div>State of Alaska, Department of Transportation &amp; Public Facilities · © City of Portland, Oregon · <a href="https://github.com/1tsbryann/gmo-school-zones/blob/main/notices/NOTICE.md">All agency credits</a></div></div></footer>
+</body>
+</html>
