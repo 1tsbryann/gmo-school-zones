@@ -1,0 +1,33 @@
+# Signed snapshots
+
+The [codec](../src/wire.py), [download verifier](../src/release.py) and [regional ownership table](../src/common.py) define the format. The project uses whole regional snapshots so an offline client can skip any number of releases without applying a chain of patches.
+
+## Choosing a region
+
+| ID | File stem | Authority |
+| --- | --- | --- |
+| 6 | open-fl | Florida agency and inferred roads |
+| 7 | open-east | Eastern states and DC as listed in the ownership table |
+| 8 | open-west | Remaining states outside Florida and the eastern region |
+| 9 | community-us | Separate OpenStreetMap derivative for all states and DC. No numeric authority |
+
+A single release tag is `db-<revision>`. Its revision is UTC epoch day × 1,000 plus an increasing counter from 1 to 999. An unchanged regional sequence and signed package must stay byte-identical. One source has one region. A durable road key consists of a source and a local identifier. Deleted keys survive in subsequent complete snapshots for clients that skipped a release.
+
+## Discovery and trust
+
+Each signed envelope contains four magic bytes, 384 signature bytes, then a payload. The signature is RSA-3072 PKCS#1 v1.5 with SHA-256 over the exact domain separator from the codec and the payload. Verify the expected magic, pinned key and signature before interpreting the payload. Never replace the trust root from a downloaded manifest. No release URLs are taken from user-supplied text or signatures.
+
+* [manifest.gmosig](https://github.com/1tsbryann/gmo-school-zones/releases/latest/download/manifest.gmosig) uses GMR1 and contains canonical UTF-8 JSON. It identifies the repository, revision, predecessor, source commit, dates, package sequences, sizes and SHA-256 values. Its payload exactly matches manifest.json. Retrieve the signed envelope to authenticate the plain manifest.
+* [index.gmozones](https://github.com/1tsbryann/gmo-school-zones/releases/latest/download/index.gmozones) uses SGI1. Its bounded binary payload contains a schema integer of 1, revision, issue day, last valid day and a one-byte count. Each entry gives unsigned one-byte regional ID, schema, sequence, byte size and 32 digest bytes. Integers are signed 32-bit, big-endian, unless otherwise specified. The four-entry signed index is 585 bytes.
+* Build a stable HTTPS path from the verified revision and the known region stem, `/releases/download/db-<revision>/<stem>-<sequence>.gmozones`. Compare size and SHA-256 with the index. SGZ1 authenticates gzip-compressed, bounded, big-endian regional records. Allow only the expected HTTPS GitHub release redirects. No account credential is needed.
+* The regional JSON and monitor.json.gz permit release recovery and independent inspection. The binary does not include the entire review history. Verification rebuilds every regional binary body and computes national coverage from the JSON. The OpenStreetMap derivative is downloadable separately under its own terms.
+
+## Data semantics and installation
+
+Schema 4 carries origins, calendar rules, roads and withdrawal markers. Schema 6 adds one byte immediately after each signed 16-bit rule reference and before the verified spans. Low bits 0–1 encode agency designation (0), inferred caution (1) or community caution (2). Bit 2 marks a speed conflict. Other values are reserved. A conflict may carry no numeric speed or active claim. Schema 5 represents explicit complete withdrawal, with no live rows and a nonempty retirement set.
+
+Dates are inclusive UTC epoch days for validity. Evaluate calendar windows against the specified local time zone, with the end minute exclusive. A school-day calendar uses explicit dates. No rule means no current activation determination. Coordinates are signed latitude, longitude pairs scaled by ten million. Supported intervals are millionths of distance along the encoded polyline, measured in the recorded orientation. Directions 0–3 encode unknown, both, forward and reverse. Speeds are mph. Zero denotes unknown. Listed times are display metadata only.
+
+A client should check the index validity, authority and sequence against a durable high-water mark. Skip identical signed packages. Refuse a lower sequence, reused sequence with a new digest, unexpected region, unknown flags, malformed records, invalid geometry, missing withdrawal history or rollback of evidence dates. Download into temporary storage. Never install one partially read file or treat a transport error as a withdrawal. Keep a previous validated edition for recovery. Enforce snapshot, individual record and calendar expiry even without a network connection.
+
+A compressed regional snapshot avoids rebuilding a whole nationwide database for a local change. The earlier signed format already supports per-record evidence dates, directed spans and offline lookup. A separate SQLite file would require another on-device database and migration. For this data size a bounded in-memory spatial grid is sufficient.

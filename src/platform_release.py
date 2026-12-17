@@ -2,6 +2,7 @@
 
 import argparse
 import datetime as dt
+import http.client
 import json
 import os
 import re
@@ -150,7 +151,7 @@ def download_current(dest, optional=False):
             value = pull(dest, version)
             check(releases[version]["target_commitish"] == value["commit"], "release target mismatch")
             return value, releases[version]["published_at"]
-        except OSError:
+        except (OSError, http.client.HTTPException):
             if step == 3:
                 raise RuntimeError("public release downloads unavailable") from None
             time.sleep(5 * 2**step)

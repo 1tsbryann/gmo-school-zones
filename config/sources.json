@@ -91,6 +91,18 @@
     "url": "https://services1.arcgis.com/FCaUeJ5SOVtImake/arcgis/rest/services/CTDOT_Office_of_the_State_Traffic_Administration_OSTA1/FeatureServer/1",
     "vintage": 0
   },
+  "dc-blocks": {
+    "adapter": "approved",
+    "baseline": 20804,
+    "credit": "© District of Columbia, District Department of Transportation. Roadway Functional Classification. Independent subset and rounding. DDOT sign facts checked separately. No endorsement.",
+    "feed": "dc-streets",
+    "license": "Creative Commons Attribution 4.0 International https://creativecommons.org/licenses/by/4.0/",
+    "name": "Washington DC signed school blocks",
+    "region": "open-east",
+    "ttl": 90,
+    "url": "https://www.arcgis.com/home/item.html?id=6b05d209ce1f45f1b6c537fac8cec386",
+    "vintage": 0
+  },
   "fl-duval": {
     "adapter": "approved",
     "baseline": 20804,
@@ -137,6 +149,18 @@
     "region": "open-fl",
     "ttl": 100,
     "url": "https://egis.stpete.org/arcgis/rest/services/ServicesTPD/TrafficManagementandData/MapServer/29",
+    "vintage": 0
+  },
+  "mdc-approaches": {
+    "adapter": "approved",
+    "baseline": 20804,
+    "credit": "Miami-Dade County traffic facts. U.S. Census Bureau road lines. Independent association and clipping. Verify signs. Illustrative only, unsuitable for site decisions.",
+    "feed": "miami",
+    "license": "Individual roadway and signal facts, with U.S. Census Bureau TIGER/Line geography. Source agency rights reserved. Approximate and as is. No endorsement, warranty, survey or legal use.",
+    "name": "Miami-Dade additional confirmed sign pairs",
+    "region": "open-fl",
+    "ttl": 90,
+    "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/TrafficSignals_gdb/FeatureServer/0",
     "vintage": 0
   },
   "mdc-school-blocks": {
@@ -196,6 +220,30 @@
     "region": "open-west",
     "ttl": 120,
     "url": "https://www.arcgis.com/home/item.html?id=242a3a65beb14bc7be042aface1626ec",
+    "vintage": 0
+  },
+  "wa-sdot": {
+    "adapter": "approved",
+    "baseline": 20804,
+    "credit": "City of Seattle, Seattle Department of Transportation. December 2026. Filtered, rounded, checked against signs and public roads. Attribution and changes in NOTICE.md.",
+    "feed": "wa-sdot",
+    "license": "City of Seattle Open Data Policy OD-1. As is. No warranty, survey use or endorsement. Check signage and conditions.",
+    "name": "Seattle school zone road lines",
+    "region": "open-west",
+    "ttl": 100,
+    "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/School_Zones_CDL/FeatureServer/0",
+    "vintage": 0
+  },
+  "wa-seattle": {
+    "adapter": "approved",
+    "baseline": 20804,
+    "credit": "City of Seattle, Seattle Department of Transportation. December 2026. Filtered, rounded, checked against signs and public roads. Attribution and changes in NOTICE.md.",
+    "feed": "sea-signs",
+    "license": "City of Seattle Open Data Policy OD-1. As is. No warranty, survey use or endorsement. Check signage and conditions.",
+    "name": "Seattle posted flasher approaches",
+    "region": "open-west",
+    "ttl": 100,
+    "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/SDOT_Street_Signs/FeatureServer/1",
     "vintage": 0
   }
 }

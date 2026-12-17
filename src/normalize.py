@@ -252,6 +252,7 @@ def make_edition(name, origins, roads, previous, rev, today, withdrawals=()):
             "source rollback",
         )
     core = {
+        "format": 6 if roads else 5,
         "region": name,
         "origins": origins,
         "roads": sorted(roads, key=uid),
@@ -260,7 +261,7 @@ def make_edition(name, origins, roads, previous, rev, today, withdrawals=()):
     if (
         previous
         and previous["until"] > today + 21
-        and all(previous[key] == value for key, value in core.items())
+        and all(previous.get(key) == value for key, value in core.items())
     ):
         return previous
     check(

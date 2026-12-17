@@ -108,6 +108,11 @@ th,td{padding:13px 17px;border-bottom:1px solid #e1e7e3}
 th{font-weight:550;font-size:13px;color:#455f59;background:#ecf1ed}
 td:nth-child(n+2),th{white-space:nowrap}
 tr:last-child td{border-bottom:0}
+details.disposition{margin:4px 0 0;font-weight:400;line-height:1.55;font-size:13px}
+.disposition summary{font-weight:500}
+.disposition ul{padding-left:16px;margin:6px 0;color:var(--ink)}
+.disposition li::marker{color:var(--green)}
+.disposition p{color:var(--muted)}
 .tag{padding:4px 9px;font-size:12px;font-weight:550;border-radius:5px}
 .ok{background:#e5f4eb;color:#1d6349}
 .footnote{margin-top:12px;max-width:840px}

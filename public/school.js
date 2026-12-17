@@ -212,7 +212,17 @@ function sourceTable() {
     const problem=issue(src)
     if (!problem && $('issues').checked) continue
     const tr=node('tr',null,target)
-    link(node('td',null,tr),src.label,src.url)
+    const title=node('td',null,tr)
+    link(title,src.label,src.url)
+    if (src.intake) {
+      const details=node('details',null,title,'disposition')
+      node('summary',format(src.intake.used)+' of '+format(src.seen)+' observations used',details)
+      const list=node('ul',null,details)
+      for (const [reason,n] of Object.entries(src.detail).sort((a,b)=>b[1]-a[1])) {
+        node('li',format(n)+' '+reason,list)
+      }
+      if (src.added!==null) node('p',format(src.added)+' new IDs and '+format(src.disappeared)+' missing IDs at last comparison.',details)
+    }
     node('td',calendar(src.success),tr)
     node('td',countLabel(src.interval,'day'),tr)
     node('td',src.seen===null?'—':format(src.seen),tr)
@@ -235,6 +245,12 @@ function health() {
     const chip=node('span',null,$('review'))
     node('strong',format(total)+' ',chip)
     chip.append(document.createTextNode(title))
+  }
+  const agency = report.sources.filter(x=>x.intake)
+  if (agency.length) {
+    const rows = agency.reduce((n,src)=>n+src.seen,0)
+    const used = agency.reduce((n,src)=>n+(src.intake.used||0),0)
+    $('balance').textContent=format(used)+' of '+format(rows)+' checked agency observations support published traces. Expand an agency for the breakdown. A trace may depend on several signs, and one sign can support several traces.'
   }
   $('filter').addEventListener('input',sourceTable)
   $('issues').addEventListener('change',sourceTable)

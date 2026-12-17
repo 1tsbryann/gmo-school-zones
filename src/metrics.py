@@ -3,6 +3,7 @@
 import re
 from collections import Counter, defaultdict
 
+import accounting
 from common import FIPS, ROOT, STATES, check, load, metres
 
 
@@ -100,6 +101,14 @@ def dashboard(state, publication, checked, run_id):
                 "interval": spec["every"],
                 "seen": info.get("count"),
                 "rows": per_feed[name],
+                "intake": accounting.summary(state["intake"][name])
+                if name in state.get("intake", {})
+                else None,
+                "detail": {
+                    why: len(keys) for why, keys in state.get("intake", {}).get(name, {}).items()
+                },
+                "disappeared": len(info.get("disappeared", [])),
+                "added": info.get("added"),
                 "holds": len(info.get("bad", [])),
                 "error": info.get("error"),
                 "drift": info.get("extra_schema"),

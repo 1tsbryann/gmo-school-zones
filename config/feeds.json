@@ -383,6 +383,156 @@
     },
     "where": "1=1"
   },
+  "dc-plates": {
+    "endpoint": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/MapServer/1",
+    "every": 8,
+    "guard_field": "BLOCKKEY",
+    "include": [
+      "SIGNCODE",
+      "SIGNTEXT",
+      "SIDE",
+      "ROUTEID",
+      "BLOCKKEY",
+      "LASTEDITDATETIME",
+      "SIGNSTATUS",
+      "SUPPORTSTATUS",
+      "STARTDAY_1",
+      "ENDDAY_1",
+      "STARTTIME_1",
+      "ENDTIME_1"
+    ],
+    "key": "SIGNID",
+    "label": "DDOT school sign checks",
+    "layout": "4db4d4d56b0fd5d81ff02188f003aa1ec2508b572a6f121f367ecf8438344dad",
+    "maximum": 8200,
+    "minimum": 1400,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BLOCKKEY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ENDDAY_1": [
+          "esriFieldTypeInteger",
+          "0133f5aa480294efcb4b865449b7146316a4e3c71d962f842739dcfc3a942075"
+        ],
+        "ENDTIME_1": [
+          "esriFieldTypeInteger",
+          "b3b1999088946855bc978f9673b0a0048135fb24c4c496b4d7f5e72ff88526be"
+        ],
+        "LASTEDITDATETIME": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ROUTEID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SIDE": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SIGNCODE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SIGNID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SIGNSTATUS": [
+          "esriFieldTypeSmallInteger",
+          "603333f5d4197e93c0ee322005e5b220cb3170254301c0ce65a671bc259e2327"
+        ],
+        "SIGNTEXT": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STARTDAY_1": [
+          "esriFieldTypeInteger",
+          "0133f5aa480294efcb4b865449b7146316a4e3c71d962f842739dcfc3a942075"
+        ],
+        "STARTTIME_1": [
+          "esriFieldTypeInteger",
+          "b3b1999088946855bc978f9673b0a0048135fb24c4c496b4d7f5e72ff88526be"
+        ],
+        "SUPPORTSTATUS": [
+          "esriFieldTypeInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "(UPPER(SIGNTEXT) LIKE '%SCHOOL%SPEED%' OR SIGNCODE LIKE 'R-NS-40%' OR SIGNCODE LIKE 'S5%' OR SIGNCODE LIKE 'S4%')"
+  },
+  "dc-streets": {
+    "endpoint": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_WebMercator/MapServer/48",
+    "every": 8,
+    "include": [
+      "ROUTEID",
+      "STREETNAME",
+      "STREETTYPE",
+      "ROADTYPE",
+      "DCFUNCTIONALCLASS",
+      "SPEEDLIMITS_IB",
+      "SPEEDLIMITS_OB"
+    ],
+    "key": "BLOCKKEY",
+    "label": "District of Columbia 15 mph street references",
+    "layout": "dde39ea1e150c3578b29348042b6cf83b167b700fa2f006aa3bcf9a7a10aa5d3",
+    "maximum": 3400,
+    "minimum": 140,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BLOCKKEY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "DCFUNCTIONALCLASS": [
+          "esriFieldTypeSmallInteger",
+          "28dd3dfb34b98b7ed4db514ec0f246ec61a1babf05f570906d80f1558b233da3"
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ROADTYPE": [
+          "esriFieldTypeString",
+          "27aaf64c1ae64c88b24290ab93c1d91d1ff91f23b1e410b9f1c555c8e35e6edd"
+        ],
+        "ROUTEID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SPEEDLIMITS_IB": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SPEEDLIMITS_OB": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "STREETNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETTYPE": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "SPEEDLIMITS_IB=15 OR SPEEDLIMITS_OB=15"
+  },
   "fdot4": {
     "endpoint": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/OMD_ROADWAY/FeatureServer/1",
     "every": 10,
@@ -699,6 +849,102 @@
     },
     "where": "1=1"
   },
+  "md-charter": {
+    "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/CharterSchool_gdb/FeatureServer/0",
+    "every": 21,
+    "include": [
+      "ID"
+    ],
+    "key": "GlobalID",
+    "label": "Miami-Dade charter school checks",
+    "layout": "a8d44d4d8fd18a5998111c51deac18c170466dc2d24375a01fa6e7cd619e9080",
+    "maximum": 400,
+    "minimum": 50,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "GlobalID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "ID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "md-private": {
+    "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/PrivateSchool_gdb/FeatureServer/0",
+    "every": 21,
+    "include": [
+      "STATUS"
+    ],
+    "key": "GlobalID",
+    "label": "Miami-Dade private school checks",
+    "layout": "2b621655b0676e5feebe0e828cf5d24cf831e2dad3825c5ca3ad4efb20e7e4ca",
+    "maximum": 1450,
+    "minimum": 500,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "GlobalID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "STATUS": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "md-public": {
+    "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/SchoolSite_gdb/FeatureServer/0",
+    "every": 21,
+    "include": [
+      "TYPE"
+    ],
+    "key": "GlobalID",
+    "label": "Miami-Dade public school checks",
+    "layout": "ae89673fdbfe533af7898adbf6f31b6c90519ba19ab8aba81ccf55198d4b718e",
+    "maximum": 900,
+    "minimum": 300,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "GlobalID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "TYPE": [
+          "esriFieldTypeString",
+          "8e9030a3f2a726a5ecf013e7be08654647667638196d03563b2e95072e90fb6c"
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
   "miami": {
     "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/TrafficSignals_gdb/FeatureServer/0",
     "every": 5,
@@ -713,6 +959,7 @@
     "layout": "63ee488dc9fbcc41e6b69caa4b36dcae3373189a0750d0ffde48bb9af31a508c",
     "maximum": 2300,
     "minimum": 800,
+    "neighborhood_metres": 50,
     "oid": "OBJECTID",
     "signature": {
       "fields": {
@@ -793,6 +1040,274 @@
     },
     "where": "SchoolZone='Y'"
   },
+  "sea-beacons": {
+    "endpoint": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/SRS/FeatureServer/1",
+    "every": 11,
+    "guard_field": "SEGKEY",
+    "include": [
+      "SEGKEY",
+      "UNITDESC",
+      "OWNERSHIP",
+      "CONDITION",
+      "CURRENT_STATUS",
+      "CURRENT_STATUS_DATE",
+      "INSTALL_DATE",
+      "SIDE",
+      "EditDate"
+    ],
+    "key": "COMPKEY",
+    "label": "SDOT school beacons",
+    "layout": "cd46fc6b93a82d24227b2c61985a2aab0a58fcd82b5faec9faac8d24d605068a",
+    "maximum": 2000,
+    "minimum": 100,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "COMPKEY": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "CONDITION": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CURRENT_STATUS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CURRENT_STATUS_DATE": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "EditDate": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "INSTALL_DATE": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "OWNERSHIP": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SEGKEY": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SIDE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "UNITDESC": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "sea-routes": {
+    "endpoint": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Seattle_Streets_1/FeatureServer/0",
+    "every": 12,
+    "include": [
+      "ONSTREET",
+      "STATUS",
+      "OWNER",
+      "SPEEDLIMIT",
+      "SEGDIR",
+      "ONEWAY",
+      "ONEWAYDIR",
+      "FLOW",
+      "SURFACEWIDTH",
+      "NATIONHWYSYS",
+      "STREETTYPE",
+      "TRANCLASS"
+    ],
+    "key": "COMPKEY",
+    "label": "SDOT reviewed travel directions",
+    "layout": "ab359f9e3600ed9d80500fc28e0296b1d17b1fb1ae7e6037a4c4ecdafdd4c2e8",
+    "maximum": 120,
+    "minimum": 5,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "COMPKEY": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "FLOW": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "NATIONHWYSYS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ONEWAY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ONEWAYDIR": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "ONSTREET": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OWNER": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SEGDIR": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SPEEDLIMIT": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "STATUS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETTYPE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SURFACEWIDTH": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "TRANCLASS": [
+          "esriFieldTypeInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "2d882ade1eb8039e3e2771a088eeb5fae2db9c64f0a09b0b435cec7cffdc5047"
+    },
+    "where": "COMPKEY IN (3464,3465,3466,3467,3468,4491,4492,4493,4494,5356,5357,8466,8467,8468,18893,18894,18895,18896)"
+  },
+  "sea-signs": {
+    "endpoint": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/SDOT_Street_Signs/FeatureServer/1",
+    "every": 11,
+    "guard_field": "SEGKEY",
+    "include": [
+      "SEGKEY",
+      "UNITTYPE",
+      "SIGNTYPE",
+      "CATEGORYDESCR",
+      "UNITDESC",
+      "FACING",
+      "SUPPORTKEY",
+      "SUPPORTID",
+      "SIDE",
+      "OWNERSHIP",
+      "CURRENT_STATUS",
+      "CONDITION",
+      "TEXT",
+      "MODDTTM",
+      "INSTDATE",
+      "EXPDATE"
+    ],
+    "key": "COMPKEY",
+    "label": "SDOT school panels",
+    "layout": "fc924f574fa3a05689ad1f4b6c338030e15d964ca2b8460948b9573cc4a55df9",
+    "maximum": 9500,
+    "minimum": 1300,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "CATEGORYDESCR": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "COMPKEY": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "CONDITION": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CURRENT_STATUS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "EXPDATE": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "FACING": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "INSTDATE": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "MODDTTM": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "OWNERSHIP": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SEGKEY": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SIDE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SIGNTYPE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SUPPORTID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SUPPORTKEY": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "TEXT": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "UNITDESC": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "UNITTYPE": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "545c8c9e9321524256c742bd0a337f8bb39c85fe65665e6e4b29b715e179892e"
+    },
+    "where": "SIGNTYPE LIKE 'S%' OR UPPER(UNITDESC) LIKE '%SCHOOL%' OR UPPER(TEXT) LIKE '%SCHOOL%'"
+  },
   "wa-sdot": {
     "endpoint": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/School_Zones_CDL/FeatureServer/0",
     "every": 16,
@@ -800,6 +1315,7 @@
       "ZONE_NAME"
     ],
     "key": "OBJECTID",
+    "key_by_content": true,
     "label": "Seattle school zone traces",
     "layout": "d4818800d26fe12a1176d7c871cdbbf80230dc5474be0c036c2f96021528777d",
     "maximum": 400,

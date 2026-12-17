@@ -7,6 +7,7 @@ import re
 import tempfile
 from pathlib import Path
 
+import accounting
 import wire
 from collect import get
 from common import (
@@ -142,6 +143,7 @@ def verify_bundle(folder, authority=wire.AUTHORITY, expected=None):
         doc == inventory(state, bodies) and totals(state)["US"] == state["summary"],
         "incorrect manifest statistics",
     )
+    accounting.validate(state)
     return state
 
 

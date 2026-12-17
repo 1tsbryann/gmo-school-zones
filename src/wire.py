@@ -38,7 +38,8 @@ DOMAIN = {
 DIRECTIONS = ("unknown", "both", "forward", "reverse")
 CONDITIONS = ("unknown", "conditional", "flashing", "permanent", "posted", "school_days")
 CLASS = ("designated", "inferred", "community")
-SCHEMA = 4
+LEGACY = 4
+SCHEMA = 6  # Adds a provenance and conflict byte after each row’s rule reference.
 EMPTY = 5  # explicit terminal withdrawal of all prior records, never an empty fetch
 
 
@@ -144,7 +145,11 @@ def rule(out, spec, keys, snapshot):
 
 
 def schema(snap):
-    return SCHEMA if snap["roads"] else EMPTY
+    if not snap["roads"]:
+        return EMPTY
+    version = snap.get("format", LEGACY)
+    check(type(version) is int and version in (LEGACY, SCHEMA), "wire schema")
+    return version
 
 
 def data_body(snap):
@@ -229,6 +234,13 @@ def data_body(snap):
         else:
             check(mode < 3 and (not speed or mode in (1, 2)), "unsupported mode")
         out.put("iiBBBBh", review, expires, speed, ordinary, direction, mode, link)
+        if schema(snap) == SCHEMA:
+            conflict = r.get("conflict", False)
+            check(
+                type(conflict) is bool and (not conflict or not speed and not mode and not community),
+                "conflicting speed or activation",
+            )
+            out.put("B", CLASS.index(r["class"]) | (4 if conflict else 0))
         out.intervals(spans, 1000000, 128)
         line = r["line"]
         metres(line)

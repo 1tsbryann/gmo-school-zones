@@ -1,12 +1,14 @@
 """Build a validated unsigned candidate from the last authenticated release."""
 
 import argparse
+import http.client
 import os
 from collections import Counter, defaultdict
 from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
 
+import accounting
 import collect
 import community
 import county
@@ -55,7 +57,7 @@ def agency_inputs(registry, previous, daily, today, force, online, fetch):
     rows = []
     for name, spec in sorted(feeds.items()):
         pins = markers[name]
-        projection = sha(canonical([spec, sorted(pins)]))
+        projection = sha(canonical([2, spec, sorted(pins)]))
         before = old_feeds.get(name, {})
         dynamic = [
             src
@@ -70,6 +72,8 @@ def agency_inputs(registry, previous, daily, today, force, online, fetch):
             try:
                 obs, info = collect.inspect_feed(spec, before, today, fetch)
                 info["projection"] = projection
+                lineage = before if not required else {}
+                info.update(accounting.snapshot(name, obs, lineage))
                 info["bad"] = normalize.verdicts(obs, pins)
                 info["referenced"] = len({i for i, _ in pins})
                 info["unreviewed"] = len(obs.keys() - {i for i, _ in pins}) if pins else len(obs)
@@ -81,6 +85,7 @@ def agency_inputs(registry, previous, daily, today, force, online, fetch):
                     info.update(skipped=omitted, unreviewed=0, generated=len(result))
                 status = info
             except (
+                http.client.HTTPException,
                 ValueError,
                 KeyError,
                 TypeError,
@@ -140,7 +145,7 @@ def agency_inputs(registry, previous, daily, today, force, online, fetch):
                 if row["until"] >= today:
                     rows.append(row)
     daily["audit"] = dict(audit)
-    return rows
+    return rows, approvals
 
 
 def community_input(registry, previous, daily, today, online):
@@ -160,6 +165,7 @@ def community_input(registry, previous, daily, today, online):
             states[key] = info
         except (
             OSError,
+            http.client.HTTPException,
             ValueError,
             TypeError,
             KeyError,
@@ -185,7 +191,7 @@ def reference(previous, daily, today, online, fetch):
         try:
             hits = collect.discover(fetch)
             daily["discovery"] = {"checked": today, "success": today, "items": hits}
-        except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+        except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, IndexError) as exc:
             daily["discovery"] = failed(old, exc, today)
     school = previous.get("schools", {})
     if not school:
@@ -199,7 +205,15 @@ def reference(previous, daily, today, online, fetch):
         try:
             groups = schools.census_schools(fetch)
             daily["schools"] = dict(success=today, checked=today, edition="2024–25", groups=groups)
-        except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+        except (
+            OSError,
+            http.client.HTTPException,
+            ValueError,
+            KeyError,
+            TypeError,
+            IndexError,
+            AttributeError,
+        ) as exc:
             daily["schools"] = failed(school, exc, today)
 
 
@@ -241,7 +255,7 @@ def run(previous, today, online=True, force=False, fetch=collect.request):
         "restore": load(ROOT / "config/restore.json"),
         "prior": previous.get("revision"),
     }
-    agency = agency_inputs(sources, previous, daily, today, force, online, fetch)
+    agency, approvals = agency_inputs(sources, previous, daily, today, force, online, fetch)
     community_rows = community_input(sources, previous, daily, today, online)
     reference(previous, daily, today, online, fetch)
     rows, duplicates, conflicts = normalize.reconcile(agency)
@@ -260,6 +274,7 @@ def run(previous, today, online=True, force=False, fetch=collect.request):
         snap = normalize.make_edition(name, origins, filtered, prior, revision, today, removed)
         wire.data_body(snap)
         daily["regions"][name] = snap
+    accounting.account(daily, agency, approvals)
     return daily
 
 

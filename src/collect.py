@@ -1,11 +1,14 @@
 """Read-only, paged collection. Only the reviewed public field projection is fetched."""
 
+import http.client
 import json
+import math
 import ssl
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import defaultdict
 
 from common import MIB, PROJECT, canonical, check, e7, sha, whole
 
@@ -66,7 +69,7 @@ def get(url, params=None, limit=20 * MIB, delay=0.65):
                 or attempt == 2
             ):
                 raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
             if attempt == 2:
                 raise
         finally:
@@ -123,6 +126,51 @@ def normalized(feature, spec):
     return identity(attrs[spec["key"]]), {"fields": info, "paths": points}
 
 
+def guard(records, spec):
+    """Bind each cited sign to all other signs on that block, including future additions."""
+    field = spec.get("guard_field")
+    if field:
+        groups = {}
+        check(field in spec["include"], "missing group field")
+        for ident, record in records.items():
+            value = record["fields"][field]
+            if value:
+                groups.setdefault(value, []).append((ident, fingerprint(record)))
+        hashes = {k: sha(canonical(sorted(items))) for k, items in groups.items()}
+        for record in records.values():
+            value = record["fields"][field]
+            if value:
+                record["context"] = hashes[value]
+    if "neighborhood_metres" in spec:
+        # A new competing asset close to either endpoint merits review as well.
+        radius = whole(spec["neighborhood_metres"], 10, 250)
+        check(spec["signature"]["geometry"] == "esriGeometryPoint", "expected point inventory")
+        grid = defaultdict(list)
+        points = {}
+        step = math.ceil(radius / 0.011)
+        for ident, record in records.items():
+            [[(y, x)]] = record["paths"]
+            check(abs(y) <= 720000000, "latitude outside context bounds")
+            a, b = y // step, x // (step * 4)
+            points[ident] = (a, b, y, x)
+            grid[a, b].append((y, x, ident, fingerprint(record)))
+        for ident, (a, b, y, x) in points.items():
+            c = math.cos(math.radians(y / 1e7))
+            peers = []
+            for i in (a - 1, a, a + 1):
+                for j in (b - 1, b, b + 1):
+                    for yy, xx, other, digest in grid.get((i, j), ()):
+                        if other != ident and 0.011119508 * math.hypot(yy - y, (xx - x) * c) <= radius:
+                            peers.append((other, digest))
+            records[ident]["nearby"] = sha(canonical(sorted(peers)))
+    if spec.get("key_by_content"):
+        # Some GIS services replace object IDs on every synchronization.
+        stable = {fingerprint(record): record for record in records.values()}
+        check(len(stable) == len(records), "ambiguous content key")
+        return stable
+    return records
+
+
 def query(spec, fetch=request):
     """A failing count, duplicate ID, changed schema or truncated page invalidates the feed."""
     url = spec["endpoint"]
@@ -169,7 +217,7 @@ def query(spec, fetch=request):
         offset += n
         check(not page.get("exceededTransferLimit") or offset < total, "unread final page")
     check(count() == total == len(result), "unstable count")
-    return result, sha(canonical(sorted([f["name"], f["type"]] for f in meta["fields"])))
+    return guard(result, spec), sha(canonical(sorted([f["name"], f["type"]] for f in meta["fields"])))
 
 
 def fingerprint(observation):
