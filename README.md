@@ -21,7 +21,7 @@ This project maintains offline school-road observations in the 50 US states and 
 
 ## Verify a download
 
-Use Python 3.12 and OpenSSL. Obtain this repository from a trusted revision and compare the authority fingerprint through an independent channel before trusting it. Each destination below must be new for a download.
+Use Python 3.12 and OpenSSL. Obtain this repository from a trusted revision and compare the authority fingerprint through an independent channel before trusting it. The full download requires a new destination directory.
 
 ```sh
 sha256sum config/authority.der
@@ -30,6 +30,16 @@ python3.12 src/release.py verify build/download
 ```
 
 The public data authority has DER SHA-256 `607d25b3d5f00c3ca3727f35356023eead611dedf39ce458da983c7e67ea04b1`. The download command authenticates the manifest, retrieves a specific immutable release, verifies every asset and recomputes the coverage from the regional records. It requires no account. Supply `--version 20804001` for the first edition. Historical data may have expired.
+
+For efficient updates on a Linux workstation, use a dedicated cache directory. This example fetches Florida and the separate community layer, verifies them without a network connection and checks again. Omit both regional options to get the full set.
+
+```sh
+python3.12 src/update.py build/regional --region open-fl --region community-us
+python3.12 src/update.py build/regional --offline
+python3.12 src/update.py build/regional --region open-fl --region community-us
+```
+
+Each check refreshes all previously installed regions. When the database is current, the only response body is the 585-byte signed index. The program exits after one pass. It reports records within their evidence dates and the subset with speed evidence. These counts say nothing about which restrictions are active now.
 
 * [Operations and recovery](docs/operations.md) describes the hosted jobs, costs, limits and failure behavior.
 * [Adding a jurisdiction](docs/sources.md) describes evidence, change review, expiry and attribution.

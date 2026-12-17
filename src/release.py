@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 import accounting
+import reader
 import wire
 from collect import get
 from common import (
@@ -125,8 +126,11 @@ def verify_bundle(folder, authority=wire.AUTHORITY, expected=None):
     state = json.loads(unzip(bodies["monitor.json.gz"], 48 * MIB))
     state["regions"] = {}
     blobs = {}
+    catalog = reader.index(bodies["index.gmozones"], authority)
     for key, info in doc["packages"].items():
         blob = bodies[f"{key}-{info['sequence']}.gmozones"]
+        compact = reader.package(blob, catalog.assets[key], catalog.issued, authority)
+        check(len(compact.dates) == info["roads"], "decoded row count")
         payload = wire.unseal(b"SGZ1", blob, authority)
         snap = json.loads(unzip(bodies[key + ".json.gz"], 96 * MIB))
         check(
