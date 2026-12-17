@@ -187,6 +187,18 @@
     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/TrafficSignals_gdb/FeatureServer/0",
     "vintage": 0
   },
+  "ne-norfolk": {
+    "adapter": "approved",
+    "baseline": 20804,
+    "credit": "City of Norfolk, Nebraska, Code §24-111. Check against School Signs inventory, 2024 survey. Road lines from Census TIGER/Line 2026.",
+    "feed": "norfolk-ne",
+    "license": "Selected street-control facts and public domain federal geometry. No local sign layer redistributed. No warranty.",
+    "name": "Norfolk school street controls",
+    "region": "open-west",
+    "ttl": 85,
+    "url": "https://norfolkne.gov/citycode/sections/Chapter%2024/Chapter%2024%20Section%20111.htm",
+    "vintage": 20036
+  },
   "or-pbot": {
     "adapter": "approved",
     "baseline": 20804,
@@ -208,6 +220,18 @@
     "region": "community-us",
     "ttl": 182,
     "url": "https://www.openstreetmap.org/copyright",
+    "vintage": 0
+  },
+  "sd-arsd": {
+    "adapter": "approved",
+    "baseline": 20804,
+    "credit": "South Dakota Legislature, ARSD 70:01:02:68. Road alignment from Census 2026. Direction check from FHWA HPMS 2024 Full Join. Follow current signs and conditions.",
+    "feed": "sd-rule",
+    "license": "Traffic facts derived from state rules. Federal road data, public domain. No warranty. See acknowledgements.",
+    "name": "South Dakota school highway designations",
+    "region": "open-west",
+    "ttl": 85,
+    "url": "https://sdlegislature.gov/Rules/Administrative/70%3A01%3A02%3A68",
     "vintage": 0
   },
   "tx-austin": {

@@ -33,3 +33,11 @@ The project uses selected facts about public roadway controls and independently 
 ## Contributions
 
 Redistribute individual government facts and derivatives in accordance with the linked terms. No general license is asserted over third-party content. Each provider retains its respective rights. The separate OpenStreetMap derivative remains available under the ODbL.
+
+## Numbered school highway rules
+
+South Dakota data use traffic facts from [ARSD 70:01:02:68](https://sdlegislature.gov/Rules/Administrative/70%3A01%3A02%3A68), reviewed against 2026 federal street names and edges. The condition concerns school recess and the arrival or departure of children during opening or closing hours. The database does not observe those events. Surveyed lengths are conservative interior approximations.
+
+U.S. Department of Transportation, Federal Highway Administration, Office of Highway Policy Information, [Highway Performance Monitoring System (HPMS) Full Join](https://www.arcgis.com/home/item.html?id=0f7cd0be2033488e9e1aa496442ffef3) (Washington, DC, 2026). Dataset HPMS_National_2024_FullJoin, public domain. Direction and facility checks only. The FHWA can revise data, does not warrant the results and assumes no liability for use. Neither the FHWA nor the U.S. Government endorses this work.
+
+Nebraska data use selected facts from [Norfolk City Code §24-111](https://norfolkne.gov/citycode/sections/Chapter%2024/Chapter%2024%20Section%20111.htm) and observations from the [School Signs inventory](https://www.arcgis.com/home/item.html?id=5110e390ced946e4b5c49124e2dbfc77). The geometry comes from federal road lines. There is no redistribution of the sign layer, editorial annotations or plans. See the [Copyright Office Compendium](https://www.copyright.gov/comp3/docs/compendium.pdf) on facts and government edicts.

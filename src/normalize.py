@@ -4,6 +4,7 @@ import math
 import re
 from collections import Counter, defaultdict
 
+import statutes
 from collect import fingerprint
 from common import ROOT, STATES, canonical, check, clean, load, metres, sha, uid
 from community import simple_line
@@ -31,7 +32,9 @@ def verdicts(records, markers):
     for ident, stamp in sorted(markers):
         if ident not in records:
             bad[stamp] = "removed"
-        elif fingerprint(records[ident]) != stamp:
+        elif fingerprint(records[ident]) != stamp and not (
+            records[ident].get("law") and statutes.geography(records[ident]) == stamp
+        ):
             bad[stamp] = "changed"
     return bad
 
@@ -43,6 +46,8 @@ def generic(r, conflict=False):
         if k not in ("rule", "mph", "verified", "times", "speed_evidence", "speed_to")
     }
     out["activation"] = "unknown" if conflict else "conditional"
+    if out.pop("direction_on_speed", False):
+        out["direction"] = "unknown"
     if conflict:
         out["conflict"] = True
     return out
@@ -78,7 +83,8 @@ def recheck(base, feeds, held, today, bootstrap):
         issue, speed_day = decision(base["speed_evidence"])
         if issue:
             held[name] = {"basis": seal, "kind": "speed", "reason": issue}
-        if name in held or ("speed_to" in base and today > base["speed_to"]):
+        speed_until = max(base["reviewed"], speed_day) + base["until"] - base["reviewed"]
+        if name in held or today > min(speed_until, base.get("speed_to", speed_until)):
             status = "speed conflict" if name in held else "speed expired"
             road = generic(road, name in held)
         else:

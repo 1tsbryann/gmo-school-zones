@@ -10,6 +10,7 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 
+import statutes
 from common import MIB, PROJECT, canonical, check, e7, sha, whole
 
 HOSTS = {}
@@ -84,7 +85,10 @@ def get(url, params=None, limit=20 * MIB, delay=0.65):
         time.sleep(2 ** (attempt + 1))
 
 
-def request(url, **params):
+def request(url, *, document_limit=None, **params):
+    if document_limit is not None:
+        check(not params, "unexpected document parameters")
+        return get(url, limit=document_limit, delay=2.0)
     for attempt in range(3):
         # Leave space between ArcGIS service requests, including requests for adjacent pages.
         data = json.loads(get(url, {**params, "f": "json"}, delay=2.0))
@@ -194,6 +198,8 @@ def guard(records, spec):
 
 def query(spec, fetch=request):
     """A failing count, duplicate ID, changed schema or truncated page invalidates the feed."""
+    if "adapter" in spec:
+        return statutes.query(spec, lambda url, limit: fetch(url, document_limit=limit))
     url = spec["endpoint"]
     meta = fetch(url)
     fields = sorted(set(spec["include"] + [spec["oid"], spec["key"]]))

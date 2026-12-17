@@ -21,6 +21,10 @@ def default_reason(feed, obj):
             5: "withdrawn • deconstruction",
             6: "withdrawn • removed asset",
         }.get(fields.get("CNSTRSTAT"), "held • installation unknown")
+    if obj.get("law"):
+        return "held • no reviewed linear reference"
+    if feed == "hpms-sd":
+        return "held • no approved directional match"
     if not obj.get("paths"):
         return "held • no geometry"
     if feed in ("md-public", "md-private", "md-charter"):

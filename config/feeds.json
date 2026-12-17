@@ -927,6 +927,94 @@
     },
     "where": "1=1"
   },
+  "hpms-sd": {
+    "endpoint": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_Current/FeatureServer/0",
+    "every": 28,
+    "include": [
+      "STATE_ID",
+      "COUNTY_ID",
+      "DATA_YEAR",
+      "ROUTE_ID",
+      "RouteNumber",
+      "BEGIN_POINT",
+      "END_POINT",
+      "FACILITY_TYPE",
+      "STRUCTURE_TYPE",
+      "MEDIAN_TYPE",
+      "THROUGH_LANES",
+      "IS_RESTRICTED",
+      "F_SYSTEM"
+    ],
+    "key": "OBJECTID",
+    "label": "FHWA · SD highway direction checks",
+    "layout": "6fd9c505322375c7657f8b7cd8016649626e8a3719314a1e2152b7c141f8ed3f",
+    "maximum": 95,
+    "minimum": 47,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BEGIN_POINT": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "COUNTY_ID": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "DATA_YEAR": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "END_POINT": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "FACILITY_TYPE": [
+          "esriFieldTypeSmallInteger",
+          "45a584a59bfb3aaa6737409d1b5382ac9cafcbae3a4f6108fce3d71d58288b0e"
+        ],
+        "F_SYSTEM": [
+          "esriFieldTypeSmallInteger",
+          "de65a94d4f17823c0da00892d70719417fdb572a92ed6e65dc0c21c9d0f2910a"
+        ],
+        "IS_RESTRICTED": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "MEDIAN_TYPE": [
+          "esriFieldTypeSmallInteger",
+          "15cedb32977aad074d961355502755722f920a896d4a1f6a8dba084951dc8149"
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ROUTE_ID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RouteNumber": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "STATE_ID": [
+          "esriFieldTypeSmallInteger",
+          "d07853c18aea22bab21c1db9a0a7e4dcf5b98f969f71ac51a5df4bef07cd1ffc"
+        ],
+        "STRUCTURE_TYPE": [
+          "esriFieldTypeSmallInteger",
+          "7622d9e16785fcc432c291f0c0bdc71516a853e68e337e5bc0512a68795cbe58"
+        ],
+        "THROUGH_LANES": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "STATE_ID=46 AND DATA_YEAR=2024 AND OBJECTID IN (16285763,16286275,16288705,16296976,16297647,16298613,16299992,16300271,16306051,16306946,16311458,16311474,16312689,16314331,16317040,16317372,16319297,16319361,16320957,16321138,16321263,16321700,16329412,16329999,16330975,16332796,16334621,16336280,16336468,16337909,16338194,16338602,16338679,16338725,16340255,16344137,16349631,16350392,16357415,16357712,16362488,16366205,16367041,16367067,16367213,16369816,16369836,16370572,16370753,16371245,16372458,16373324,16373625,16376804,16377076,16377722,16378285,16380142,16384993,16385404,16573584,16578692,16579457)"
+  },
   "md-charter": {
     "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/CharterSchool_gdb/FeatureServer/0",
     "every": 21,
@@ -1071,6 +1159,70 @@
     },
     "where": "ASSETTYPE=2"
   },
+  "norfolk-ne": {
+    "endpoint": "https://services5.arcgis.com/Gbmp5qaBUbr846rq/arcgis/rest/services/School_Signs/FeatureServer/0",
+    "every": 20,
+    "guard_field": "streetname",
+    "include": [
+      "signcategory",
+      "signtype",
+      "signcondition",
+      "streetname",
+      "fromstreetname",
+      "tostreetname",
+      "functional_class",
+      "survey_date"
+    ],
+    "key": "OBJECTID",
+    "label": "Norfolk NE school signs",
+    "layout": "136d0be378ed33f16fd2dcd19842157c6112872004f4702083b2edb280482a65",
+    "maximum": 5500,
+    "minimum": 2,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "fromstreetname": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "functional_class": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "signcategory": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "signcondition": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "signtype": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "streetname": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "survey_date": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "tostreetname": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
   "or-pbot": {
     "endpoint": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/225",
     "every": 14,
@@ -1117,6 +1269,15 @@
       "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "where": "SchoolZone='Y'"
+  },
+  "sd-rule": {
+    "adapter": "sd-school-rule",
+    "endpoint": "https://sdlegislature.gov/api/Rules/Rule/70%3A01%3A02%3A68.html",
+    "every": 10,
+    "label": "South Dakota · ARSD 70:01:02:68",
+    "layout": "7d9f3b7540de94b30f37639615a636c95e909999dd3a052268a99b84ba1d2e9a",
+    "maximum": 110,
+    "minimum": 23
   },
   "sea-beacons": {
     "endpoint": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/SRS/FeatureServer/1",
