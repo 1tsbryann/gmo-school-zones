@@ -103,8 +103,9 @@ function detail() {
   fact('Directed approaches',format(n('approaches')),format(n('verifiedApproaches'))+' with verified speeds')
   fact('Conditional speeds',format(n('conditional')),format(n('flashing'))+' depend on flashing lights')
   fact('Listed conditions',format(n('listed')),'Published times or conditions')
-  fact('Schedule completeness',n('speed') ? (100*n('scheduled')/n('speed')).toFixed(1)+'%' : '—',
-    format(n('scheduled'))+' of '+format(n('speed'))+' speed traces')
+  fact('Permanent speeds', format(n('permanent')), 'Apply at all hours, no calendar needed')
+  fact('Schedule completeness',n('conditional') ? (100*n('scheduled')/n('conditional')).toFixed(1)+'%' : '—',
+    format(n('scheduled'))+' of '+format(n('conditional'))+' conditional speeds')
   coverage(scope)
 }
 function measure() { return $('measure').value }
@@ -247,6 +248,11 @@ function health() {
     node('strong',format(total)+' ',chip)
     chip.append(document.createTextNode(title))
   }
+  if (report.discovery) {
+    const added=report.discovery.new.length, changed=report.discovery.changed.length
+    $('discovery').textContent='Weekly catalog scan found '+format(added)+' newly listed and '+format(changed)+
+      ' updated items compared with the last scan. These are leads for review. They add no road coverage on their own.'
+  }
   const agency = report.sources.filter(x=>x.intake)
   if (agency.length) {
     const rows = agency.reduce((n,src)=>n+src.seen,0)
@@ -313,8 +319,8 @@ function coverage(scope) {
       row(name,count(key),count('traces'))
     }
     $('gaps').textContent = count('traces') ?
-      format(count('traces')-count('speed'))+' traces have no verified speed. '+format(count('speed')-count('scheduled'))+
-      ' speed traces lack a usable schedule. The number of missing zones is unknown.' :
+      format(count('traces')-count('speed'))+' traces have no verified speed. '+format(count('conditional')-count('scheduled'))+
+      ' conditional speed traces lack a usable schedule. The number of missing zones is unknown.' :
       'No core road evidence in this release. Absence of a record does not rule out a school zone.'
   }
   const meta=report.frontage[filter]
@@ -368,7 +374,7 @@ function roadList(change=0) {
   page=change?Math.max(0,Math.min(page+change,Math.ceil(hits.length/size)-1)):0
   const start=page*size
   const tags={conflict:'Conflicting evidence',inferred:'Inferred caution',generic:'Speed unknown',
-    conditional:'Conditional',scheduled:'Schedule on file',flashing:'When flashing'}
+    permanent:'All hours',conditional:'Conditional',scheduled:'Schedule on file',flashing:'When flashing'}
   for (const [code,[name,src,id,status,mph,direction,until]] of hits.slice(start,start+size)) {
     const tr=node('tr',null,body)
     const street=node('td',name||'Unnamed trace',tr)

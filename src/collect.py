@@ -10,6 +10,7 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 
+import citydata
 import statutes
 from common import MIB, PROJECT, canonical, check, e7, sha, whole
 
@@ -198,6 +199,8 @@ def guard(records, spec):
 
 def query(spec, fetch=request):
     """A failing count, duplicate ID, changed schema or truncated page invalidates the feed."""
+    if spec.get("adapter") == "nyc-open-data":
+        return citydata.query(spec, lambda url, limit: fetch(url, document_limit=limit))
     if "adapter" in spec:
         return statutes.query(spec, lambda url, limit: fetch(url, document_limit=limit))
     url = spec["endpoint"]
@@ -279,26 +282,46 @@ def problem(exc):
     return "invalid response"
 
 
+DISCOVERY_VERSION = 2
+CATALOG_QUERIES = (
+    '"school zones" AND (Florida OR Broward OR Miami OR Palm OR Jacksonville)',
+    '("school speed" OR "school beacon" OR "school flasher" OR "school flashers")',
+    '"school zones" AND (street OR transportation OR speed)',
+    '("school crossing" OR "school zone") AND ("Miami-Dade" OR Broward OR Florida OR FDOT)',
+    '("school speed zone" OR "school slow zone" OR "school sign" OR "school speed limit")',
+    '("school zone" OR "school crossing" OR "speed limit") AND (Delaware OR Hawaii OR Maine OR Mississippi OR "West Virginia")',
+    '("school_zone" OR "schoolzone" OR "schoolzones" OR "flashing beacons") AND (road OR traffic OR speed OR school)',
+)
+
+
 def discover(fetch=request):
-    """Surface possible agency services only. A catalog match never activates an adapter."""
+    """Search a bounded number of pages. Leads never confer publication rights or enter the road set."""
     hits = {}
-    for expr in [
-        '"school zones" AND (Florida OR Broward OR Miami OR Palm OR Jacksonville)',
-        '"school speed" OR "school beacons" OR "school flashers"',
-        '"school zones" AND (street OR transportation OR speed)',
-    ]:
-        doc = fetch(
-            "https://www.arcgis.com/sharing/rest/search",
-            q=f'({expr}) AND type:"Feature Service" AND access:public',
-            num=50,
-            start=1,
-            sortField="modified",
-            sortOrder="desc",
-        )
-        for row in doc["results"]:
-            item = row["id"]
-            if len(item) == 32 and all(c in "0123456789abcdef" for c in item):
-                # Store only public catalog IDs and change dates, no publisher profiles.
-                hits[item] = int(row["modified"])
+    for expr in CATALOG_QUERIES:
+        start = 1
+        for _ in range(2):
+            doc = fetch(
+                "https://www.arcgis.com/sharing/rest/search",
+                q=f'({expr}) AND type:"Feature Service" AND access:public',
+                num=100,
+                start=start,
+                sortField="modified",
+                sortOrder="desc",
+            )
+            check(type(doc["results"]) is list and len(doc["results"]) <= 100, "catalog page")
+            for row in doc["results"]:
+                item = row["id"]
+                if len(item) == 32 and all(c in "0123456789abcdef" for c in item):
+                    # Store public catalog IDs and change dates, no publisher profiles.
+                    stamp = whole(row["modified"], 1, 10**15)
+                    hits[item] = max(hits.get(item, 0), stamp)
+            following = doc.get("nextStart", -1)
+            if following in (-1, 0):
+                break
+            check(
+                following == start + len(doc["results"]) and following > start,
+                "invalid catalog pagination",
+            )
+            start = following
     check(hits, "empty discovery")
     return hits

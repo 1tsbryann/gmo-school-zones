@@ -78,7 +78,34 @@ def geography(item):
     return sha(canonical([item["law"], item["fields"]["extent"]]))
 
 
+ARLINGTON_URL = (
+    "https://www.arlingtonva.us/Government/Programs/Transportation/"
+    "Vision-Zero/Action/Tools-and-Guidelines/Tools/Slow-Zones"
+)
+ARLINGTON_LAYOUT = sha(b"Arlington slow zone description and safety benefits v1")
+
+
+def arlington(raw):
+    # Bind the entire description. A wording change invalidates the reviewed
+    # claim even if a number still appears somewhere in the new paragraph.
+    parser = Body()
+    parser.feed(raw.decode("utf-8-sig"))
+    text = parser.finish()
+    labels = ("Purpose ", "Description ", "Safety Benefits", "Street Types and Context")
+    check(all(text.count(word) == 1 for word in labels), "ambiguous policy sections")
+    positions = [text.index(word) for word in labels]
+    check("Slow Zones" in text[: positions[0]] and positions == sorted(positions), "unexpected policy")
+    description = text[positions[1] : positions[2]].strip()
+    check(60 < len(description) < 5000, "empty or truncated description")
+    return {"static": dict(paths=[], fields=dict(terms=sha(canonical(description))))}
+
+
 def query(spec, download):
+    if spec["adapter"] == "arlington-policy":
+        check(spec["endpoint"] == ARLINGTON_URL, "unexpected publisher")
+        records = arlington(download(ARLINGTON_URL, limit=2 * MIB))
+        whole(len(records), spec["minimum"], spec["maximum"])
+        return records, ARLINGTON_LAYOUT
     if spec["adapter"] == "pinecrest-terms":
         check(spec["endpoint"] == PINE_URL, "unexpected publisher")
         records = pinecrest(download(PINE_URL, limit=2 * MIB))

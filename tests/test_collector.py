@@ -204,6 +204,21 @@ class Collection(unittest.TestCase):
         self.assertEqual(entries, {"a" * 32: 9})
         self.assertNotIn("roads", entries)
 
+    def test_discovery_checks_two_pages_and_deduplicates(self):
+        calls = []
+
+        def results(url, **params):
+            n = params["start"]
+            calls.append(n)
+            return {"nextStart": n + 1, "results": [dict(id="a" * 32, modified=10 - n)]}
+
+        self.assertEqual(collect.discover(results), {"a" * 32: 9})
+        self.assertEqual(calls, [1, 2] * len(collect.CATALOG_QUERIES))
+        with self.assertRaises(ValueError):
+            collect.discover(
+                lambda *a, **kw: {"nextStart": 1, "results": [dict(id="b" * 32, modified=10)]}
+            )
+
     def test_school_groups_repeated_not_counted(self):
         def fake(url, **kw):
             if kw.get("returnCountOnly"):

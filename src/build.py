@@ -233,10 +233,20 @@ def community_input(registry, previous, daily, today, online):
 def reference(previous, daily, today, online, fetch):
     old = previous.get("discovery", {})
     daily["discovery"] = old
-    if online and due(old, 7, today):
+    if online and (old.get("version") != collect.DISCOVERY_VERSION or due(old, 7, today)):
         try:
             hits = collect.discover(fetch)
-            daily["discovery"] = {"checked": today, "success": today, "items": hits}
+            previous_hits = old.get("items", {})
+            daily["discovery"] = {
+                "checked": today,
+                "success": today,
+                "items": hits,
+                "version": collect.DISCOVERY_VERSION,
+                "new": sorted(hits.keys() - previous_hits.keys()),
+                "changed": sorted(
+                    k for k in hits.keys() & previous_hits.keys() if hits[k] > previous_hits[k]
+                ),
+            }
         except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, IndexError) as exc:
             daily["discovery"] = failed(old, exc, today)
     school = previous.get("schools", {})

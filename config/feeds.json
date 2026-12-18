@@ -46,6 +46,130 @@
     },
     "where": "1=1"
   },
+  "arlington": {
+    "endpoint": "https://arlgis.arlingtonva.us/arcgis/rest/services/Project_Services/TEO_SpeedReductionCorridor/FeatureServer/0",
+    "every": 10,
+    "include": [
+      "STNAME",
+      "SpeedReduction",
+      "Description",
+      "Status",
+      "Date",
+      "Category"
+    ],
+    "key": "OBJECTID",
+    "label": "Arlington County school slow zones",
+    "layout": "aa3827b5edcb7f5a47b11b27b75eb3a6a6d85e0f2797ffab90825e607e7beedd",
+    "maximum": 600,
+    "minimum": 190,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "Category": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Date": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Description": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "STNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SpeedReduction": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Status": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "arlington-local": {
+    "endpoint": "https://arlgis.arlingtonva.us/arcgis/rest/services/Open_Data/od_Street_Network/FeatureServer/0",
+    "every": 17,
+    "include": [
+      "STNAME",
+      "STCLASS",
+      "SPEEDLIMIT",
+      "DIVIDED",
+      "ONEWAY",
+      "MAJORROAD",
+      "Owner"
+    ],
+    "key": "GIS_ID",
+    "label": "Arlington County · current local traffic checks",
+    "layout": "ee3f76f50b2d8f092b4825d6725cef5f54089de06e7a14ca2317fb30e9e1a680",
+    "maximum": 10628,
+    "minimum": 6540,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "DIVIDED": [
+          "esriFieldTypeString",
+          "e5405c36f139460b56059e4dd543495d45d9b93755e02bb7cf8e26ee9a3a0eff"
+        ],
+        "GIS_ID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "MAJORROAD": [
+          "esriFieldTypeString",
+          "e5405c36f139460b56059e4dd543495d45d9b93755e02bb7cf8e26ee9a3a0eff"
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ONEWAY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Owner": [
+          "esriFieldTypeString",
+          "b5f74084a24241f26deb5d34ae7d3b74f869113d2a3cd569b1541f2e6fbd7045"
+        ],
+        "SPEEDLIMIT": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "STCLASS": [
+          "esriFieldTypeSmallInteger",
+          "7b0e9b7e07a41bdfc569b582ce213f75cafd19ebe31d3de4b3a071b55879d9c6"
+        ],
+        "STNAME": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "arlington-policy": {
+    "adapter": "arlington-policy",
+    "endpoint": "https://www.arlingtonva.us/Government/Programs/Transportation/Vision-Zero/Action/Tools-and-Guidelines/Tools/Slow-Zones",
+    "every": 7,
+    "label": "Arlington County · static school zone policy",
+    "layout": "667b217b7257c9052abb21a80e61ca347b3efc1b10525cd57a71cec464baf288",
+    "maximum": 1,
+    "minimum": 1
+  },
   "austin": {
     "endpoint": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/School_Zones/FeatureServer/0",
     "every": 10,
@@ -150,6 +274,110 @@
     },
     "where": "PERMID IN (10321,12027,12802,13186,13189,13190,14534,14535,14549,16435,16446,31860,3428,3534,3545,3608,3628,3636,3637,37997,38020,42663,42664,42667,42668,42669,42671,42709,4331,4341,47511,53314,55829,60445,60446,60447,62132,70262,70268,70272,71575,76002,76009,76718,76719)"
   },
+  "bc-road-check-1": {
+    "endpoint": "https://bcgishub.broward.org/server/rest/services/GeoHubDownloads/Broward_County_Streets/FeatureServer/0",
+    "every": 11,
+    "include": [
+      "PERMID",
+      "STREETNAME",
+      "L_CITY",
+      "R_CITY",
+      "ALIAS"
+    ],
+    "key": "GLOBALID",
+    "label": "Broward · surface street reference 1",
+    "layout": "f7b2068b283ad0322f4413438b4cb4285cf790907f60c2f809f49ac0fd7d0fce",
+    "maximum": 207,
+    "minimum": 55,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ALIAS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GLOBALID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "L_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "PERMID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "R_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETNAME": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "PERMID IN (3428,3545,3628,3637,5206,5230,5521,6068,6593,6595,7431,7433,8089,8215,9626,9628,10132,10837,12212,13236,13555,14330,14535,15838,16005,17221,17328,18233,18960,19294,20415,20703,21085,22760,24658,26832,27910,29405,30036,31079,31386,31388,31593,33304,34795,34803,35513,37279,37299,37314,38020,40439,46722,51359,51467,52192,53314,56658,56667,56812,59749,59751,61254,61256,71489,71491,71508,73179,74190)"
+  },
+  "bc-road-check-2": {
+    "endpoint": "https://bcgishub.broward.org/server/rest/services/GeoHubDownloads/Broward_County_Streets/FeatureServer/0",
+    "every": 11,
+    "include": [
+      "PERMID",
+      "STREETNAME",
+      "L_CITY",
+      "R_CITY",
+      "ALIAS"
+    ],
+    "key": "GLOBALID",
+    "label": "Broward · surface street reference 2",
+    "layout": "f7b2068b283ad0322f4413438b4cb4285cf790907f60c2f809f49ac0fd7d0fce",
+    "maximum": 204,
+    "minimum": 54,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ALIAS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GLOBALID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "L_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "PERMID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "R_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETNAME": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "PERMID IN (3534,3608,3636,4549,5207,5381,5524,6475,6594,7235,7432,7619,8214,9625,9627,9629,10321,10838,12213,13553,14316,14534,14549,16004,16288,17233,18066,18234,18961,19297,20443,20807,22759,24657,24659,26833,29404,29406,31069,31385,31387,31389,31860,33318,34796,35512,35528,37281,37313,37997,40377,40451,47511,51466,52189,52196,55829,56661,56771,58892,59750,59752,61255,61257,71490,71507,71509,74189)"
+  },
   "bc-state-check": {
     "endpoint": "https://bcgishub.broward.org/server/rest/services/GeoHubDownloads/Broward_County_Streets/FeatureServer/0",
     "every": 9,
@@ -220,6 +448,7 @@
     "layout": "57cdc83608e82502e21dc19d496b6482f2b1dd2cc5353eab23b728d215608e38",
     "maximum": 5500,
     "minimum": 2000,
+    "neighborhood_metres": 52,
     "oid": "objectid",
     "signature": {
       "fields": {
@@ -287,6 +516,7 @@
     "layout": "189bb61f4e2aae6ea6f4a175da02d5a7a1f7d177ff5a7dc7cdc98c5be17bdb9e",
     "maximum": 2200,
     "minimum": 700,
+    "neighborhood_metres": 52,
     "oid": "OBJECTID",
     "signature": {
       "fields": {
@@ -1226,6 +1456,134 @@
     },
     "where": "(MUTCDCODE LIKE 'S5%' OR MUTCDCODE LIKE 'S4%' OR DESCRIPTION LIKE '%SCHOOL SPEED%')"
   },
+  "ga-atlanta": {
+    "endpoint": "https://services2.arcgis.com/zLeajbicrDRLQcny/arcgis/rest/services/School_Zones_with_Schedules/FeatureServer/0",
+    "every": 21,
+    "include": [
+      "RouteNumbe",
+      "RoadName",
+      "From_",
+      "To_",
+      "MilePoint",
+      "MilePoint2",
+      "County",
+      "Functional",
+      "StateRoute",
+      "RouteID",
+      "Speedlimit"
+    ],
+    "key": "OBJECTID",
+    "key_by_content": true,
+    "label": "Atlanta · school road checks",
+    "layout": "fd1ddc06ac478eaa504f5af1c3d6153df3a4548c694353fcdc401889f4be82a9",
+    "maximum": 280,
+    "minimum": 75,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "County": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "From_": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Functional": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "MilePoint": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "MilePoint2": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "RoadName": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RouteID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RouteNumbe": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Speedlimit": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "StateRoute": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "To_": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "ga-sandy-springs": {
+    "endpoint": "https://services5.arcgis.com/buITjRsK0rZsAXbQ/arcgis/rest/services/School_Zones/FeatureServer/0",
+    "every": 21,
+    "include": [
+      "RoadName",
+      "From_",
+      "To_",
+      "Length",
+      "SpeedLimit"
+    ],
+    "key": "OBJECTID",
+    "key_by_content": true,
+    "label": "Sandy Springs · school streets",
+    "layout": "62468309a269ff121ee00153bf6f06fbedd502887d84196dd47d534564a5a5b9",
+    "maximum": 38,
+    "minimum": 10,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "From_": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Length": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "RoadName": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SpeedLimit": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "To_": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
   "hpms-fl": {
     "endpoint": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_Current/FeatureServer/0",
     "every": 25,
@@ -1401,6 +1759,94 @@
       "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "where": "STATE_ID=46 AND DATA_YEAR=2024 AND OBJECTID IN (16285763,16286275,16288705,16296976,16297647,16298613,16299992,16300271,16306051,16306946,16311458,16311474,16312689,16314331,16317040,16317372,16319297,16319361,16320957,16321138,16321263,16321700,16329412,16329999,16330975,16332796,16334621,16336280,16336468,16337909,16338194,16338602,16338679,16338725,16340255,16344137,16349631,16350392,16357415,16357712,16362488,16366205,16367041,16367067,16367213,16369816,16369836,16370572,16370753,16371245,16372458,16373324,16373625,16376804,16377076,16377722,16378285,16380142,16384993,16385404,16573584,16578692,16579457)"
+  },
+  "hpms-tx": {
+    "endpoint": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_Current/FeatureServer/0",
+    "every": 28,
+    "include": [
+      "STATE_ID",
+      "COUNTY_ID",
+      "DATA_YEAR",
+      "ROUTE_ID",
+      "RouteNumber",
+      "BEGIN_POINT",
+      "END_POINT",
+      "FACILITY_TYPE",
+      "STRUCTURE_TYPE",
+      "MEDIAN_TYPE",
+      "THROUGH_LANES",
+      "IS_RESTRICTED",
+      "F_SYSTEM"
+    ],
+    "key": "OBJECTID",
+    "label": "FHWA · Texas school road checks",
+    "layout": "6fd9c505322375c7657f8b7cd8016649626e8a3719314a1e2152b7c141f8ed3f",
+    "maximum": 20,
+    "minimum": 8,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BEGIN_POINT": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "COUNTY_ID": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "DATA_YEAR": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "END_POINT": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "FACILITY_TYPE": [
+          "esriFieldTypeSmallInteger",
+          "45a584a59bfb3aaa6737409d1b5382ac9cafcbae3a4f6108fce3d71d58288b0e"
+        ],
+        "F_SYSTEM": [
+          "esriFieldTypeSmallInteger",
+          "de65a94d4f17823c0da00892d70719417fdb572a92ed6e65dc0c21c9d0f2910a"
+        ],
+        "IS_RESTRICTED": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "MEDIAN_TYPE": [
+          "esriFieldTypeSmallInteger",
+          "15cedb32977aad074d961355502755722f920a896d4a1f6a8dba084951dc8149"
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ROUTE_ID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RouteNumber": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "STATE_ID": [
+          "esriFieldTypeSmallInteger",
+          "d07853c18aea22bab21c1db9a0a7e4dcf5b98f969f71ac51a5df4bef07cd1ffc"
+        ],
+        "STRUCTURE_TYPE": [
+          "esriFieldTypeSmallInteger",
+          "7622d9e16785fcc432c291f0c0bdc71516a853e68e337e5bc0512a68795cbe58"
+        ],
+        "THROUGH_LANES": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "STATE_ID=48 AND DATA_YEAR=2024 AND OBJECTID IN (18685246,18687191,18695184,18699016,18702507,18711294,18714048,18717984,18722652,18761078,18767010,18944253)"
   },
   "md-charter": {
     "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/CharterSchool_gdb/FeatureServer/0",
@@ -1639,6 +2085,55 @@
     },
     "where": "ASSETTYPE=2"
   },
+  "nj-hoboken": {
+    "endpoint": "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Hoboken_School_Zones/FeatureServer/0",
+    "every": 21,
+    "include": [
+      "Street",
+      "From_",
+      "To_",
+      "Type",
+      "Regulation"
+    ],
+    "key": "FID",
+    "key_by_content": true,
+    "label": "Hoboken · school streets",
+    "layout": "9acd5a937fa11f95ca72344c4a1d5fedb23e5d83a5230c733dacc9dced4fc1aa",
+    "maximum": 70,
+    "minimum": 16,
+    "oid": "FID",
+    "signature": {
+      "fields": {
+        "FID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "From_": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Regulation": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Street": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "To_": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Type": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
   "norfolk-ne": {
     "endpoint": "https://services5.arcgis.com/Gbmp5qaBUbr846rq/arcgis/rest/services/School_Signs/FeatureServer/0",
     "every": 20,
@@ -1699,6 +2194,917 @@
         ]
       },
       "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "nyc-lines": {
+    "adapter": "nyc-open-data",
+    "dataset": "inkn-q76z",
+    "endpoint": "https://data.cityofnewyork.us/resource/inkn-q76z.json",
+    "every": 9,
+    "label": "NYC OTI · centerline and permitted flow",
+    "layout": "0ee229146522c487656703b26fd3594763d8a783ecebf82d85d9861741d07fb9",
+    "maximum": 838,
+    "minimum": 754,
+    "segments": [
+      3477,
+      4012,
+      4139,
+      4142,
+      4248,
+      4363,
+      4365,
+      4581,
+      4582,
+      4601,
+      4602,
+      4605,
+      4773,
+      4799,
+      4800,
+      4801,
+      4949,
+      5133,
+      5134,
+      5412,
+      5413,
+      5414,
+      5415,
+      5416,
+      5789,
+      6601,
+      6611,
+      6612,
+      6614,
+      6615,
+      6883,
+      6884,
+      7297,
+      7298,
+      7299,
+      7300,
+      7301,
+      8592,
+      9105,
+      9106,
+      9298,
+      9299,
+      9899,
+      9900,
+      10802,
+      10803,
+      11242,
+      11243,
+      11368,
+      11369,
+      11372,
+      11463,
+      11766,
+      11767,
+      11768,
+      12938,
+      12939,
+      12940,
+      13404,
+      13405,
+      13419,
+      13420,
+      13517,
+      13518,
+      13667,
+      13943,
+      13944,
+      13945,
+      13949,
+      13950,
+      13983,
+      13984,
+      13985,
+      15236,
+      15880,
+      15881,
+      16226,
+      16228,
+      16488,
+      16489,
+      16583,
+      16584,
+      16585,
+      16593,
+      16689,
+      16766,
+      16767,
+      16790,
+      16791,
+      17058,
+      17059,
+      17060,
+      17132,
+      17418,
+      17429,
+      17430,
+      17433,
+      19592,
+      19593,
+      19768,
+      19771,
+      19786,
+      20075,
+      20076,
+      20077,
+      20169,
+      20206,
+      20207,
+      21434,
+      21435,
+      21460,
+      21461,
+      21462,
+      21735,
+      21770,
+      21771,
+      21864,
+      21865,
+      21866,
+      21880,
+      21881,
+      22535,
+      22536,
+      22537,
+      23197,
+      23198,
+      23466,
+      23469,
+      24035,
+      24036,
+      24037,
+      24179,
+      24180,
+      24581,
+      24677,
+      24698,
+      24699,
+      24756,
+      25075,
+      25078,
+      25109,
+      25110,
+      25111,
+      25112,
+      25216,
+      25217,
+      25218,
+      25624,
+      25625,
+      25626,
+      25864,
+      26427,
+      26428,
+      26610,
+      26611,
+      26748,
+      26749,
+      26752,
+      26753,
+      26754,
+      26842,
+      27937,
+      27938,
+      28046,
+      28060,
+      28061,
+      28062,
+      28073,
+      28074,
+      28075,
+      28090,
+      28208,
+      28209,
+      28412,
+      28413,
+      28458,
+      28563,
+      28767,
+      28891,
+      28910,
+      28911,
+      29126,
+      29127,
+      29128,
+      29140,
+      29180,
+      29181,
+      29665,
+      29666,
+      29667,
+      29921,
+      29922,
+      29923,
+      29998,
+      29999,
+      30024,
+      30025,
+      30186,
+      30671,
+      30674,
+      31155,
+      31353,
+      31355,
+      31701,
+      31702,
+      31910,
+      31911,
+      31912,
+      32099,
+      32232,
+      32235,
+      32236,
+      32245,
+      32249,
+      32257,
+      32258,
+      32315,
+      33401,
+      33402,
+      33403,
+      33666,
+      33746,
+      33747,
+      33750,
+      33751,
+      34046,
+      34103,
+      34104,
+      34125,
+      34126,
+      34275,
+      34276,
+      34584,
+      34587,
+      34627,
+      34654,
+      34655,
+      34716,
+      34717,
+      34725,
+      34726,
+      34971,
+      34992,
+      34993,
+      35088,
+      35089,
+      35870,
+      35871,
+      35877,
+      35878,
+      35905,
+      35906,
+      35954,
+      35955,
+      36014,
+      36015,
+      36095,
+      36096,
+      36665,
+      36666,
+      37488,
+      37489,
+      37497,
+      37498,
+      37499,
+      38224,
+      38225,
+      38572,
+      38573,
+      39019,
+      39020,
+      39781,
+      39782,
+      40006,
+      40007,
+      40153,
+      40154,
+      40155,
+      40159,
+      40160,
+      40567,
+      40568,
+      40582,
+      40583,
+      40611,
+      40642,
+      40643,
+      43639,
+      43646,
+      43693,
+      43694,
+      43695,
+      43745,
+      43746,
+      43747,
+      43748,
+      43795,
+      43796,
+      43797,
+      43920,
+      43921,
+      44069,
+      44070,
+      44071,
+      44091,
+      44158,
+      44159,
+      44451,
+      44453,
+      44628,
+      44784,
+      44785,
+      45192,
+      45193,
+      45442,
+      45467,
+      45499,
+      45500,
+      45814,
+      45815,
+      46004,
+      46005,
+      46006,
+      46547,
+      46548,
+      46549,
+      46550,
+      46711,
+      46712,
+      47031,
+      47121,
+      47122,
+      47123,
+      47289,
+      47342,
+      47343,
+      47486,
+      47487,
+      47587,
+      47588,
+      48123,
+      48124,
+      48383,
+      48384,
+      48648,
+      48649,
+      48650,
+      48806,
+      48807,
+      48809,
+      48822,
+      48949,
+      48950,
+      48951,
+      48952,
+      50323,
+      50324,
+      50328,
+      50337,
+      50338,
+      50364,
+      50396,
+      50397,
+      50865,
+      50937,
+      50938,
+      50939,
+      50982,
+      50983,
+      50984,
+      51867,
+      51868,
+      51869,
+      52591,
+      52592,
+      52596,
+      52597,
+      52603,
+      52604,
+      53248,
+      53249,
+      53376,
+      53377,
+      53378,
+      53454,
+      53455,
+      53456,
+      54473,
+      54474,
+      54479,
+      54648,
+      54649,
+      54650,
+      54657,
+      54851,
+      54852,
+      55291,
+      55292,
+      56206,
+      56207,
+      56339,
+      56340,
+      56341,
+      56389,
+      56390,
+      56391,
+      57485,
+      57486,
+      57639,
+      57678,
+      57679,
+      58529,
+      58530,
+      58532,
+      58533,
+      58579,
+      58580,
+      58595,
+      58596,
+      58597,
+      58733,
+      58734,
+      58735,
+      58736,
+      58983,
+      58984,
+      58985,
+      59524,
+      59687,
+      59688,
+      59877,
+      59881,
+      60036,
+      60037,
+      60197,
+      60252,
+      60289,
+      60460,
+      60461,
+      60507,
+      60508,
+      60554,
+      60904,
+      60905,
+      60941,
+      61361,
+      61363,
+      61364,
+      61688,
+      61725,
+      61732,
+      61763,
+      61764,
+      61765,
+      61766,
+      61798,
+      61799,
+      62150,
+      62151,
+      62203,
+      62204,
+      62401,
+      62402,
+      62405,
+      62423,
+      62439,
+      62440,
+      62722,
+      62723,
+      62724,
+      62744,
+      63033,
+      63034,
+      63155,
+      63156,
+      63203,
+      63388,
+      63389,
+      63683,
+      63684,
+      63742,
+      64199,
+      64260,
+      64444,
+      64445,
+      64446,
+      64758,
+      64759,
+      64790,
+      64792,
+      65043,
+      65044,
+      66113,
+      66114,
+      66220,
+      66252,
+      66253,
+      66259,
+      66286,
+      66294,
+      66332,
+      66479,
+      66481,
+      66498,
+      66499,
+      66500,
+      66990,
+      66991,
+      67591,
+      67592,
+      67892,
+      68437,
+      68438,
+      68582,
+      68748,
+      68749,
+      68799,
+      68800,
+      68817,
+      68818,
+      68819,
+      69216,
+      69438,
+      69439,
+      69600,
+      69700,
+      69701,
+      69702,
+      70694,
+      70695,
+      70696,
+      70704,
+      70725,
+      70965,
+      71116,
+      71117,
+      71172,
+      71279,
+      71280,
+      71347,
+      71348,
+      71372,
+      71376,
+      71741,
+      71742,
+      71895,
+      71896,
+      71950,
+      71951,
+      71967,
+      71968,
+      72215,
+      72216,
+      72217,
+      72408,
+      72631,
+      72663,
+      72744,
+      72770,
+      72894,
+      72914,
+      73002,
+      73003,
+      73008,
+      73009,
+      73046,
+      73061,
+      73062,
+      73063,
+      73064,
+      73592,
+      73593,
+      73594,
+      73606,
+      73607,
+      73690,
+      73691,
+      73783,
+      73784,
+      73954,
+      73955,
+      74070,
+      74071,
+      74184,
+      74185,
+      74186,
+      74258,
+      74259,
+      74274,
+      74275,
+      75103,
+      75104,
+      75105,
+      75533,
+      75534,
+      76047,
+      76048,
+      77523,
+      77532,
+      78134,
+      78799,
+      79512,
+      79546,
+      80143,
+      80144,
+      80145,
+      80165,
+      80166,
+      80167,
+      80403,
+      80404,
+      80611,
+      80612,
+      80763,
+      80764,
+      80765,
+      80826,
+      81207,
+      81208,
+      81209,
+      81300,
+      81301,
+      81302,
+      81524,
+      81525,
+      81706,
+      81708,
+      81729,
+      81730,
+      81731,
+      81732,
+      81851,
+      82416,
+      82501,
+      82502,
+      82577,
+      82578,
+      82579,
+      82644,
+      82646,
+      82647,
+      82673,
+      82674,
+      82726,
+      82728,
+      82743,
+      82744,
+      83037,
+      83038,
+      83053,
+      83054,
+      83390,
+      83392,
+      83393,
+      83668,
+      83669,
+      83870,
+      84269,
+      84292,
+      84293,
+      84724,
+      84725,
+      84726,
+      84848,
+      84942,
+      84948,
+      84952,
+      84953,
+      85013,
+      85014,
+      85029,
+      85030,
+      85031,
+      85197,
+      85198,
+      85199,
+      85284,
+      85288,
+      85310,
+      85311,
+      85450,
+      85451,
+      85464,
+      85925,
+      86053,
+      86054,
+      86055,
+      86058,
+      86059,
+      86206,
+      86207,
+      86490,
+      86491,
+      86492,
+      86493,
+      86632,
+      86633,
+      86662,
+      86812,
+      86813,
+      86814,
+      86816,
+      86822,
+      86823,
+      87345,
+      87378,
+      87379,
+      87380,
+      87484,
+      87485,
+      87863,
+      88430,
+      88431,
+      88432,
+      88638,
+      88639,
+      88915,
+      89616,
+      90384,
+      90385,
+      90790,
+      90953,
+      91052,
+      91350,
+      91644,
+      91853,
+      91854,
+      91858,
+      91859,
+      92381,
+      92673,
+      92766,
+      92799,
+      92800,
+      92815,
+      92816,
+      92961,
+      93854,
+      93869,
+      93870,
+      94243,
+      94607,
+      94684,
+      94685,
+      94688,
+      94713,
+      95719,
+      95955,
+      96976,
+      96977,
+      97251,
+      97526,
+      97527,
+      97528,
+      97759,
+      99471,
+      99802,
+      100588,
+      100624,
+      100625,
+      101349,
+      101350,
+      101684,
+      101743,
+      101744,
+      102260,
+      102261,
+      103491,
+      114571,
+      115651,
+      117465,
+      117552,
+      117791,
+      120913,
+      121351,
+      123890,
+      141343,
+      141344,
+      142663,
+      150158,
+      150518,
+      150564,
+      150578,
+      151378,
+      151379,
+      154913,
+      154950,
+      161445,
+      161485,
+      161609,
+      166019,
+      166904,
+      168160,
+      170524,
+      171956,
+      172139,
+      172763,
+      176439,
+      176442,
+      180456,
+      181298,
+      181502,
+      183051,
+      183473,
+      183480,
+      183488,
+      183494,
+      183605,
+      183608,
+      183626,
+      183667,
+      183708,
+      185213,
+      189705,
+      189711,
+      189746,
+      189930,
+      190191,
+      190825,
+      191086,
+      191228,
+      191258,
+      193772,
+      194766,
+      194906,
+      194955,
+      194956,
+      195608,
+      200793,
+      200795,
+      203674,
+      203916,
+      204420,
+      207617,
+      208235,
+      208238,
+      208262,
+      208334
+    ],
+    "signature": "e8450cd9d366b615b08b1ed0c1eba19dfc8956a213a1592a53dae5a8b7d94ab0"
+  },
+  "nyc-orders": {
+    "adapter": "nyc-open-data",
+    "dataset": "qt6m-xctn",
+    "endpoint": "https://data.cityofnewyork.us/resource/qt6m-xctn.json",
+    "every": 10,
+    "label": "New York City DOT · current sign work orders",
+    "layout": "96ef95547fdd3fa766a9434a08cd515dc0ab4c0ed5a83bd82102ba9e50a894ee",
+    "maximum": 6500,
+    "minimum": 2800,
+    "signature": "9891f49e6bd00da2eed9f099fdad86e5a28f1067c75a2ce26ac55be65aedc7a2"
+  },
+  "or-deschutes": {
+    "endpoint": "https://services1.arcgis.com/znO8Hz1SuVVohYhZ/arcgis/rest/services/School_Zones/FeatureServer/0",
+    "every": 21,
+    "include": [
+      "Road_Num",
+      "Road",
+      "Type_Speed",
+      "Jurisdict",
+      "Length_MI"
+    ],
+    "key": "OBJECTID",
+    "key_by_content": true,
+    "label": "Deschutes County · school streets",
+    "layout": "8c06c8c9e4ee149a4103608a3458a48812040eb1e827077030fc33702d9c9491",
+    "maximum": 28,
+    "minimum": 6,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "Jurisdict": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Length_MI": [
+          "esriFieldTypeSingle",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "Road": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Road_Num": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Type_Speed": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
       "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "where": "1=1"
@@ -2035,6 +3441,420 @@
       "subtypes": "545c8c9e9321524256c742bd0a337f8bb39c85fe65665e6e4b29b715e179892e"
     },
     "where": "SIGNTYPE LIKE 'S%' OR UPPER(UNITDESC) LIKE '%SCHOOL%' OR UPPER(TEXT) LIKE '%SCHOOL%'"
+  },
+  "tx-colony": {
+    "endpoint": "https://services7.arcgis.com/NtagReHcEIgwlvoP/arcgis/rest/services/School_Speed_Zones/FeatureServer/145",
+    "every": 21,
+    "include": [
+      "StreetName",
+      "SpeedLimit",
+      "SchoolName",
+      "MorningStart",
+      "MorningEnd",
+      "AfternoonStart",
+      "AfternoonStop",
+      "MidDayStart",
+      "MidDayEnd"
+    ],
+    "key": "OBJECTID",
+    "key_by_content": true,
+    "label": "The Colony · school speed zones",
+    "layout": "ac979e762c30a6a1145244e45e0751fc2f3e825738f75582b2fbf23f5d255ae5",
+    "maximum": 55,
+    "minimum": 13,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "AfternoonStart": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "AfternoonStop": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "MidDayEnd": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "MidDayStart": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "MorningEnd": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "MorningStart": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "SchoolName": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SpeedLimit": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "StreetName": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "tx-dallas": {
+    "endpoint": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/TrafficControlDevices/FeatureServer/9",
+    "every": 10,
+    "include": [
+      "FLASHERS",
+      "StreetName",
+      "BlockCO",
+      "ExtentCO",
+      "School",
+      "OrdinDate",
+      "OrdinNumber",
+      "SpeedLimit",
+      "TPFunction",
+      "Divided",
+      "Lanes",
+      "Status"
+    ],
+    "key": "GIS_ID",
+    "label": "Dallas school streets",
+    "layout": "4f2f9eb572bc83196e4016286f2261428020407dcb976d45f17cadc588ba745e",
+    "maximum": 1050,
+    "minimum": 500,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BlockCO": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Divided": [
+          "esriFieldTypeInteger",
+          "ebcfbab339cad4c1499e1f592e3bcf0887a8fb382baef37ab9ec87c47fb59775"
+        ],
+        "ExtentCO": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "FLASHERS": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "GIS_ID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "Lanes": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "OrdinDate": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "OrdinNumber": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "School": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SpeedLimit": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "Status": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "StreetName": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "TPFunction": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "tx-frisco": {
+    "endpoint": "https://services6.arcgis.com/OGXLcOSnuy0GwFwi/arcgis/rest/services/FriscoTrans_ODH/FeatureServer/3",
+    "every": 20,
+    "include": [
+      "LOCATION",
+      "SCHOOL",
+      "TIMES_ACTI",
+      "MPH_ACTIVE"
+    ],
+    "key": "OBJECTID",
+    "key_by_content": true,
+    "label": "Frisco transportation school zones",
+    "layout": "6f863eff03b6da7c4b74c374afb3ff59fc989ffb563f1534f0058ed0883fdaa3",
+    "maximum": 900,
+    "minimum": 20,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "LOCATION": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "MPH_ACTIVE": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "SCHOOL": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "TIMES_ACTI": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "tx-georgetown": {
+    "endpoint": "https://gis.georgetowntexas.gov/arcgis/rest/services/Transportation/Transportation_WebMap/MapServer/625",
+    "every": 21,
+    "include": [
+      "NAME",
+      "SPEED",
+      "SCHOOL",
+      "SCHOOL_NM"
+    ],
+    "key": "OBJECTID",
+    "key_by_content": true,
+    "label": "Georgetown · school streets",
+    "layout": "818dbcf86f511a5cf2bbec78339bc5c4a1b56f3568a4ccb13f5d364de8384661",
+    "maximum": 80,
+    "minimum": 16,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "NAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "SCHOOL": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SCHOOL_NM": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SPEED": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "tx-lubbock": {
+    "endpoint": "https://pubgis.ci.lubbock.tx.us/server/rest/services/Layers/Traffic_Hub/FeatureServer/5",
+    "every": 21,
+    "include": [
+      "SZSTREETNAME",
+      "SZTRAVELDIR",
+      "SZLOCATION",
+      "SZSPEED",
+      "SCHOOLNAME",
+      "SZORDNO",
+      "SZORDDATE"
+    ],
+    "key": "GlobalID",
+    "label": "Lubbock · school ordinance limits",
+    "layout": "aa6084c9fba36b03ad107d1d3f1a2a39ad966eec013676e506ef4e56bce25e5e",
+    "maximum": 180,
+    "minimum": 40,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "GlobalID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "SCHOOLNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SZLOCATION": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SZORDDATE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SZORDNO": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SZSPEED": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SZSTREETNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SZTRAVELDIR": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "46164a322298734870bac463c57a664e03ec9cb157fbf78849de0fa170925948"
+    },
+    "where": "1=1"
+  },
+  "tx-schertz": {
+    "endpoint": "https://services.arcgis.com/NGuKzvJQy9g5KIWy/arcgis/rest/services/School_Zone_Road_Centerline/FeatureServer/0",
+    "every": 21,
+    "include": [
+      "UNIQUEID",
+      "ROADSEGID",
+      "MSAG_NAME",
+      "CITY",
+      "ROADCLASS",
+      "MTFCC_CODE",
+      "JURISDICT"
+    ],
+    "key": "OBJECTID",
+    "key_by_content": true,
+    "label": "Schertz · school bus street checks",
+    "layout": "43cb45a0a181c6b62089f68aee82f9033e83e4490be4bb34e00c1ce767fc55f6",
+    "maximum": 130,
+    "minimum": 34,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "CITY": [
+          "esriFieldTypeString",
+          "961b9643a5aad35d50a863d97bf418af65f6518becaa325185b7a854fcc6b8ec"
+        ],
+        "JURISDICT": [
+          "esriFieldTypeString",
+          "aeeda5dcaa94c83cf0405c7a32c33816fa8680f9719fe100a2c387cfda93bf33"
+        ],
+        "MSAG_NAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "MTFCC_CODE": [
+          "esriFieldTypeString",
+          "3c6ebc197e2b65ed3d744c72a2cdc43ed7d82fbb682c8f8c0e7e89abdd202341"
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ROADCLASS": [
+          "esriFieldTypeInteger",
+          "f513c3d237d768b69fc039df6e033d6dd0ed7cea384b1a0b87073c6cb087476a"
+        ],
+        "ROADSEGID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "UNIQUEID": [
+          "esriFieldTypeGUID",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
+  "vt-burlington": {
+    "endpoint": "https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/SchoolZones/FeatureServer/0",
+    "every": 21,
+    "include": [
+      "Street",
+      "Ordinance_Section",
+      "Ordinance_Sebsection",
+      "Ordinance",
+      "Conflict"
+    ],
+    "key": "OBJECTID",
+    "key_by_content": true,
+    "label": "Burlington · school streets",
+    "layout": "c65cd17696e136f083fdbf1e6c4f3993a91329fb44e39226ec7969f49205ae82",
+    "maximum": 65,
+    "minimum": 18,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "Conflict": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "Ordinance": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Ordinance_Sebsection": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Ordinance_Section": [
+          "esriFieldTypeString",
+          "f9b130c25c6bb347f4edb7ab588a67d5737ccbc29b947481ad3dcbb3214bebc3"
+        ],
+        "Street": [
+          "esriFieldTypeString",
+          "f85b20cab714cef9588c3ecbf97b1291f12ab36d96d6cad94772fa841c327f21"
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
   },
   "wa-sdot": {
     "endpoint": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/School_Zones_CDL/FeatureServer/0",

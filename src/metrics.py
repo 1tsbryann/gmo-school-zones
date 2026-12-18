@@ -50,7 +50,7 @@ class Counts:
         else:
             counts["generic"] += 1
         if road.get("rule"):
-            counts["scheduled"] += 1
+            counts["permanent" if road["activation"] == "permanent" else "scheduled"] += 1
         if road.get("times"):
             counts["listed"] += 1
 
@@ -123,6 +123,8 @@ def directory(state):
                 if not road.get("mph")
                 else "flashing"
                 if road["activation"] == "flashing"
+                else "permanent"
+                if road["activation"] == "permanent"
                 else "scheduled"
                 if road.get("rule")
                 else "conditional"
@@ -243,6 +245,7 @@ def dashboard(state, publication, checked, run_id):
             }
             for code, item in state.get("frontage", {}).items()
         },
+        discovery={k: state["discovery"].get(k, []) for k in ("new", "changed")},
         sources=freshness,
         errors=sum(bool(r.get("error")) for r in freshness),
         held=len(state["held"]),

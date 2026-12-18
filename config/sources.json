@@ -11,6 +11,18 @@
     "url": "https://www.arcgis.com/home/item.html?id=8b0eb2b963634059b4f6dd9df68c9b60",
     "vintage": 0
   },
+  "arlington": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "Arlington County, Virginia street network and traffic engineering traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "arlington",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "Arlington County school slow zones",
+    "region": "open-east",
+    "ttl": 85,
+    "url": "https://arlgis.arlingtonva.us/arcgis/rest/services/Project_Services/TEO_SpeedReductionCorridor/FeatureServer/0",
+    "vintage": 0
+  },
   "bc-aga-days": {
     "adapter": "calendar",
     "baseline": 20804,
@@ -211,6 +223,30 @@
     "url": "https://cotinter.leoncountyfl.gov/cotinter/rest/services/Vector/COT_Cityworks_Signs_WM/MapServer/1",
     "vintage": 0
   },
+  "ga-atlanta": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of Atlanta Department of Transportation and Georgia DOT traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "ga-atlanta",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "City of Atlanta school zones, GDOT list of roadways 12-05-22",
+    "region": "open-east",
+    "ttl": 75,
+    "url": "https://www.arcgis.com/home/item.html?id=ccf05e88e7ae465b8881fafed0768609",
+    "vintage": 0
+  },
+  "ga-sandy-springs": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of Sandy Springs, Georgia traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "ga-sandy-springs",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "City of Sandy Springs, Georgia, permitted school zones",
+    "region": "open-east",
+    "ttl": 75,
+    "url": "https://www.arcgis.com/home/item.html?id=0cd90b97a74940ccb04edad793a7e6aa",
+    "vintage": 0
+  },
   "mdc-approaches": {
     "adapter": "approved",
     "baseline": 20804,
@@ -259,6 +295,42 @@
     "url": "https://norfolkne.gov/citycode/sections/Chapter%2024/Chapter%2024%20Section%20111.htm",
     "vintage": 20036
   },
+  "nj-hoboken": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of Hoboken Department of Transportation and Parking traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "nj-hoboken",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "City of Hoboken, New Jersey, ordained school zones",
+    "region": "open-east",
+    "ttl": 75,
+    "url": "https://www.arcgis.com/home/item.html?id=c9871d494971454b9136835f8f79e083",
+    "vintage": 0
+  },
+  "nyc-streets": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "NYC DOT Street Sign Work Orders and NYC OTI Centerline via NYC Open Data. Matched and shortened directed sections. No City endorsement.",
+    "feed": "nyc-orders",
+    "license": "New York City Open Data. NYC Administrative Code section 23-502(d). Approximate, as is. Follow posted signs.",
+    "name": "New York City school sign pairs",
+    "region": "open-east",
+    "ttl": 72,
+    "url": "https://data.cityofnewyork.us/d/qt6m-xctn",
+    "vintage": 0
+  },
+  "or-deschutes": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "Deschutes County, Oregon traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "or-deschutes",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "Deschutes County, Oregon, school zones",
+    "region": "open-west",
+    "ttl": 75,
+    "url": "https://www.arcgis.com/home/item.html?id=26582ab6902d40758697d51642e7b94b",
+    "vintage": 0
+  },
   "or-pbot": {
     "adapter": "approved",
     "baseline": 20804,
@@ -304,6 +376,90 @@
     "region": "open-west",
     "ttl": 120,
     "url": "https://www.arcgis.com/home/item.html?id=242a3a65beb14bc7be042aface1626ec",
+    "vintage": 0
+  },
+  "tx-colony": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of The Colony, Texas traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "tx-colony",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "City of The Colony, Texas, school speed zones",
+    "region": "open-west",
+    "ttl": 75,
+    "url": "https://www.arcgis.com/home/item.html?id=a9010d686b794fe895d6a766ec419a5e",
+    "vintage": 0
+  },
+  "tx-dallas": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of Dallas Department of Transportation traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "tx-dallas",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "Dallas school streets",
+    "region": "open-west",
+    "ttl": 75,
+    "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/TrafficControlDevices/FeatureServer/9",
+    "vintage": 0
+  },
+  "tx-frisco": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of Frisco, Texas traffic facts. U.S. DOT FHWA HPMS 2024 direction checks. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "tx-frisco",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "City of Frisco, Texas, school zones",
+    "region": "open-west",
+    "ttl": 75,
+    "url": "https://www.arcgis.com/home/item.html?id=3a4c5b424e8d456c8db9fca0a4f8831a",
+    "vintage": 0
+  },
+  "tx-georgetown": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of Georgetown, Texas Transportation and Systems Engineering traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "tx-georgetown",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "Georgetown, TX city school streets",
+    "region": "open-west",
+    "ttl": 75,
+    "url": "https://gis.georgetowntexas.gov/arcgis/rest/services/Transportation/Transportation_WebMap/MapServer/625",
+    "vintage": 0
+  },
+  "tx-lubbock": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "Traffic Engineering, GIS and Data Services, City of Lubbock, Texas traffic facts. U.S. DOT FHWA HPMS 2024 direction checks. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "tx-lubbock",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "City of Lubbock, Texas, school zone speed limits by ordinance",
+    "region": "open-west",
+    "ttl": 75,
+    "url": "https://pubgis.ci.lubbock.tx.us/server/rest/services/Layers/Traffic_Hub/FeatureServer/5",
+    "vintage": 0
+  },
+  "tx-schertz": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of Schertz, Texas traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "tx-schertz",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "City of Schertz, Texas, school zone roads",
+    "region": "open-west",
+    "ttl": 75,
+    "url": "https://www.arcgis.com/home/item.html?id=79de21e7888245d29cf40cb83d9787eb",
+    "vintage": 0
+  },
+  "vt-burlington": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of Burlington, Vermont, Code Appendix C traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "vt-burlington",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "City of Burlington, Vermont, ordinance school zones",
+    "region": "open-east",
+    "ttl": 75,
+    "url": "https://www.arcgis.com/home/item.html?id=28f8bee63c4c42cbb5dd395020941f7a",
     "vintage": 0
   },
   "wa-sdot": {

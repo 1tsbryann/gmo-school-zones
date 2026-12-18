@@ -43,7 +43,7 @@ def generic(r, conflict=False):
     out = {
         k: v
         for k, v in r.items()
-        if k not in ("rule", "mph", "verified", "times", "speed_evidence", "speed_to")
+        if k not in ("rule", "mph", "verified", "times", "speed_evidence", "speed_to", "refresh_static")
     }
     out["activation"] = "unknown" if conflict else "conditional"
     if out.pop("direction_on_speed", False):
@@ -89,6 +89,24 @@ def recheck(base, feeds, held, today, bootstrap):
             road = generic(road, name in held)
         else:
             last = min(last, speed_day)
+            if road.get("refresh_static"):
+                # A permanent policy has no school calendar. Renew it only
+                # through the oldest successful check of all its dependencies.
+                rule = base["rule"]
+                check(
+                    rule["activation"] == road["activation"] == "permanent"
+                    and rule["src"] == base["src"] == "arlington"
+                    and rule["evidence"] == statutes.ARLINGTON_URL
+                    and {ref[0] for ref in base["speed_evidence"]}
+                    >= {"arlington-policy", "arlington-local", "arlington"},
+                    "unverified permanent rule",
+                )
+                verified = max(base["reviewed"], last)
+                road["rule"] = {
+                    **rule,
+                    "from": verified,
+                    "to": verified + base["until"] - base["reviewed"],
+                }
             if "rule" in road and road["rule"]["to"] < today:
                 road.pop("rule")
                 road.pop("times", None)

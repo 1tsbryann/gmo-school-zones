@@ -23,7 +23,11 @@ def default_reason(feed, obj):
         }.get(fields.get("CNSTRSTAT"), "held • installation unknown")
     if obj.get("law"):
         return "held • no reviewed linear reference"
-    if feed == "hpms-sd":
+    if feed == "nyc-orders":
+        if fields.get("sign_design_voided_on_date"):
+            return "held • retired design"
+        return "held • no reviewed facing pair and direction"
+    if feed in ("arlington-local", "nyc-lines") or feed.startswith("hpms-"):
         return "held • no approved directional match"
     if not obj.get("paths"):
         return "held • no geometry"

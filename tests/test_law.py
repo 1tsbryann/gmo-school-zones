@@ -151,3 +151,82 @@ class MunicipalSchoolBlocks(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         with self.assertRaises(ValueError):
             collect.query(dict(spec, endpoint=statutes.SD_URL), lambda url, document_limit: src)
+
+
+class StaticPolicy(unittest.TestCase):
+    def policy(self, text="continues"):
+        return (
+            "<html><body><h1>Slow Zones</h1><p>Purpose Cover examples only.</p>"
+            "<p>Description The synthetic example describes a local school street where "
+            f"the posted limit of 20 mph {text}.</p><h2>Safety Benefits</h2><p>Example.</p>"
+            "<p>Street Types and Context</p></body></html>"
+        ).encode()
+
+    def test_terms_changed_without_new_number(self):
+        spec = dict(adapter="arlington-policy", endpoint=statutes.ARLINGTON_URL, minimum=1, maximum=1)
+        records, signature = collect.query(spec, lambda url, document_limit: self.policy())
+        self.assertEqual(signature, statutes.ARLINGTON_LAYOUT)
+        stamp = collect.fingerprint(records["static"])
+        edit = statutes.arlington(self.policy("ends in July"))
+        self.assertEqual(normalize.verdicts(edit, [("static", stamp)]), {stamp: "changed"})
+        with self.assertRaises(ValueError):
+            collect.query(
+                dict(spec, endpoint=statutes.PINE_URL), lambda url, document_limit: self.policy()
+            )
+        for broken in (
+            self.policy()[:-19],
+            self.policy("Description again"),
+            self.policy().replace(b"Safety Benefits", b"Missing"),
+        ):
+            with self.assertRaises(ValueError):
+                statutes.arlington(broken)
+
+    def test_permanent_requires_all_sources(self):
+        import metrics
+
+        ids = ("arlington", "arlington-policy", "arlington-local")
+        pins = [[name, "row", str(i) * 64] for i, name in enumerate(ids)]
+        rule = {
+            "src": ids[0],
+            "activation": "permanent",
+            "evidence": statutes.ARLINGTON_URL,
+            "from": DAY,
+            "to": DAY + 80,
+        }
+        sample = dict(
+            block(mph=20),
+            src=ids[0],
+            activation="permanent",
+            rule=rule,
+            refresh_static=True,
+            evidence=pins[:1],
+            speed_evidence=pins,
+            direction_on_speed=True,
+        )
+        feeds = {name: dict(success=DAY + 100) for name in ids}
+        feeds[ids[1]] = {"success": DAY + 71, "error": "offline"}
+        valid, status = normalize.recheck(sample, feeds, {}, DAY + 100, DAY)
+        self.assertEqual(status, "accepted")
+        self.assertEqual(
+            (valid["rule"]["from"], valid["rule"]["to"], valid["until"]),
+            (DAY + 71, DAY + 151, DAY + 151),
+        )
+        self.assertEqual(sample["rule"]["to"], DAY + 80)
+        totals = metrics.Counts()
+        totals.add(valid, 100)
+        self.assertEqual(totals.finalize()["permanent"], 1)
+        self.assertEqual(totals.finalize().get("scheduled", 0), 0)
+        caution, status = normalize.recheck(sample, feeds, {}, DAY + 152, DAY)
+        self.assertEqual(status, "speed expired")
+        self.assertNotIn("mph", caution)
+        self.assertNotIn("refresh_static", caution)
+        with self.assertRaises(ValueError):
+            normalize.recheck(dict(sample, speed_evidence=pins[:2]), feeds, {}, DAY + 101, DAY)
+        feeds[ids[1]] = {"success": DAY + 100, "bad": {pins[1][2]: "changed"}}
+        held = {}
+        caution, status = normalize.recheck(sample, feeds, held, DAY + 100, DAY)
+        self.assertEqual(status, "speed conflict")
+        self.assertNotIn("rule", caution)
+        self.assertEqual(caution["direction"], "unknown")
+        feeds[ids[1]] = {"success": DAY + 101}
+        self.assertNotIn("mph", normalize.recheck(sample, feeds, held, DAY + 101, DAY)[0])
