@@ -346,7 +346,7 @@
   "osm": {
     "adapter": "community",
     "baseline": 20804,
-    "credit": "© OpenStreetMap contributors, via Geofabrik. Explicit tags or conditional road cautions corroborated by NCES EDGE locations. County grouping by U.S. Census Bureau cartography.",
+    "credit": "© OpenStreetMap contributors, via Geofabrik. Explicit tags or cautions corroborated by NCES locations and conditional road tags or agency approach lists. County grouping by U.S. Census Bureau cartography.",
     "license": "ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
     "name": "OpenStreetMap school road observations",
     "region": "community-us",

@@ -253,6 +253,9 @@ function health() {
     $('discovery').textContent='Weekly catalog scan found '+format(added)+' newly listed and '+format(changed)+
       ' updated items compared with the last scan. These are leads for review. They add no road coverage on their own.'
   }
+  if (report.approachChecks) $('discovery').textContent+=' '+format(report.approachChecks)+
+    ' agency-listed school approaches cross-checked by street and school. '+format(report.approachHolds)+
+    ' need review. A match cannot confirm a camera, travel direction, speed or current activation.'
   const agency = report.sources.filter(x=>x.intake)
   if (agency.length) {
     const rows = agency.reduce((n,src)=>n+src.seen,0)

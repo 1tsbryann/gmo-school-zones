@@ -30,6 +30,9 @@ def monitor(before, today, fetch=collect.get):
     result = {}
     for name, (county, url) in load(ROOT / "config/programs.json").items():
         old = before.get(name, {})
+        if old.get("url") == url and old.get("error") in ("HTTP 401", "HTTP 403"):
+            result[name] = old
+            continue
         if today < old.get("checked", 0) + (2 if old.get("error") else 7) and old.get("url") == url:
             result[name] = old
             continue
@@ -46,3 +49,104 @@ def monitor(before, today, fetch=collect.get):
         except (ValueError, OSError, http.client.HTTPException, KeyError) as e:
             result[name] = dict(old, url=url, checked=today, error=collect.problem(e))
     return result
+
+
+def street(value):
+    import screen
+
+    return tuple(re.sub(r"^(\d+)(?:ST|ND|RD|TH)$", r"\1", part) for part in screen.address(value))
+
+
+def reconcile(data, roads):
+    """Cross-check reviewed approach facts independently of the school's street address.
+
+    Only an existing, current mapped frontage on that exact street may support an
+    extra caution. A mention or a school point cannot generate a centerline.
+    """
+    import frontage
+    import screen
+    from common import STATES, day, metres, uid
+
+    now = data["revision_day"]
+    feeds = load(ROOT / "config/programs.json")
+    names = load(ROOT / "config/counties.json.gz")
+    audit = []
+    added = {}
+    for name, record in load(ROOT / "config/approaches.json").items():
+        area, url = feeds[name]
+        code = STATES[area[:2]]
+        status = data["programs"].get(name, {})
+        checked = day(record["checked"])
+        check(1 <= record["days"] <= 120, "unbounded review")
+        meta = data["frontage"][code]
+        end = min(checked + record["days"], meta["until"])
+        stale = set(status.get("missing", []))
+        basis, seed = frontage.seed(code)
+        check(basis == meta["basis"], "frontage inventory drift")
+        withdrawn = set(meta["retired"])
+        active = [r for r in seed["rows"] if r[3] == area and frontage.label(r) not in withdrawn]
+        current = [r for r in roads if r.get("fips") == area and r["until"] >= now]
+        for site, street_list in record["approaches"]:
+            alias = {street(k) for k in street_list.split("/")}
+            entry = dict(
+                site=site,
+                street=street_list,
+                url=url,
+                checked=checked,
+                until=end,
+                matched=[],
+                status="review",
+            )
+            audit.append(entry)
+            if (
+                not checked <= now <= end
+                or site in stale
+                or (status.get("success", 0) > checked and site not in status.get("sites", []))
+            ):
+                entry["status"] = "recheck source"
+                continue
+            hits = [
+                uid(r)
+                for r in current
+                if street(r["road"]) in alias and site in screen.near(r["line"], 250)
+            ]
+            if hits:
+                entry.update(status="existing street nearby", matched=sorted(hits))
+                continue
+            for clip in active:
+                way, version, road, county, travel, places, line = clip
+                if (
+                    street(road) not in alias
+                    or metres(line) > 750
+                    or site not in screen.near(line, 250)
+                ):
+                    continue
+                ident = "approach-" + frontage.label(clip)
+                row = dict(
+                    id=ident,
+                    src="osm",
+                    state=code,
+                    fips=area,
+                    county=names[area],
+                    road=road,
+                    line=line,
+                    direction=travel,
+                    activation="unknown",
+                    reviewed=max(checked, meta["vintage"]),
+                    until=end,
+                    evidence=dict(
+                        way=way,
+                        version=version,
+                        vintage=meta["vintage"],
+                        program=url,
+                        sites=[],
+                        grounds=places,
+                    ),
+                )
+                row["class"] = "community"
+                stored = added.setdefault(ident, row)
+                stored["evidence"]["sites"].append(site)
+                entry["matched"].append(uid(row))
+                entry["status"] = "campus road caution"
+    data["approaches"] = audit
+    return list(added.values())

@@ -99,3 +99,34 @@ class Cautions(unittest.TestCase):
             [dict(row([b, c]), road="B Road")],
         ):
             self.assertEqual(len(screen.consolidate([row([a, b]), *other])), len(other) + 1)
+
+
+class Approaches(unittest.TestCase):
+    def test_alias_normalization_retains_side(self):
+        self.assertEqual(programs.street("Southeast 21st Avenue"), programs.street("SE 21 AV"))
+        self.assertNotEqual(programs.street("SW 21 AV"), programs.street("NW 21 AV"))
+
+    def test_approach_requires_trace_and_current_source(self):
+        import collections
+
+        import frontage
+
+        today = common.day("2026-12-18")
+        d = {
+            "programs": {},
+            "revision_day": today,
+            "frontage": {st: frontage.initial(st, today * 1000 + 1) for st in ["FL"]},
+        }
+        additions = programs.reconcile(d, [])
+        self.assertTrue(additions)
+        for r in additions:
+            self.assertTrue(r["evidence"]["grounds"] and r["evidence"]["sites"])
+            self.assertFalse({"rule", "verified", "times", "mph"} & r.keys())
+            self.assertEqual("unknown", r["activation"])
+        self.assertTrue(all(n == 1 for n in collections.Counter(r["id"] for r in additions).values()))
+        d["programs"] = {
+            k: dict(success=today, sites=[]) for k in common.load(common.ROOT / "config/programs.json")
+        }
+        self.assertFalse(programs.reconcile(d, []))
+        d.update(programs={}, revision_day=today + 121)
+        self.assertFalse(programs.reconcile(d, []))

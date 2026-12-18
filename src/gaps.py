@@ -34,6 +34,7 @@ def audit(data):
         radiusMetres=250,
         unmatched=missing,
         programs=programs,
+        reviewedApproaches=data.get("approaches", []),
         conditionalReview=data.get("screened", []),
         removedSincePrevious=sorted(set(data.get("lost", [])) - active),
     )

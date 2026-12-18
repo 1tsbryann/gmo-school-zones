@@ -259,6 +259,8 @@ def main():
         target = Path("build/dashboard")
         shutil.copytree(ROOT / "public", target)
         doc["screen"], detail = gaps.audit(value)
+        doc["approachChecks"] = len(detail["reviewedApproaches"])
+        doc["approachHolds"] = sum(not r["matched"] for r in detail["reviewedApproaches"])
         doc["removed"] = len(detail["removedSincePrevious"])
         save(target / "gaps.json", detail)
         save(target / "report.json", doc)

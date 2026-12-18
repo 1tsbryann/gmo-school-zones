@@ -163,6 +163,7 @@ def next_state(states, today, bootstrap=False):
 def community_input(registry, previous, daily, today, online):
     latest = previous.get("regions", {}).get("community-us")
     rows = list(latest["roads"] if latest else load(ROOT / "config/reviews/osm.json.gz"))
+    rows = [r for r in rows if "program" not in r["evidence"]]
     states = deepcopy(previous.get("states", {}))
     if "screened" not in previous:
         migration = load(ROOT / "config/timed.json.gz")
@@ -336,6 +337,7 @@ def run(previous, today, online=True, force=False, fetch=collect.request):
     if online and fetch is collect.request:
         daily["programs"] = programs.monitor(daily["programs"], today)
     rows, duplicates, conflicts = normalize.reconcile(agency)
+    community_rows.extend(programs.reconcile(daily, rows + community_rows))
     public, collisions, _ = normalize.reconcile(community_rows)
     daily["duplicates"] = {**duplicates, **collisions}
     daily["conflicts"] = conflicts
