@@ -56,5 +56,69 @@
         "HOMESTEAD AV"
       ]
     ]
+  },
+  "Miami Springs, FL": {
+    "checked": "2026-12-18",
+    "days": 90,
+    "approaches": [
+      [
+        "N120039000607",
+        "N ROYAL POINCIANA BLVD"
+      ],
+      [
+        "N120039000607",
+        "LENAPE DR"
+      ],
+      [
+        "PA9701104",
+        "LUDLAM DR"
+      ],
+      [
+        "N120039000569",
+        "S ROYAL POINCIANA BLVD"
+      ],
+      [
+        "N120039000466",
+        "S ESPLANADE DR"
+      ],
+      [
+        "N120039000521",
+        "LUDLAM DR"
+      ]
+    ],
+    "source": "https://www.miamisprings-fl.gov/media/69251"
+  },
+  "Hallandale Beach, FL": {
+    "checked": "2026-12-18",
+    "days": 90,
+    "approaches": [
+      [
+        "N120018000150",
+        "SW 8 AVE"
+      ],
+      [
+        "N120018000150",
+        "W HALLANDALE BEACH BLVD"
+      ],
+      [
+        "N120018000171",
+        "FOSTER RD"
+      ],
+      [
+        "N120018000171",
+        "W PEMBROKE RD"
+      ],
+      [
+        "N120018002486",
+        "ANSIN BLVD"
+      ]
+    ],
+    "table": "5013b095d5aa606b6821bbab32bd66389bf7585daaebdf1db04bfe8b1753c780",
+    "review_only": [
+      [
+        "N120018000171",
+        "W PEMBROKE RD"
+      ]
+    ]
   }
 }

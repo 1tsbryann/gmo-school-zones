@@ -12,14 +12,28 @@ def phrase(s):
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
 
+def table_hash(raw):
+    """Detect changes to municipal road, block and direction tables independently of school mentions."""
+    rows = []
+    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", raw.decode("utf-8", "replace"), re.I | re.S):
+        cells = [
+            " ".join(unescape(re.sub("<[^>]+>", " ", cell)).split()).casefold()
+            for cell in re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.I | re.S)
+        ]
+        if len(cells) >= 2:
+            rows.append(cells)
+    return sha(canonical(sorted(rows))) if rows else None
+
+
 def scan(raw, county):
     text = raw.decode("utf-8", "replace")
     text = re.sub(r"<(script|style)\b.*?</\1>", " ", text, flags=re.I | re.S)
-    text = phrase(unescape(re.sub("<[^>]+>", " ", text)))
+    text = re.sub(r"\bmagnet\s+", "", phrase(unescape(re.sub("<[^>]+>", " ", text))))
     check("school" in text and ("speed" in text or "camera" in text), "unexpected program page")
     found = set()
     for ident, name in load(ROOT / "config/program-names.json.gz")[county]:
         stem = re.sub(r" (school|center|es|ms|hs)$", "", phrase(name))
+        stem = re.sub(r"\bmagnet\s+", "", stem)
         if len(stem) >= 10 and len(stem.split()) >= 2 and (" " + stem + " ") in (" " + text + " "):
             found.add(ident)
     check(found, "program roster unavailable")
@@ -39,12 +53,14 @@ def monitor(before, today, fetch=collect.get):
             result[name] = old
             continue
         try:
-            sites = scan(fetch(url, limit=2 * 1024 * 1024), county)
+            raw = fetch(url, limit=2 * 1024 * 1024)
+            sites = scan(raw, county)
             result[name] = dict(
                 url=url,
                 checked=today,
                 success=today,
                 sites=sites,
+                table=table_hash(raw),
                 hash=sha(canonical(sites)),
                 missing=sorted(set(old.get("sites", [])) - set(sites)),
             )
@@ -59,6 +75,11 @@ def street(value):
     import screen
 
     return tuple(re.sub(r"^(\d+)(?:ST|ND|RD|TH)$", r"\1", part) for part in screen.address(value))
+
+
+def shared_ground(target, anchors):
+    # Require an unambiguous, version-identical polygon on a second independently listed street.
+    return len(target) == 1 and len(anchors) == 1 and set(target.items()) == anchors
 
 
 def reconcile(data, roads):
@@ -78,6 +99,7 @@ def reconcile(data, roads):
     added = {}
     for name, record in load(ROOT / "config/approaches.json").items():
         area, url = feeds[name]
+        url = record.get("source", url)
         code = STATES[area[:2]]
         status = data["programs"].get(name, {})
         checked = day(record["checked"])
@@ -109,6 +131,16 @@ def reconcile(data, roads):
             ):
                 entry["status"] = "recheck source"
                 continue
+            if (
+                record.get("table")
+                and status.get("success", 0) >= checked
+                and status.get("table") != record["table"]
+            ):
+                entry["status"] = "recheck source"
+                continue
+            if [site, street_list] in record.get("review_only", []):
+                entry["status"] = "review direction"
+                continue
             for feed, info in data.get("feeds", {}).items():
                 for hit in info.get("sign_checks", []):
                     if hit["site"] == site and hit["street"] == street_list:
@@ -123,12 +155,31 @@ def reconcile(data, roads):
             if hits:
                 entry.update(status="existing street nearby", matched=sorted(hits))
                 continue
+            anchors = set()
+            for other, road_name in record["approaches"]:
+                if (
+                    other != site
+                    or road_name == street_list
+                    or [other, road_name] in record.get("review_only", [])
+                ):
+                    continue
+                other_names = {street(k) for k in road_name.split("/")}
+                for c in active:
+                    if (
+                        street(c[2]) in other_names
+                        and metres(c[6]) <= 750
+                        and site in screen.near(c[6], 250)
+                    ):
+                        anchors.update(c[5].items())
             for clip in active:
                 way, version, road, county, travel, places, line = clip
                 if (
                     street(road) not in alias
                     or metres(line) > 750
-                    or site not in screen.near(line, 250)
+                    or (
+                        site not in screen.near(line, 250)
+                        and not (shared_ground(places, anchors) and site in screen.near(line, 500))
+                    )
                 ):
                     continue
                 ident = "approach-" + frontage.label(clip)
