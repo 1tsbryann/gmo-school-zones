@@ -201,6 +201,8 @@ def community_input(registry, previous, daily, today, online):
             sample = {}
 
             def compare(path, vintage):
+                sample["blocks"] = programs.monitor_blocks(key, path)
+                sample["aliases"] = programs.mapped_aliases(key, path)
                 if os.environ.get("GMO_PROPOSE_ACCESS") == "1":
                     # Review candidates stay outside both signed and public site artifacts.
                     try:
@@ -251,6 +253,8 @@ def community_input(registry, previous, daily, today, online):
             daily["screened"] = sorted(
                 [x for x in daily["screened"] if not x[0].startswith(FIPS[key])] + held
             )
+            info["block_watch"] = sample.get("blocks", {})
+            info["road_aliases"] = sample.get("aliases", [])
             states[key] = info
             if "data" in sample:
                 sites[key] = sample["data"]

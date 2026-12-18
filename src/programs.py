@@ -102,6 +102,12 @@ def reconcile(data, roads):
         url = record.get("source", url)
         code = STATES[area[:2]]
         status = data["programs"].get(name, {})
+        bulletin = data["programs"].get(record.get("bulletin"), {})
+        aliases = record.get("aliases", []) + data.get("states", {}).get(code, {}).get(
+            "road_aliases", []
+        )
+        if bulletin.get("success"):
+            aliases = aliases + record.get("paired", [])
         checked = day(record["checked"])
         check(1 <= record["days"] <= 120, "unbounded review")
         meta = data["frontage"][code]
@@ -112,6 +118,11 @@ def reconcile(data, roads):
         withdrawn = set(meta["retired"])
         active = [r for r in seed["rows"] if r[3] == area and frontage.label(r) not in withdrawn]
         current = [r for r in roads if r.get("fips") == area and r["until"] >= now]
+        address_grounds = {}
+        for c in active:
+            for ident, (_, addr, _) in screen.near(c[6], 100).items():
+                if addr and addr[0].isdigit() and tuple(addr[1:]) == screen.address(c[2]):
+                    address_grounds.setdefault(ident, set()).update(c[5].items())
         for site, street_list in record["approaches"]:
             alias = {street(k) for k in street_list.split("/")}
             entry = dict(
@@ -138,6 +149,30 @@ def reconcile(data, roads):
             ):
                 entry["status"] = "recheck source"
                 continue
+            if bulletin.get("success") and site not in bulletin.get("sites", []):
+                entry["status"] = "recheck source"
+                continue
+            if (status.get("table") and status["table"] == record.get("table")) or (
+                not record.get("table") and site in bulletin.get("sites", [])
+            ):
+                for row in block_rows(
+                    record,
+                    site,
+                    alias,
+                    area,
+                    code,
+                    names[area],
+                    url,
+                    checked,
+                    end,
+                    now,
+                    data.get("states", {}).get(code, {}).get("block_watch"),
+                ):
+                    added[row["id"]] = row
+                    entry["matched"].append(uid(row))
+                if entry["matched"]:
+                    entry["status"] = "reviewed block caution"
+                    continue
             if [site, street_list] in record.get("review_only", []):
                 entry["status"] = "review direction"
                 continue
@@ -166,15 +201,17 @@ def reconcile(data, roads):
                 other_names = {street(k) for k in road_name.split("/")}
                 for c in active:
                     if (
-                        street(c[2]) in other_names
+                        matches(c, other_names, aliases)
                         and metres(c[6]) <= 750
                         and site in screen.near(c[6], 250)
                     ):
                         anchors.update(c[5].items())
+            if not anchors:
+                anchors = address_grounds.get(site, set())
             for clip in active:
                 way, version, road, county, travel, places, line = clip
                 if (
-                    street(road) not in alias
+                    not matches(clip, alias, aliases)
                     or metres(line) > 750
                     or (
                         site not in screen.near(line, 250)
@@ -239,4 +276,135 @@ def sign_checks(spec, observations):
                 result.append(
                     dict(site=site, street=label, observation=key, metres=round(nearby[site][0]))
                 )
+    return result
+
+
+def monitor_blocks(code, path):
+    """Treat renamed cross streets and moved nodes as changes even if the target road is unchanged."""
+    from common import STATES
+    from frontage import survey
+
+    feeds = load(ROOT / "config/programs.json")
+    refs = {}
+    for name, r in load(ROOT / "config/approaches.json").items():
+        if STATES[feeds[name][0][:2]] == code:
+            for segment in r.get("blocks", {}).get("rows", []):
+                refs.update(segment["refs"])
+    return survey(path, refs) if refs else {}
+
+
+def matches(clip, names, aliases):
+    way, version, road = clip[:3]
+    return street(road) in names or any(
+        (way, version, road) == (a["way"], a["version"], a["road"]) and street(a["alias"]) in names
+        for a in aliases
+    )
+
+
+def block_rows(record, site, names, area, code, county, url, checked, end, now, observed):
+    from community import simple_line
+    from common import metres
+    from screen import near
+
+    blocks = record.get("blocks", {})
+    for b in blocks.get("rows", []):
+        if b["site"] != site or street(b.get("street", b["road"])) not in names:
+            continue
+        line = b["line"]
+        if "street" in b:
+            point = near(line, 75).get(site)
+            if (
+                not point
+                or not point[1]
+                or not point[1][0].isdigit()
+                or street(" ".join(point[1][1:])) not in names
+            ):
+                continue
+            check(
+                any(
+                    b["refs"].get("w" + str(a["way"])) == a["version"]
+                    and a["road"] == b["road"]
+                    and street(a["alias"]) in names
+                    for a in record.get("aliases", [])
+                ),
+                "unverified block alias",
+            )
+        check(
+            2 <= len(line) <= 128
+            and simple_line(line)
+            and 40 <= metres(line) <= 750
+            and site in near(line, 750),
+            "unsupported road block",
+        )
+        check(b["refs"] and b["refs"].keys() == b["watch"].keys(), "unmonitored block")
+        if observed is not None and any(observed.get(k) != h for k, h in b["watch"].items()):
+            continue
+        d = b["direction"]
+        y, x = line[0]
+        v, u = line[-1]
+        check(
+            d == "both" or {"east": u - x, "west": x - u, "north": v - y, "south": y - v}.get(d, 0) > 0,
+            "wrong approach",
+        )
+        until = min(end, blocks["vintage"] + 90)
+        if not blocks["vintage"] <= now <= until:
+            continue
+        yield dict(
+            id="block-" + sha(canonical([code, area, b["road"], line, d]))[:24],
+            src="osm",
+            state=code,
+            fips=area,
+            county=county,
+            road=b["road"],
+            line=line,
+            direction="both" if d == "both" else "forward",
+            activation="unknown",
+            reviewed=max(checked, blocks["vintage"]),
+            until=until,
+            evidence=dict(
+                program=url,
+                sites=[site],
+                vintage=blocks["vintage"],
+                bounds=b["bounds"],
+                ways=b["refs"],
+                addressSource=b.get("address_source"),
+                direction=d,
+            ),
+            **{"class": "community"},
+        )
+
+
+def mapped_aliases(code, path):
+    """Only consider exact alternate names on the same reviewed, versioned frontage way."""
+    from common import STATES
+    import frontage
+
+    feeds = load(ROOT / "config/programs.json")
+    wanted = {}
+    for name, r in load(ROOT / "config/approaches.json").items():
+        county = feeds[name][0]
+        if STATES[county[:2]] == code:
+            wanted.setdefault(county, set()).update(
+                street(x) for _, names in r["approaches"] for x in names.split("/")
+            )
+    if not wanted:
+        return []
+    import osmium as osm
+
+    ids = {c[0]: (c[1], c[2], c[3]) for c in frontage.seed(code)[1]["rows"] if c[3] in wanted}
+    result = []
+    for feature in frontage.parts(path, osm.osm.WAY, ids):
+        version, road, area = ids[feature.id]
+        if feature.version != version or feature.tags.get("name") != road:
+            continue
+        for field in ("alt_name", "name_1", "official_name", "loc_name"):
+            for value in feature.tags.get(field, "").split(";"):
+                if (
+                    0 < len(value) < 120
+                    and street(value) in wanted[area]
+                    and street(value) != street(road)
+                ):
+                    row = dict(way=feature.id, version=version, road=road, alias=value)
+                    if row not in result:
+                        result.append(row)
     return result
