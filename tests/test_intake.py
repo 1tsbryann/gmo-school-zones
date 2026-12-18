@@ -112,6 +112,29 @@ class ContextChanges(unittest.TestCase):
         self.assertNotEqual(a["a"], near["a"])
         self.assertEqual(near, collect.guard({"a": observation(0), "b": observation(-4900)}, spec))
 
+    def test_renumbered_neighbors_still_detect_new_assets(self):
+        import collect
+
+        spec = {
+            "key_by_content": True,
+            "include": ["street"],
+            "guard_field": "street",
+            "neighborhood_metres": 45,
+            "signature": {"geometry": "esriGeometryPoint"},
+        }
+
+        def sign(offset, block="Main"):
+            return {"fields": {"street": block}, "paths": [[[300000000, -842000000 + offset]]]}
+
+        before = collect.guard({"old": sign(0), "second": sign(1800)}, spec)
+        after = collect.guard({"24": sign(1800), "57": sign(0)}, spec)
+        self.assertEqual(before, after)
+        more = collect.guard({"a": sign(0), "b": sign(1800), "c": sign(2600, "First")}, spec)
+        self.assertTrue(set(before) < set(more))
+        self.assertTrue(all(before[k] != more[k] for k in before))
+        changed = collect.guard({"a": sign(0), "b": sign(1800), "c": sign(72000)}, spec)
+        self.assertTrue(all(before[k] != changed[k] for k in before))
+
     def test_rotating_object_ids(self):
         import collect
 

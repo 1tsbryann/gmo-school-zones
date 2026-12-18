@@ -256,6 +256,23 @@ class Publication(unittest.TestCase):
             inspect(today=DAY + 1)
         self.assertEqual(inspect(offline=True)["revision"], refreshed["revision"])
 
+    def test_delay_after_create_and_during_upload(self):
+        hub = platform_release.GitHub()
+        item = {"assets": [{"name": "a", "size": 36, "state": "uploaded"}]}
+        partial = {"assets": [{"name": "a", "size": 0, "state": "starter"}]}
+        with patch.object(platform_release.time, "sleep") as pause:
+            with patch.object(hub, "list", side_effect=[({}, {}), ({}, {415: item})]):
+                self.assertEqual(hub.visible("db-415"), item)
+            pause.assert_called_once_with(2)
+            with patch.object(hub, "list", side_effect=[({}, {415: partial}), ({}, {415: item})]):
+                self.assertEqual(hub.visible("db-415", {"a": 36}), item)
+            with patch.object(hub, "list", return_value=({}, {})):
+                with self.assertRaisesRegex(ValueError, "timeout"):
+                    hub.visible("db-415")
+            with patch.object(hub, "list", return_value=({416: {}}, {415: item})):
+                with self.assertRaisesRegex(ValueError, "advanced"):
+                    hub.visible("db-415")
+
     def test_staging_only_for_workflow_owned_temporary_files(self):
         bot = {"login": "github-actions[bot]"}
         item = dict(

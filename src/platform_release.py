@@ -116,15 +116,39 @@ class GitHub:
                 notes,
             )
 
+    def visible(self, name, files=None):
+        # The REST release list may lag a successful create or upload. Never
+        # create a second draft, re-upload or mutate public assets on a miss.
+        version = int(name[3:])
+        for delay in (0, 2, 4, 8, 16, 30, 60):
+            if delay:
+                time.sleep(delay)
+            public, drafts = self.list()
+            check(not public or max(public) < version, "release history advanced")
+            draft = drafts.get(version)
+            if not draft:
+                continue
+            if files is not None:
+                observed = {
+                    item["name"]: item.get("size")
+                    for item in draft["assets"]
+                    if item.get("state") == "uploaded"
+                }
+                if observed != files:
+                    continue
+            return draft
+        raise ValueError("draft visibility timeout. Leave prior edition live and retry")
+
     def upload(self, name, folder):
-        _, drafts = self.list()
-        draft = drafts[int(name[3:])]
-        extra = superseded_uploads(draft, name, {p.name for p in folder.iterdir()})
+        files = {p.name: p.stat().st_size for p in folder.iterdir()}
+        draft = self.visible(name)
+        extra = superseded_uploads(draft, name, files.keys())
         for filename in extra:
             # A retried build can carry a newer package under the same draft tag.
             # Published releases are immutable and are never cleaned or replaced.
             gh("release", "delete-asset", name, filename, "--yes")
         gh("release", "upload", name, *map(str, sorted(folder.iterdir())), "--clobber")
+        superseded_uploads(self.visible(name, files), name, files.keys())
 
     def download(self, name, dest):
         gh("release", "download", name, "--dir", str(dest))

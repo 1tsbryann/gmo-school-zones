@@ -150,6 +150,58 @@
     },
     "where": "PERMID IN (10321,12027,12802,13186,13189,13190,14534,14535,14549,16435,16446,31860,3428,3534,3545,3608,3628,3636,3637,37997,38020,42663,42664,42667,42668,42669,42671,42709,4331,4341,47511,53314,55829,60445,60446,60447,62132,70262,70268,70272,71575,76002,76009,76718,76719)"
   },
+  "bc-state-check": {
+    "endpoint": "https://bcgishub.broward.org/server/rest/services/GeoHubDownloads/Broward_County_Streets/FeatureServer/0",
+    "every": 9,
+    "include": [
+      "PERMID",
+      "STREETNAME",
+      "L_CITY",
+      "R_CITY",
+      "ALIAS"
+    ],
+    "key": "GLOBALID",
+    "label": "Broward state-road intersections",
+    "layout": "f7b2068b283ad0322f4413438b4cb4285cf790907f60c2f809f49ac0fd7d0fce",
+    "maximum": 48,
+    "minimum": 11,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ALIAS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GLOBALID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "L_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "PERMID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "R_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETNAME": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "PERMID IN (21826,21830,32574,32577,61008,61009,61010,61011,61012,61013,61035,61056,61060,61109,61111,61154,61165,61166,61167,61256,61263,61264,61265)"
+  },
   "bcfaces": {
     "endpoint": "https://bcgishub.broward.org/hosting/rest/services/Hosted/SchoolCollection_View_Layer/FeatureServer/0",
     "every": 7,
@@ -756,6 +808,105 @@
     },
     "where": "1=1"
   },
+  "fl-fdot-beacons": {
+    "endpoint": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/eTraffic_Exhibit_A_Devices_Public/FeatureServer/0",
+    "every": 10,
+    "guard_field": "RDWYID1",
+    "include": [
+      "Status",
+      "District",
+      "County",
+      "SigType1",
+      "SigDes1",
+      "SigType2",
+      "SigDes2",
+      "MP1",
+      "OnStreet",
+      "AtStreet",
+      "FlagForRemoval",
+      "MBX_SZ",
+      "RDWYID1",
+      "Ramp_Signal"
+    ],
+    "key": "GlobalID",
+    "label": "FDOT school beacon controls",
+    "layout": "c85276426653af80e9e2b75bdbd550d9cedaf6d482ab43febaf87c58fa8167e7",
+    "maximum": 900,
+    "minimum": 60,
+    "neighborhood_metres": 55,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "AtStreet": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "County": [
+          "esriFieldTypeString",
+          "6d728aee2d4c163636776e7901b3d655f5d0cf9122e4d168c0de0ea390c68dba"
+        ],
+        "District": [
+          "esriFieldTypeInteger",
+          "45ec87635ef8175a4099e91627341c8486394530c14afd7506480e7237a48880"
+        ],
+        "FlagForRemoval": [
+          "esriFieldTypeString",
+          "e2ec75332a009f6a21703fbc8502f40be4a4463faf877320301ae315a418ec35"
+        ],
+        "GlobalID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "MBX_SZ": [
+          "esriFieldTypeString",
+          "50ffeed9b2a2bab2185e8fbc076256d7b8144ff6b4f5f03b59cf40b4c8a06666"
+        ],
+        "MP1": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "OnStreet": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RDWYID1": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Ramp_Signal": [
+          "esriFieldTypeString",
+          "0998466d2b0d148816e0ef1c53372e49d9cdf0361c43e21c02b5c3eb7b2a9a75"
+        ],
+        "SigDes1": [
+          "esriFieldTypeString",
+          "52ec8c98728a6450244a15b44f5a0b083c3c3747414d8668912d8c8bce77384e"
+        ],
+        "SigDes2": [
+          "esriFieldTypeString",
+          "fb9f6a4e657359c7ba03e000b7e288429440da838176adabc159360f7cb48be2"
+        ],
+        "SigType1": [
+          "esriFieldTypeInteger",
+          "f2fa396a54b2a0b9b5f62b5cf19d5107ba98a3b77460b8c1bfe85c7d9df6e772"
+        ],
+        "SigType2": [
+          "esriFieldTypeInteger",
+          "a1c6d220f727f1bcce6565fdd5aa8c085d256fcc9f5862e581f4cbf3bc06d8aa"
+        ],
+        "Status": [
+          "esriFieldTypeString",
+          "4b1d833b59aa5afd125f1e5ff3800f95402413b1cab169da9e0e77a55a2acf45"
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "9fe90cf376b95d59c8d2bd96c6319b26f0f7d7d2bf69cdd2e1c814d9d878ccc8"
+    },
+    "where": "(SigType2 IN (104,204,404) OR MBX_SZ='Yes')"
+  },
   "fl-hc": {
     "endpoint": "https://maps.hillsboroughcounty.org/arcgis/rest/services/MaintStar/MapServiceBaseMap_20150801_Production_1/MapServer/39",
     "every": 9,
@@ -812,6 +963,79 @@
       "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "where": "1=1"
+  },
+  "fl-ocala": {
+    "endpoint": "https://gis.ocalafl.org/arcgis/rest/services/Public/Roadway_Assets/FeatureServer/1",
+    "every": 10,
+    "include": [
+      "StreetDir",
+      "StreetName",
+      "StreetType",
+      "TvlDir",
+      "Designatio",
+      "NounName",
+      "Status",
+      "Observed",
+      "AssyID"
+    ],
+    "key": "GlobalID",
+    "label": "Ocala directional school signs",
+    "layout": "ddb6dacd0eeeda2f95655cc5993a18682bacfe117f1139708361b4b99e66c65a",
+    "maximum": 450,
+    "minimum": 10,
+    "neighborhood_metres": 45,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "AssyID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "Designatio": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GlobalID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "NounName": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "Observed": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "Status": [
+          "esriFieldTypeString",
+          "aea0f61f1b818e394be85e7866a952bff28497c765215a82374cc67582a4bc38"
+        ],
+        "StreetDir": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "StreetName": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "StreetType": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "TvlDir": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "52f8c2642f419499ce181df2272b72d58f2594667da21fd447987b4a18d23ff2"
+    },
+    "where": "(Designatio LIKE 'S5%' OR Designatio LIKE 'S4%')"
   },
   "fl-pbc": {
     "endpoint": "https://pbcmaps.pbcgov.org/arcgis/rest/services/OpenData/Transportation_Open_Data/MapServer/5",
@@ -926,6 +1150,169 @@
       "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "where": "1=1"
+  },
+  "fl-tally": {
+    "endpoint": "https://cotinter.leoncountyfl.gov/cotinter/rest/services/Vector/COT_Cityworks_Signs_WM/MapServer/1",
+    "every": 10,
+    "guard_field": "ROUTE",
+    "include": [
+      "MUTCDCODE",
+      "STATUS",
+      "ROUTE",
+      "SIGNDIRECTION",
+      "SPEEDZONE",
+      "INSTALLDATE",
+      "SUPPORTID",
+      "STSEGID",
+      "DESCRIPTION"
+    ],
+    "key": "GLOBALID",
+    "key_by_content": true,
+    "label": "Tallahassee school sign checks",
+    "layout": "45fc23c49cc9ad7e6e58978f95d26da6b2940d79901f3dd3e16d28399d359b28",
+    "maximum": 2600,
+    "minimum": 30,
+    "neighborhood_metres": 45,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "DESCRIPTION": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GLOBALID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "INSTALLDATE": [
+          "esriFieldTypeDate",
+          ""
+        ],
+        "MUTCDCODE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ROUTE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SIGNDIRECTION": [
+          "esriFieldTypeString",
+          "e5dec2cfb8fa155dd9082ee1b8ac9bf606425c3fc5623ff1c663761887081323"
+        ],
+        "SPEEDZONE": [
+          "esriFieldTypeInteger",
+          "42bc9cf28e65aae9f069df3214a71ed741d68d26912edbc8461026521b7f8d1e"
+        ],
+        "STATUS": [
+          "esriFieldTypeString",
+          "bd870e78bc0664292611084625ce4c434bc5252ab1697c2da72dd2daa53f621b"
+        ],
+        "STSEGID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SUPPORTID": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPoint",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "(MUTCDCODE LIKE 'S5%' OR MUTCDCODE LIKE 'S4%' OR DESCRIPTION LIKE '%SCHOOL SPEED%')"
+  },
+  "hpms-fl": {
+    "endpoint": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_Current/FeatureServer/0",
+    "every": 25,
+    "include": [
+      "STATE_ID",
+      "COUNTY_ID",
+      "DATA_YEAR",
+      "ROUTE_ID",
+      "RouteNumber",
+      "BEGIN_POINT",
+      "END_POINT",
+      "FACILITY_TYPE",
+      "STRUCTURE_TYPE",
+      "MEDIAN_TYPE",
+      "THROUGH_LANES",
+      "IS_RESTRICTED",
+      "F_SYSTEM"
+    ],
+    "key": "OBJECTID",
+    "label": "FHWA · Florida route and direction checks",
+    "layout": "6fd9c505322375c7657f8b7cd8016649626e8a3719314a1e2152b7c141f8ed3f",
+    "maximum": 24,
+    "minimum": 9,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BEGIN_POINT": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "COUNTY_ID": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "DATA_YEAR": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "END_POINT": [
+          "esriFieldTypeDouble",
+          ""
+        ],
+        "FACILITY_TYPE": [
+          "esriFieldTypeSmallInteger",
+          "45a584a59bfb3aaa6737409d1b5382ac9cafcbae3a4f6108fce3d71d58288b0e"
+        ],
+        "F_SYSTEM": [
+          "esriFieldTypeSmallInteger",
+          "de65a94d4f17823c0da00892d70719417fdb572a92ed6e65dc0c21c9d0f2910a"
+        ],
+        "IS_RESTRICTED": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "MEDIAN_TYPE": [
+          "esriFieldTypeSmallInteger",
+          "15cedb32977aad074d961355502755722f920a896d4a1f6a8dba084951dc8149"
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ROUTE_ID": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RouteNumber": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "STATE_ID": [
+          "esriFieldTypeSmallInteger",
+          "d07853c18aea22bab21c1db9a0a7e4dcf5b98f969f71ac51a5df4bef07cd1ffc"
+        ],
+        "STRUCTURE_TYPE": [
+          "esriFieldTypeSmallInteger",
+          "7622d9e16785fcc432c291f0c0bdc71516a853e68e337e5bc0512a68795cbe58"
+        ],
+        "THROUGH_LANES": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "STATE_ID=12 AND DATA_YEAR=2024 AND OBJECTID IN (3319780,3337793,3339062,3340871,3344542,3351588,3363754,3367740,3369068,3379439,3379729,3381039,3383166,3385845)"
   },
   "hpms-sd": {
     "endpoint": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_Current/FeatureServer/0",

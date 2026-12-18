@@ -153,6 +153,11 @@ def normalized(feature, spec):
 
 def guard(records, spec):
     """Bind each cited sign to all other signs on that block, including future additions."""
+    if spec.get("key_by_content"):
+        # Some GIS services replace object IDs on every synchronization.
+        stable = {fingerprint(record): record for record in records.values()}
+        check(len(stable) == len(records), "ambiguous content key")
+        records = stable
     field = spec.get("guard_field")
     if field:
         groups = {}
@@ -188,11 +193,6 @@ def guard(records, spec):
                         if other != ident and 0.011119508 * math.hypot(yy - y, (xx - x) * c) <= radius:
                             peers.append((other, digest))
             records[ident]["nearby"] = sha(canonical(sorted(peers)))
-    if spec.get("key_by_content"):
-        # Some GIS services replace object IDs on every synchronization.
-        stable = {fingerprint(record): record for record in records.values()}
-        check(len(stable) == len(records), "ambiguous content key")
-        return stable
     return records
 
 

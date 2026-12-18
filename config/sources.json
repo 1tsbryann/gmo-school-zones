@@ -37,7 +37,7 @@
   "bc-zones": {
     "adapter": "approved",
     "baseline": 20804,
-    "credit": "Broward County Traffic Engineering traffic facts. U.S. Census Bureau road lines. Independent association and clipping. Verify signs. Illustrative only, unsuitable for site decisions.",
+    "credit": "Broward County Traffic Engineering and Florida Department of Transportation traffic facts. U.S. DOT FHWA HPMS 2024 road checks. U.S. Census Bureau road lines. Independent association and clipping. Verify signs. Illustrative only, unsuitable for site decisions.",
     "feed": "broward",
     "license": "Individual roadway and signal facts, with U.S. Census Bureau TIGER/Line geography. Source agency rights reserved. Approximate and as is. No endorsement, warranty, survey or legal use.",
     "name": "Broward school streets and beacons",
@@ -103,6 +103,18 @@
     "url": "https://www.arcgis.com/home/item.html?id=6b05d209ce1f45f1b6c537fac8cec386",
     "vintage": 0
   },
+  "fdot4": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "Florida Department of Transportation and U.S. DOT FHWA Highway Performance Monitoring System 2024. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "fdot4",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "Florida DOT District 4 school zone sections",
+    "region": "open-fl",
+    "ttl": 90,
+    "url": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/OMD_ROADWAY/FeatureServer/1",
+    "vintage": 0
+  },
   "fl-duval": {
     "adapter": "approved",
     "baseline": 20804,
@@ -115,6 +127,18 @@
     "url": "https://services9.arcgis.com/r24cv1JRnR3HZXVQ/arcgis/rest/services/School_Zones__111_/FeatureServer/76",
     "vintage": 0
   },
+  "fl-fdot-beacons": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "Florida Department of Transportation, Miami-Dade County traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "fl-fdot-beacons",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "Florida DOT · paired school beacons",
+    "region": "open-fl",
+    "ttl": 80,
+    "url": "https://www.arcgis.com/home/item.html?id=671e9ef954284e5f8028c021c06b5a49",
+    "vintage": 0
+  },
   "fl-hc": {
     "adapter": "approved",
     "baseline": 20804,
@@ -125,6 +149,18 @@
     "region": "open-fl",
     "ttl": 100,
     "url": "https://maps.hillsboroughcounty.org/arcgis/rest/services/MaintStar/MapServiceBaseMap_20150801_Production_1/MapServer/39",
+    "vintage": 0
+  },
+  "fl-ocala": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of Ocala traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "fl-ocala",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "Ocala directional school sign pairs",
+    "region": "open-fl",
+    "ttl": 90,
+    "url": "https://gis.ocalafl.org/arcgis/rest/services/Public/Roadway_Assets/FeatureServer/1",
     "vintage": 0
   },
   "fl-pbc": {
@@ -161,6 +197,18 @@
     "region": "open-fl",
     "ttl": 100,
     "url": "https://egis.stpete.org/arcgis/rest/services/ServicesTPD/TrafficManagementandData/MapServer/29",
+    "vintage": 0
+  },
+  "fl-tally": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "City of Tallahassee traffic facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Check signs.",
+    "feed": "fl-tally",
+    "license": "Selected roadway facts and independent U.S. federal geography. Source rights reserved. As is. No warranty or endorsement. No survey or legal use.",
+    "name": "Tallahassee school sign pairs",
+    "region": "open-fl",
+    "ttl": 90,
+    "url": "https://cotinter.leoncountyfl.gov/cotinter/rest/services/Vector/COT_Cityworks_Signs_WM/MapServer/1",
     "vintage": 0
   },
   "mdc-approaches": {

@@ -12,7 +12,7 @@ import county
 import normalize
 import schools
 
-DAY = common.day("2026-12-17")
+DAY = common.day("2026-12-18")
 
 
 def block(ident="a", direction="both", mph=15):
