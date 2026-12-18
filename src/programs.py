@@ -127,7 +127,7 @@ def reconcile(data, roads):
             if (
                 not checked <= now <= end
                 or site in stale
-                or (status.get("success", 0) > checked and site not in status.get("sites", []))
+                or (status.get("success", 0) >= checked and site not in status.get("sites", []))
             ):
                 entry["status"] = "recheck source"
                 continue
