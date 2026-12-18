@@ -55,8 +55,9 @@ class Recovery(unittest.TestCase):
             patch("screen.near", return_value={"site": (300, "", 0)}),
         ):
             rows = {
-                d: dict(fields=dict(label=d + " 10th Avenue @ Block"), paths=[[[1, 2]]])
+                d: dict(fields=dict(status=3, label=d + " 10th Avenue @ Block"), paths=[[[1, 2]]])
                 for d in ["SW", "NW"]
             }
-            hits = programs.sign_checks({"sign_field": "label"}, rows)
+            rows["removed"] = dict(fields=dict(status=6, label="SW 10 AV"))
+            hits = programs.sign_checks({"sign_field": "label", "sign_require": {"status": 3}}, rows)
             self.assertEqual(["SW"], [h["observation"] for h in hits])

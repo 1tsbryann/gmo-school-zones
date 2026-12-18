@@ -173,6 +173,8 @@ def sign_checks(spec, observations):
                 targets.setdefault(street(alias), set()).add((site, label))
     result = []
     for key, row in sorted(observations.items()):
+        if any(row["fields"].get(k) != v for k, v in spec["sign_require"].items()):
+            continue
         name = row["fields"][spec["sign_field"]]
         if not isinstance(name, str):
             continue
