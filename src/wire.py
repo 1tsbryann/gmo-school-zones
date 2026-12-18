@@ -34,6 +34,7 @@ DOMAIN = {
     b"SGZ1": b"GMO-SCHOOL-ASSIST-1\n",
     b"SGI1": b"GMO-SCHOOL-INDEX-1\n",
     b"GMR1": b"GMO-ZONES-RELEASE-1\n",
+    b"SGF1": b"GMO-CAMPUS-FRONTAGE-1\n",
 }
 DIRECTIONS = ("unknown", "both", "forward", "reverse")
 CONDITIONS = ("unknown", "conditional", "flashing", "permanent", "posted", "school_days")
@@ -64,7 +65,8 @@ def seal(magic, body, private):
 
 def unseal(magic, blob, public=AUTHORITY):
     check(
-        4 + SIGNATURE < len(blob) <= (LIMIT if magic == b"SGZ1" else 65536) and blob[:4] == magic,
+        4 + SIGNATURE < len(blob) <= (LIMIT if magic in (b"SGZ1", b"SGF1") else 65536)
+        and blob[:4] == magic,
         "bad envelope",
     )
     body = blob[4 + SIGNATURE :]

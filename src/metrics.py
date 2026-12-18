@@ -4,6 +4,7 @@ import re
 from collections import Counter, defaultdict
 
 import accounting
+import frontage
 from common import FIPS, ROOT, STATES, check, load, metres
 
 
@@ -79,7 +80,72 @@ def totals(state, local=False):
             for scope in ("US", road["state"], fips) if local else ("US",):
                 if scope:
                     sets[scope].add(road, length)
+    for code, meta in state.get("frontage", {}).items():
+        if not meta["vintage"] <= state["revision_day"] <= meta["until"]:
+            continue
+        for scope in ("US", code) if local else ("US",):
+            sets[scope].counts["frontage"] += meta["count"]
+        if local:
+            for county, value in meta["counties"].items():
+                sets[county].counts["frontage"] += value
     return {label: counts.finalize() for label, counts in sets.items()}
+
+
+def reach(coverage, names):
+    # A county with even one record is represented. This is deliberately not
+    # extrapolated to a fraction of actual school zones or drivers covered.
+    result = {}
+    for region in ["US", *FIPS]:
+        counties = [c for c in names if region == "US" or c.startswith(FIPS[region])]
+        result[region] = dict(
+            total=len(counties),
+            **{
+                k: sum(coverage.get(c, {}).get(k, 0) > 0 for c in counties)
+                for k in ("traces", "designated", "speed", "scheduled", "frontage")
+            },
+        )
+    return result
+
+
+def directory(state):
+    """Compact agency-only drilldown. No positioning data or inferred legal activations."""
+    areas = defaultdict(list)
+    for pack in state["regions"].values():
+        for road in pack["roads"]:
+            if road["class"] == "community" or not road.get("fips"):
+                continue
+            reason = (
+                "conflict"
+                if road.get("conflict")
+                else "inferred"
+                if road["class"] == "inferred"
+                else "generic"
+                if not road.get("mph")
+                else "flashing"
+                if road["activation"] == "flashing"
+                else "scheduled"
+                if road.get("rule")
+                else "conditional"
+            )
+            areas[road["fips"]].append(
+                [
+                    road.get("road", ""),
+                    road["src"],
+                    road["id"],
+                    reason,
+                    road.get("mph", 0),
+                    road.get("direction", "unknown"),
+                    min(road["until"], road.get("speed_to", road["until"])),
+                ]
+            )
+    for rows in areas.values():
+        rows.sort(key=lambda item: (not item[4], item[0].upper(), item[1], item[2]))
+    sources = {
+        code: [meta["name"], meta["url"]]
+        for code, meta in state["sources"].items()
+        if meta["adapter"] in ("lines", "approved")
+    }
+    return dict(revision=state["revision"], sources=sources, areas=areas)
 
 
 def dashboard(state, publication, checked, run_id):
@@ -121,10 +187,10 @@ def dashboard(state, publication, checked, run_id):
                 "url": "https://download.geofabrik.de/north-america/us.html",
                 "checked": info["checked"],
                 "success": info.get("success"),
-                "interval": 55,
+                "interval": 7 if name == "FL" else 59,
                 "seen": info.get("count"),
                 "rows": None,
-                "error": info.get("error"),
+                "error": info.get("error") or state.get("frontage_issues", {}).get(name),
             }
         )
     for name, label, url, interval in [
@@ -151,6 +217,7 @@ def dashboard(state, publication, checked, run_id):
         )
     coverage = totals(state, True)
     check(coverage["US"] == state["summary"], "summary mismatch")
+    names = load(ROOT / "config/counties.json.gz")
     return dict(
         revision=state["revision"],
         previous=state["prior"],
@@ -163,7 +230,19 @@ def dashboard(state, publication, checked, run_id):
         coverage=coverage,
         states=sorted(FIPS),
         codes=FIPS,
-        names=load(ROOT / "config/counties.json.gz"),
+        names=names,
+        reach=reach(coverage, names),
+        frontage={
+            code: {
+                **frontage.descriptor(item),
+                "retired": len(item["retired"]),
+                "sites": item["sites"],
+                "ways": item["ways"],
+                "metres": item["metres"],
+                "issue": state.get("frontage_issues", {}).get(code),
+            }
+            for code, item in state.get("frontage", {}).items()
+        },
         sources=freshness,
         errors=sum(bool(r.get("error")) for r in freshness),
         held=len(state["held"]),

@@ -246,7 +246,7 @@ def extract(path, counties, today, state=None):
     return output, vintage
 
 
-def download(state, counties, today):
+def download(state, counties, today, inspect=None):
     url = load(ROOT / "config/regions.json")[state]
     check(
         url.startswith("https://download.geofabrik.de/north-america/us/")
@@ -275,6 +275,8 @@ def download(state, counties, today):
                 out.write(chunk)
         check(md.hexdigest() == checksum, "incomplete extract")
         roads, vintage = extract(path, counties, today, state)
+        if inspect:
+            inspect(path, vintage)
         return roads, {
             "success": today,
             "checked": today,

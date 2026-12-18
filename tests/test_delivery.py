@@ -13,7 +13,9 @@ from test_collector import DAY, block
 
 import build
 import common
+import frontage
 import metrics
+import nearby
 import normalize
 import platform_release
 import release
@@ -185,6 +187,116 @@ class Publication(unittest.TestCase):
             platform_release.release_inventory(
                 [{"tag_name": "db-1", "draft": False, "immutable": False, "prerelease": False}]
             )
+
+    def test_optional_region_expiry_and_update_recovery(self):
+        archives = {self.db["revision"]: self.bundle}
+        head = max(archives)
+        queries = []
+
+        def download(url, **options):
+            queries.append(url)
+            folder = archives[head] if "/latest/" in url else archives[int(url.split("/")[-2][3:])]
+            data = (folder / url.rsplit("/", 1)[-1]).read_bytes()
+            self.assertLessEqual(len(data), options["limit"])
+            return data
+
+        dest = self.directory / "local-sites"
+
+        def inspect(states=(), today=DAY, offline=False, fetch=download):
+            return nearby.sync(dest, states, offline, today=today, fetch=fetch, authority=self.auth)
+
+        with self.assertRaises(ValueError):
+            inspect(["XX"])
+        first = inspect(["DE"])
+        self.assertEqual(len(first["downloads"]), 1)
+        self.assertGreater(first["states"]["DE"]["available"], 0)
+        repeat = inspect()
+        self.assertEqual(repeat["bytes"], (self.bundle / release.MANIFEST).stat().st_size)
+        self.assertEqual(repeat["downloads"], [])
+        self.assertEqual(inspect(offline=True)["bytes"], 0)
+        self.assertEqual(inspect(today=DAY + 190, offline=True)["states"]["DE"]["available"], 0)
+        self.assertTrue(all("/latest/" not in q or q.endswith(release.MANIFEST) for q in queries))
+        with self.assertRaises(ValueError):
+            inspect(["DE"], DAY + 190)
+        with self.assertRaises(ValueError):
+            inspect(["TX"], offline=True)
+        next_day = build.run(self.db, DAY + 1, False)
+        old = next_day["frontage"]["DE"]
+        digest, source = frontage.seed("DE")
+        retired = {frontage.label(source["rows"][0])}
+        head = next_day["revision"]
+        next_day["frontage"]["DE"] = frontage.entry(
+            "DE", head, DAY + 1, digest, source["rows"], retired
+        )
+        out = self.directory / "frontage-update"
+        release.make_bundle(next_day, out, self.private, HASH, self.bundle, self.auth)
+        self.assertEqual(len(list(out.glob("*.gmosites"))), 1)
+        archives[head] = out
+
+        def interrupted(url, **kw):
+            blob = download(url, **kw)
+            return blob[:-3] if url.endswith(".gmosites") else blob
+
+        with self.assertRaises(ValueError):
+            inspect(today=DAY + 1, fetch=interrupted)
+        self.assertEqual(inspect(offline=True)["revision"], first["revision"])
+        refreshed = inspect(today=DAY + 1)
+        self.assertEqual(refreshed["states"]["DE"]["retired"], 1)
+        self.assertEqual(refreshed["states"]["DE"]["available"], old["count"] - 1)
+        # A new client installs FL from its original immutable tag via a newer manifest.
+        extra = inspect(["FL"], DAY + 1)
+        self.assertEqual(extra["downloads"], [frontage.file("FL", first["revision"])])
+        broken = dest / "frontage" / (self.db["frontage"]["FL"]["sha256"] + ".gmosites")
+        broken.write_bytes(b"broken")
+        with self.assertRaises(ValueError):
+            inspect(offline=True)
+        self.assertEqual(inspect(today=DAY + 1)["downloads"], extra["downloads"])
+        head = first["revision"]
+        with self.assertRaisesRegex(ValueError, "rollback"):
+            inspect(today=DAY + 1)
+        self.assertEqual(inspect(offline=True)["revision"], refreshed["revision"])
+
+    def test_staging_only_for_workflow_owned_temporary_files(self):
+        bot = {"login": "github-actions[bot]"}
+        item = dict(
+            draft=True,
+            name="US school roads · db-21005",
+            tag_name="db-21005",
+            author=bot,
+            assets=[dict(name=n, uploader=bot) for n in ("open-fl-21001.gmozones", "NOTICE.md")],
+        )
+        scan = platform_release.superseded_uploads
+        self.assertEqual(scan(item, "db-21005", {"NOTICE.md"}), ["open-fl-21001.gmozones"])
+        for invalid in [
+            dict(item, draft=False),
+            dict(item, author={"login": "example"}),
+            dict(item, name="draft"),
+            dict(item, assets=[dict(name="notes.txt", uploader=bot)]),
+            dict(item, assets=[dict(name="near-DE-21006.gmosites", uploader=bot)]),
+        ]:
+            with self.assertRaises(ValueError):
+                scan(invalid, "db-21005", {"NOTICE.md"})
+
+    def test_report_is_recomputed_from_released_data(self):
+        report = metrics.dashboard(self.db, "2026-12-17", "2026-12-17", 1)
+        names = report["names"]
+        rows = metrics.directory(self.db)
+        self.assertEqual(rows["revision"], report["revision"])
+        self.assertEqual(report["reach"]["US"]["total"], len(names))
+        self.assertGreater(report["reach"]["US"]["frontage"], 2900)
+        self.assertEqual(report["reach"]["FL"]["total"], 67)
+        self.assertGreaterEqual(report["coverage"]["12086"]["speed"], 11)
+        self.assertEqual(
+            sum(v["count"] for v in report["frontage"].values()), report["coverage"]["US"]["frontage"]
+        )
+        for scope, items in rows["areas"].items():
+            self.assertIn(scope, names)
+            coverage = report["coverage"][scope]
+            self.assertEqual(len(items), coverage.get("traces", 0) - coverage.get("community", 0))
+            self.assertEqual(sum(bool(row[4]) for row in items), coverage.get("speed", 0))
+            for item in items:
+                self.assertIn(item[1], rows["sources"])
+                self.assertIn(item[5], wire.DIRECTIONS)
 
     def test_unchanged_regions_preserve_signatures(self):
         state = build.run(self.db, DAY + 1, False)

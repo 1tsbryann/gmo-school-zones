@@ -102,9 +102,10 @@ function detail() {
   fact('Trace miles',Number(n('metres')/1609.344).toLocaleString('en-US',{maximumFractionDigits:1}),'Overlaps can remain')
   fact('Directed approaches',format(n('approaches')),format(n('verifiedApproaches'))+' with verified speeds')
   fact('Conditional speeds',format(n('conditional')),format(n('flashing'))+' depend on flashing lights')
-  fact('Listed hours',format(n('listed')),'Agency clock text only')
+  fact('Listed conditions',format(n('listed')),'Published times or conditions')
   fact('Schedule completeness',n('speed') ? (100*n('scheduled')/n('speed')).toFixed(1)+'%' : '—',
     format(n('scheduled'))+' of '+format(n('speed'))+' speed traces')
+  coverage(scope)
 }
 function measure() { return $('measure').value }
 function hint(scope) {
@@ -263,7 +264,12 @@ async function start() {
   $('county').addEventListener('change',e=>chooseCounty(e.target.value))
   $('measure').addEventListener('change',()=>draw(filter))
   for (const id of ['back','reset']) $(id).addEventListener('click',()=>chooseState('US'))
-  chooseState('US')
+  const code = new URL(location.href).searchParams.get('area') || 'US'
+  const county = /^[0-9]{5}$/.test(code) && Object.hasOwn(report.names,code)
+  const state = county ? report.states.find(s=>report.codes[s]===code.slice(0,2)) : code
+  chooseState(report.states.includes(state) ? state : 'US')
+  if (county) chooseCounty(code)
+  loadRoads()
   packages()
   health()
 }
@@ -273,3 +279,129 @@ start().catch(()=>{
   $('version').textContent=''
   warning('The latest report could not be loaded. Open GitHub Releases for prior validated editions.')
 })
+
+function coverage(scope) {
+  const local = scope.length === 5
+  const bars = $('reachBars')
+  const area = new URL(location.href)
+  if (scope === 'US') area.searchParams.delete('area')
+  else area.searchParams.set('area',scope)
+  if (area.href !== location.href) history.replaceState(null,'',area)
+  $('reachLabel').textContent = label(scope) + ' · Coverage gaps'
+  $('reachTitle').textContent = local ? 'How much evidence is available?' : 'Counties with at least one record'
+  bars.replaceChildren()
+  const row = (name,value,total) => {
+    const box = node('div',null,bars)
+    node('dt',name,box)
+    const cell = node('dd',format(value)+' / '+format(total),box)
+    const p = node('progress',null,box)
+    p.max = total || 1
+    p.value = value
+    p.setAttribute('aria-label',name+' '+cell.textContent)
+  }
+  if (!local) {
+    const r = report.reach[scope]
+    for (const [name,key] of [['Any road trace','traces'],['Agency designation','designated'],['Verified speed','speed'],['Usable schedule','scheduled'],['Optional frontage','frontage']]) {
+      row(name,r[key],r.total)
+    }
+    const empty = report.states.filter(s => !number(s,'traces')).map(label)
+    $('gaps').textContent = format(r.total-r.traces)+' counties or equivalents have no core road traces. A single trace counts a county once. This cannot tell us the percentage of actual school zones covered.' +
+      (scope==='US' && empty.length ? ' No core road traces in '+empty.join(', ')+'.' : '')
+  } else {
+    const count = k=>number(scope,k)
+    for (const [name,key] of [['Agency designation','designated'],['Verified speed','speed'],['Usable schedule','scheduled']]) {
+      row(name,count(key),count('traces'))
+    }
+    $('gaps').textContent = count('traces') ?
+      format(count('traces')-count('speed'))+' traces have no verified speed. '+format(count('speed')-count('scheduled'))+
+      ' speed traces lack a usable schedule. The number of missing zones is unknown.' :
+      'No core road evidence in this release. Absence of a record does not rule out a school zone.'
+  }
+  const meta=report.frontage[filter]
+  const count=number(scope,'frontage')
+  $('nearCount').textContent=format(count)
+  $('nearText').textContent='Estimated street sections along mapped school grounds. These contribute zero school zones, limits and schedules to the road totals.'
+  $('nearDownload').replaceChildren()
+  if (!meta) {
+    $('nearInfo').textContent='Select a state for its separate download. A campus may border several streets.'
+  } else {
+    const until=calendar(meta.until)
+    $('nearInfo').textContent=label(filter)+' · '+format(meta.sites)+' mapped campus objects statewide. '+format(meta.retired)+' retired street sections. Map dated '+calendar(meta.vintage)+'. '+(meta.issue ? 'Check held. ' : '')+
+      (meta.until<now?'Expired ':'Valid through ')+until+'.'
+    if (meta.until>=now && meta.count) {
+      const url=repository+'/releases/download/db-'+meta.sequence+'/near-'+filter+'-'+meta.sequence+'.gmosites'
+      link($('nearDownload'),'Signed '+filter+' frontage · '+format(Math.ceil(meta.bytes/1024))+' KiB ↓',url)
+    }
+  }
+  $('roadLabel').textContent=label(scope)+' · Road evidence'
+  roadList()
+}
+
+let directory, page = 0
+function normalized(street) {
+  return street.toUpperCase().replace(/(\d+)(ST|ND|RD|TH)\b/g,'$1')
+    .replace(/\b(AVENUE|AVE)\b/g,'AV').replace(/\bSTREET\b/g,'ST')
+    .replace(/\bROAD\b/g,'RD').replace(/\bDRIVE\b/g,'DR')
+    .replace(/\bSOUTHWEST\b/g,'SW').replace(/\bNORTHWEST\b/g,'NW')
+    .replace(/\bNORTHEAST\b/g,'NE').replace(/\bSOUTHEAST\b/g,'SE')
+    .replace(/[^A-Z0-9]/g,'')
+}
+function roadList(change=0) {
+  if (!directory) return
+  const scope=$('county').value||filter
+  const kind=$('kind').value
+  const query=normalized($('street').value)
+  const hits=[]
+  const body=$('streets')
+  body.replaceChildren()
+  for (const [county,rows] of Object.entries(directory.areas)) {
+    if (!(scope==='US' || scope===county || county.startsWith(report.codes[scope]))) continue
+    for (const data of rows) {
+      const [name,,id,status,mph,,until] = data
+      if (kind==='expired' ? until>=now : kind==='speed' ? !mph : kind!=='all'&&kind!==status) continue
+      if (query && !normalized(name).includes(query) && !normalized(id).includes(query)) continue
+      hits.push([county,data])
+    }
+  }
+  hits.sort((a,b)=>Number(!!b[1][4])-Number(!!a[1][4])||a[1][0].localeCompare(b[1][0],'en-US'))
+  const size=8
+  page=change?Math.max(0,Math.min(page+change,Math.ceil(hits.length/size)-1)):0
+  const start=page*size
+  const tags={conflict:'Conflicting evidence',inferred:'Inferred caution',generic:'Speed unknown',
+    conditional:'Conditional',scheduled:'Schedule on file',flashing:'When flashing'}
+  for (const [code,[name,src,id,status,mph,direction,until]] of hits.slice(start,start+size)) {
+    const tr=node('tr',null,body)
+    const street=node('td',name||'Unnamed trace',tr)
+    const st=report.states.find(k=>report.codes[k]===code.slice(0,2))
+    node('small',label(code)+' · '+st,street)
+    const expired=until<now
+    const info=node('td',expired?'Expired':mph?mph+' mph':tags[status],tr)
+    if (mph && !expired) node('small',tags[status],info)
+    node('td',direction,tr)
+    node('td',calendar(until),tr)
+    const source=node('td',null,tr)
+    const [credit,url]=directory.sources[src]
+    link(source,credit,url)
+    node('small',id,source)
+  }
+  $('matches').textContent=hits.length ? format(start+1)+'–'+format(Math.min(start+size,hits.length))+' of '+countLabel(hits.length,'agency trace') : 'No matching agency records.'
+  $('roadTable').hidden=!hits.length
+  $('prevRoad').disabled=!page
+  $('nextRoad').disabled=start+size>=hits.length
+}
+async function loadRoads() {
+  try {
+    const data=await read('roads.json')
+    if (data.revision!==report.revision) throw new Error('Release mismatch')
+    directory=data
+    $('kind').addEventListener('change',()=>roadList())
+    $('street').addEventListener('input',()=>roadList())
+    $('prevRoad').addEventListener('click',()=>roadList(-1))
+    $('nextRoad').addEventListener('click',()=>roadList(1))
+    roadList()
+  } catch {
+    directory=undefined
+    $('matches').textContent='Road directory unavailable for this release. See the regional downloads.'
+    $('roadTable').hidden=true
+  }
+}

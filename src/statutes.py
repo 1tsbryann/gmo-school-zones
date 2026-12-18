@@ -74,12 +74,121 @@ def sd_sections(raw):
 
 def geography(item):
     """Pin a provision's existence and exact extent without inheriting its speed or hours."""
-    check(item["law"] == "SD-70:01:02:68", "unsupported law")
+    check(item["law"] in ("SD-70:01:02:68", "Pinecrest-FL"), "unsupported law")
     return sha(canonical([item["law"], item["fields"]["extent"]]))
 
 
 def query(spec, download):
+    if spec["adapter"] == "pinecrest-terms":
+        check(spec["endpoint"] == PINE_URL, "unexpected publisher")
+        records = pinecrest(download(PINE_URL, limit=2 * MIB))
+        whole(len(records), spec["minimum"], spec["maximum"])
+        return records, PINE_LAYOUT
     check(spec["adapter"] == "sd-school-rule" and spec["endpoint"] == SD_URL, "unknown legal inventory")
     records = sd_sections(download(SD_URL, limit=MIB))
     whole(len(records), spec["minimum"], spec["maximum"])
     return records, SD_LAYOUT
+
+
+PINE_URL = "https://www.pinecrest-fl.gov/Government/Police/School-Zone-Camera-Safety-Program"
+PINE_LAYOUT = sha(b"Pinecrest police FAQ / marked block table / travel and separate school windows v1")
+PINE_HEADING = "Which School Zones are camera enforced in The Village of Pinecrest?"
+
+
+class Cells(HTMLParser):
+    """Read complete, visible paragraphs in the published location table only."""
+
+    def __init__(self):
+        super().__init__()
+        self.records = []
+        self.cell = None
+        self.buffer = None
+        self.table = 0
+        self.complete = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.table += 1
+        if tag == "td":
+            check(self.cell is None and self.table == 1, "unexpected location cell")
+            self.cell = []
+        if tag == "p" and self.cell is not None:
+            check(self.buffer is None, "nested location paragraph")
+            self.buffer = []
+        if tag == "br" and self.buffer is not None:
+            self.buffer.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self.buffer is not None:
+            text = " ".join("".join(self.buffer).split())
+            if text:
+                self.cell.append(text)
+            self.buffer = None
+        if tag == "td":
+            check(self.buffer is None and self.cell is not None, "truncated location cell")
+            if self.cell:
+                self.records.append(self.cell)
+            self.cell = None
+        if tag == "table":
+            check(self.table == 1 and self.cell is None, "truncated location table")
+            self.table = 0
+            self.complete = True
+
+    def handle_data(self, data):
+        if self.buffer is not None:
+            self.buffer.append(data)
+        elif self.cell is not None:
+            check(not data.strip(), "unparsed location content")
+
+
+def pinecrest(raw):
+    page = raw.decode("utf-8")
+    check(page.count(PINE_HEADING) == 1, "unrecognized speed zone report")
+    _, _, section = page.partition(PINE_HEADING)
+    table, end, _ = section.partition("</table>")
+    check(end and len(table) < 80000, "missing or oversized location table")
+    parser = Cells()
+    parser.feed(table + end)
+    parser.close()
+    check(parser.complete, "missing table")
+    result = {}
+    for parts in parser.records:
+        check(
+            len(parts) >= 5 and parts[1] in ("Location & Times", "Locations & Times"),
+            "unexpected school group",
+        )
+        school = sha(parts[0].encode())
+        # The number before mph is the only speed. A camera service window
+        # must never be used to derive the period of a speed restriction.
+        hours = [
+            s
+            for s in parts[2:]
+            if "bound traffic" not in s and not s.lower().startswith("photo enforcement")
+        ]
+        limit = sorted({int(v) for s in hours for v in re.findall(r"\b(\d{1,2})\s*mph\b", s, re.I)})
+        group = sha(canonical(parts))
+        locations = [s for s in parts[2:] if "bound traffic" in s]
+        check(locations, "missing street")
+        for text in locations:
+            m = re.fullmatch(
+                r"(\d{3,5})th BLK to (\d{3,5})th (?:BLK )?SW (\d+)(?:st|nd|rd|th) (St|Ave)\.? (East and West|North and South)bound traffic\.?",
+                text,
+                re.I,
+            )
+            check(m, "unexpected block or travel description")
+            extent = sha(canonical([school, text]))
+            identifier = extent[:24]
+            check(identifier not in result, "duplicate listing")
+            result[identifier] = dict(
+                paths=[],
+                law="Pinecrest-FL",
+                fields=dict(
+                    extent=extent,
+                    terms=group,
+                    mph=limit,
+                    blocks=sorted((int(m[1]), int(m[2]))),
+                    road=f"SW {int(m[3])} {m[4].upper()}",
+                    axis="EW" if m[5].lower().startswith("east") else "NS",
+                ),
+            )
+    return result

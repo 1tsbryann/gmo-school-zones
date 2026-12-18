@@ -99,3 +99,55 @@ class Rules(unittest.TestCase):
         restored, status = normalize.recheck(row, feeds, {}, DAY + 82, DAY)
         self.assertEqual(restored["direction"], "both")
         self.assertEqual(restored["mph"], 15)
+
+
+def table(block=6000, speed=15, am="07:15", camera=35):
+    return f"""<h2>{statutes.PINE_HEADING}</h2>
+    <table><tr><td><p>Primary</p><p>Location &amp; Times</p>
+    <p>5800th BLK to {block}th BLK SW 88th St. East and Westbound traffic.</p>
+    <p>School days except holidays</p><p>AM {speed}mph {am}-08:15</p>
+    <p>Photo Enforcement time is 07:00 to 17:00. Enforcement above {camera}mph</p>
+    </td><td><p>&nbsp;</p></td><td><p>Secondary</p><p>Locations &amp; Times</p>
+    <p>1000th BLK to 1200th SW 23rd Ave. North and Southbound traffic</p>
+    <p>School days</p><p>Breakfast 06:30</p><p>PM 20 mph 14:15-15:00</p>
+    </td></tr></table>""".encode()
+
+
+class MunicipalSchoolBlocks(unittest.TestCase):
+    def test_enforcement_is_not_the_limit(self):
+        entries = list(statutes.pinecrest(table()).values())
+        self.assertEqual(len(entries), 2)
+        first, second = (x["fields"] for x in entries)
+        self.assertEqual((first["mph"], first["axis"], first["blocks"]), ([15], "EW", [5800, 6000]))
+        self.assertEqual((second["mph"], second["axis"], second["road"]), ([20], "NS", "SW 23 AVE"))
+        self.assertNotIn("rule", first)
+        self.assertNotIn("07:00", str(entries))
+
+    def test_changed_hours_or_speed_do_not_move_boundaries(self):
+        key, info = next(iter(statutes.pinecrest(table()).items()))
+        extent = statutes.geography(info)
+        full = collect.fingerprint(info)
+        pins = {(key, extent), (key, full)}
+        for raw in (table(am="07:00"), table(speed=25), table(camera=40)):
+            self.assertEqual(normalize.verdicts(statutes.pinecrest(raw), pins), {full: "changed"})
+        moved = normalize.verdicts(statutes.pinecrest(table(block=5900)), pins)
+        self.assertEqual(moved, {extent: "removed", full: "removed"})
+
+    def test_incomplete_or_ambiguous_source_fails_closed(self):
+        src = table()
+        for broken in (
+            src[:-8],
+            src + src,
+            src.replace(b"East and West", b"West"),
+            src.replace(b"1000th", b"NE"),
+            src.replace(b"</p>", b""),
+            src.replace(b"<p>School days", b"other<p>School days"),
+        ):
+            with self.assertRaises(ValueError):
+                statutes.pinecrest(broken)
+        spec = dict(adapter="pinecrest-terms", endpoint=statutes.PINE_URL, minimum=2, maximum=9)
+        rows, layout = collect.query(spec, lambda url, document_limit: src)
+        self.assertEqual(layout, statutes.PINE_LAYOUT)
+        self.assertEqual(len(rows), 2)
+        with self.assertRaises(ValueError):
+            collect.query(dict(spec, endpoint=statutes.SD_URL), lambda url, document_limit: src)

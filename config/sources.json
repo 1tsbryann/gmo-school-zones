@@ -139,6 +139,18 @@
     "url": "https://pbcmaps.pbcgov.org/arcgis/rest/services/OpenData/Transportation_Open_Data/MapServer/5",
     "vintage": 0
   },
+  "fl-pinecrest": {
+    "adapter": "approved",
+    "baseline": 20804,
+    "credit": "Village of Pinecrest Police school blocks and speed periods. Miami-Dade County road facts. U.S. Census Bureau TIGER/Line. Independent interpretation. Illustrative only. Verify signs.",
+    "feed": "pinecrest",
+    "license": "Individual roadway and signal facts, with U.S. Census Bureau TIGER/Line geography. Source agency rights reserved. Approximate and as is. No endorsement, warranty, survey or legal use.",
+    "name": "Pinecrest Police school-zone blocks",
+    "region": "open-fl",
+    "ttl": 85,
+    "url": "https://www.pinecrest-fl.gov/Government/Police/School-Zone-Camera-Safety-Program",
+    "vintage": 0
+  },
   "fl-stp": {
     "adapter": "approved",
     "baseline": 20804,
@@ -178,7 +190,7 @@
   "mdc-school-signs": {
     "adapter": "approved",
     "baseline": 20804,
-    "credit": "Miami-Dade County traffic facts. U.S. Census Bureau road lines. Independent association and clipping. Verify signs. Illustrative only, unsuitable for site decisions.",
+    "credit": "Miami-Dade County traffic facts. Village of Pinecrest Police for conditional speeds where indicated. U.S. Census Bureau road lines. Illustrative only. Verify signs.",
     "feed": "miami",
     "license": "Individual roadway and signal facts, with U.S. Census Bureau TIGER/Line geography. Source agency rights reserved. Approximate and as is. No endorsement, warranty, survey or legal use.",
     "name": "Miami-Dade school sign pairs",

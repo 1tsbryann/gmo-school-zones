@@ -12,6 +12,7 @@ import accounting
 import collect
 import community
 import county
+import frontage
 import normalize
 import schools
 import wire
@@ -148,21 +149,64 @@ def agency_inputs(registry, previous, daily, today, force, online, fetch):
     return rows, approvals
 
 
+def next_state(states, today, bootstrap=False):
+    # At most one extract per UTC day. Reserve one in seven turns for Florida.
+    # A failed attempt counts as a turn so an outage cannot starve other states.
+    if bootstrap or today >= states.get("FL", {}).get("checked", 0) + 7:
+        return "FL"
+    priority = ["TX", "CT", "GA", "CA", "OR", "WA"]
+    order = priority + sorted(FIPS.keys() - set(priority) - {"FL"})
+    return min(order, key=lambda code: states.get(code, {}).get("checked", 0))
+
+
 def community_input(registry, previous, daily, today, online):
     latest = previous.get("regions", {}).get("community-us")
     rows = list(latest["roads"] if latest else load(ROOT / "config/reviews/osm.json.gz"))
     states = deepcopy(previous.get("states", {}))
-    order = ["FL", "TX", "CT", "GA", "CA", "OR", "WA"] + sorted(
-        set(FIPS) - {"FL", "TX", "CT", "GA", "CA", "OR", "WA"}
-    )
-    # Earliest attempt first avoids permanently starving other states after an outage.
-    key = min(order, key=lambda s: states.get(s, {}).get("checked", 0))
+    sites = frontage.prepare(previous, daily["revision"])
+    warnings = deepcopy(previous.get("frontage_issues", {}))
+    key = next_state(states, today, "frontage" not in previous)
     if online and today > previous.get("last_rotation", 0):
         print("Checking community extract", key, flush=True)
         try:
-            lines, info = community.download(key, areas(), today)
+            sample = {}
+
+            def compare(path, vintage):
+                try:
+                    if (
+                        key in previous.get("frontage", {})
+                        and sites[key]["sequence"] == daily["revision"]
+                    ):
+                        sample["data"] = sites[key]  # approved migration has a separate vintage
+                    else:
+                        sample["data"] = frontage.refresh(
+                            key, path, sites[key], daily["revision"], vintage
+                        )
+                except (
+                    OSError,
+                    ValueError,
+                    TypeError,
+                    KeyError,
+                    RuntimeError,
+                    IndexError,
+                    EOFError,
+                    OverflowError,
+                ) as exc:
+                    sample["error"] = collect.problem(exc)
+
+            lines, info = community.download(key, areas(), today, compare)
+            check(
+                info["vintage"] >= states.get(key, {}).get("vintage", frontage.BASELINE),
+                "extract date rollback",
+            )
             rows = community.rotate(rows, key, lines)
             states[key] = info
+            if "data" in sample:
+                sites[key] = sample["data"]
+                warnings.pop(key, None)
+            else:
+                warnings[key] = sample.get("error", "no frontage report")
+                print(key, "frontage check held", flush=True)
         except (
             OSError,
             http.client.HTTPException,
@@ -181,6 +225,8 @@ def community_input(registry, previous, daily, today, online):
     else:
         daily["last_rotation"] = previous.get("last_rotation", 0)
     daily["states"] = states
+    daily["frontage"] = sites
+    daily["frontage_issues"] = warnings
     return [r for r in rows if r["until"] >= today]
 
 

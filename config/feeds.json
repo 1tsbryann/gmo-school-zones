@@ -1047,6 +1047,99 @@
     },
     "where": "1=1"
   },
+  "md-pine-roads": {
+    "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/StreetNetwork_gdb/FeatureServer/0",
+    "every": 10,
+    "include": [
+      "STREETID",
+      "SNAME",
+      "L_ADD_FROM",
+      "L_ADD_TO",
+      "R_ADD_FROM",
+      "R_ADD_TO",
+      "CLASS",
+      "ONEWAY",
+      "BRIDGE",
+      "TUNNEL",
+      "RAMP",
+      "F_ZLEV",
+      "T_ZLEV",
+      "LANES"
+    ],
+    "key": "STREETID",
+    "label": "Pinecrest · Miami-Dade block checks",
+    "layout": "b7b24f5b2f4099456155d988551bf65a4a85fe6d1e3e0810e20405a02ee68b81",
+    "maximum": 75,
+    "minimum": 32,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BRIDGE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CLASS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "F_ZLEV": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "LANES": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "L_ADD_FROM": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "L_ADD_TO": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ONEWAY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RAMP": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "R_ADD_FROM": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "R_ADD_TO": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "TUNNEL": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "T_ZLEV": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "STREETID IN (54114,60945,62070,64008,64010,64011,64062,74285,74287,79938,80402,80403,80404,80405,80445,80447,80448,80452,80453,80893,80895,80897,80898,80899,80917,80928,80940,80941,80942,82681,83596,83599,84166,84459,84597,84599,84600,84601,84602,84635,84715,84716,84717,85021,85022,112322,112323,298491)"
+  },
   "md-private": {
     "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/PrivateSchool_gdb/FeatureServer/0",
     "every": 21,
@@ -1269,6 +1362,15 @@
       "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "where": "SchoolZone='Y'"
+  },
+  "pinecrest": {
+    "adapter": "pinecrest-terms",
+    "endpoint": "https://www.pinecrest-fl.gov/Government/Police/School-Zone-Camera-Safety-Program",
+    "every": 5,
+    "label": "Pinecrest Police · school blocks and posted periods",
+    "layout": "3d71e4e710dc4047c68250c171c1faedf58c91c68ca54792752b775f99a71d98",
+    "maximum": 24,
+    "minimum": 10
   },
   "sd-rule": {
     "adapter": "sd-school-rule",

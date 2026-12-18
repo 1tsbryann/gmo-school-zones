@@ -12,8 +12,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from common import PROJECT, ROOT, canonical, check, save
-from metrics import dashboard
+from common import FIPS, PROJECT, REGIONS, ROOT, canonical, check, save
+from metrics import dashboard, directory
 from release import pull, tag, verify_bundle
 
 
@@ -46,6 +46,32 @@ def release_inventory(rows):
     return public, drafts
 
 
+def superseded_uploads(draft, tag_name, filenames):
+    """Only temporary package uploads by this workflow are eligible for restaging."""
+    check(
+        draft.get("draft") is True
+        and draft.get("name") == "US school roads · " + tag_name
+        and draft.get("tag_name") == tag_name
+        and draft.get("author", {}).get("login") == "github-actions[bot]",
+        "not a workflow staging draft",
+    )
+    stale = []
+    for asset in draft["assets"]:
+        key = asset["name"]
+        check(asset.get("uploader", {}).get("login") == "github-actions[bot]", "manual draft upload")
+        if key in filenames:
+            continue
+        site = re.fullmatch(r"near-([A-Z]{2})-([1-9][0-9]{1,9})[.]gmosites", key)
+        zone = re.fullmatch(r"([a-z-]+)-([1-9][0-9]{1,9})[.]gmozones", key)
+        check(
+            (site and site[1] in FIPS and tag_name == tag(int(site[2])))
+            or (zone and zone[1] in REGIONS and int(zone[2]) <= int(tag_name[3:])),
+            "unexpected file in staging draft",
+        )
+        stale.append(key)
+    return sorted(stale)
+
+
 class GitHub:
     def list(self):
         page = api("releases?per_page=100")
@@ -63,10 +89,7 @@ class GitHub:
             "Coverage and source health at https://1tsbryann.github.io/gmo-school-zones/"
         )
         if exists:
-            check(
-                exists["draft"] and exists["name"] == title,
-                "unrecognized draft, inspect before resuming",
-            )
+            superseded_uploads(exists, name, {item["name"] for item in exists["assets"]})
             gh(
                 "release",
                 "edit",
@@ -94,6 +117,13 @@ class GitHub:
             )
 
     def upload(self, name, folder):
+        _, drafts = self.list()
+        draft = drafts[int(name[3:])]
+        extra = superseded_uploads(draft, name, {p.name for p in folder.iterdir()})
+        for filename in extra:
+            # A retried build can carry a newer package under the same draft tag.
+            # Published releases are immutable and are never cleaned or replaced.
+            gh("release", "delete-asset", name, filename, "--yes")
         gh("release", "upload", name, *map(str, sorted(folder.iterdir())), "--clobber")
 
     def download(self, name, dest):
@@ -204,6 +234,7 @@ def main():
         target = Path("build/dashboard")
         shutil.copytree(ROOT / "public", target)
         save(target / "report.json", doc)
+        save(target / "roads.json", directory(value))
         print("Verified public edition", doc["revision"], "failed checks", doc["errors"])
         publish_status(doc)
 

@@ -170,9 +170,39 @@ footer{margin-top:61px;padding:33px 0;color:var(--muted);font-size:13px;border-t
   tr+tr{border-top:1px solid var(--line)}
   td{border:none;padding:0;margin:4px 12px 4px 0;display:inline-block;font-size:13px}
   td:first-child{display:block;font-size:14px;font-weight:600;margin-right:0}
-  td:nth-child(2):before{content:"Last success · "}
-  td:nth-child(3):before{content:"Every "}
-  td:nth-child(4):before{content:"Observed · "}
+  #sources td:nth-child(2):before{content:"Last success · "}
+  #sources td:nth-child(3):before{content:"Every "}
+  #sources td:nth-child(4):before{content:"Observed · "}
+  #streets td:nth-child(3):before{content:"Travel · "}
+  #streets td:nth-child(4):before{content:"Through · "}
+  #streets td{display:block;max-width:100%;white-space:normal}
   td:nth-child(5){display:block;margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.reach{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:34px}
+.reach>div{padding:24px 28px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.reach .campus{background:#edf4ed}
+.reach h2{font-size:23px;letter-spacing:-.03em}
+.reach p.footnote{margin:13px 0 0}
+#reachBars{margin:20px 0 0;font-size:14px}
+#reachBars>div{display:grid;grid-template-columns:1fr auto;gap:3px 15px;margin-top:12px}
+#reachBars dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+#reachBars progress{grid-column:1/-1;border:0;width:100%;height:6px;border-radius:4px;overflow:hidden;background:#edf1ed;color:var(--green);accent-color:var(--green)}
+#reachBars progress::-webkit-progress-bar{background:#edf1ed}
+#reachBars progress::-webkit-progress-value{background:var(--green)}
+#reachBars progress::-moz-progress-bar{background:var(--green)}
+.campus b{display:block;font-size:36px;font-weight:600;letter-spacing:-.035em;margin:16px 0 1px}
+.campus p{margin:0;font-size:15px}
+.campus .eyebrow{font-size:12px}
+.campus p.footnote{font-size:13px}
+#nearDownload{margin-top:12px;font-size:14px;font-weight:600}
+#roadTable{margin:15px 0 10px}
+#streets td{vertical-align:top}
+#streets td:first-child{font-weight:600;min-width:155px}
+#streets td:last-child{max-width:320px;min-width:170px}
+#streets small{display:block;color:var(--muted);font-size:12px;margin-top:4px;font-weight:400;white-space:normal;overflow-wrap:anywhere}
+.pager{display:flex;justify-content:space-between;font-size:13px;gap:10px}
+.pager button{font-weight:600;color:var(--green);padding-inline:18px}
+[hidden]{display:none!important}
+@media(max-width:760px){.reach{grid-template-columns:minmax(0,1fr);gap:14px}.reach>div{padding:18px}.reach h2{font-size:20px}#reachBars{font-size:13px}}

@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 import accounting
+import frontage
 import reader
 import wire
 from collect import get
@@ -45,9 +46,11 @@ def tag(number):
     return "db-" + str(number)
 
 
-def files_for(entries):
+def files_for(entries, nearby=None, revision=None):
     check(set(entries) == set(REGIONS), "unexpected coverage region")
     names = dict(LIMITS)
+    if nearby is not None:
+        names.update(frontage.references(nearby, revision))
     for key, info in entries.items():
         seq = info["sequence"]
         check(type(seq) is int and 0 < seq < 2**31, "version")
@@ -59,11 +62,16 @@ def files_for(entries):
 def parse_header(blob, authority=wire.AUTHORITY, expected=None):
     payload = wire.unseal(b"GMR1", blob, authority)
     doc = json.loads(payload)
-    check(canonical(doc) == payload and doc["protocol"] == 1, "manifest format")
+    check(canonical(doc) == payload and doc["protocol"] in (1, 2), "manifest format")
+    check(
+        (doc["protocol"] == 2) == ("frontage" in doc)
+        and ("frontage" not in doc or type(doc["frontage"]) is dict),
+        "optional data version",
+    )
     check(doc["repository"] == PROJECT and doc["tag"] == tag(doc["revision"]), "wrong publisher")
     check(expected is None or doc["revision"] == expected, "wrong version")
     check(re.fullmatch(r"[a-f0-9]{40}", doc["commit"]), "missing source revision")
-    names = files_for(doc["packages"])
+    names = files_for(doc["packages"], doc.get("frontage"), doc["revision"])
     check(names.keys() - {"manifest.json"} == doc["assets"].keys(), "asset inventory")
     budget = 0
     for name, item in doc["assets"].items():
@@ -73,6 +81,15 @@ def parse_header(blob, authority=wire.AUTHORITY, expected=None):
         )
         budget += item["bytes"]
     check(budget <= MAX_SET, "total size limit")
+    issued = day(doc["as_of_utc"])
+    check(
+        issued == doc["revision"] // 1000 and issued < day(doc["expires_utc"]) <= issued + 60,
+        "invalid edition validity",
+    )
+    for code, meta in doc.get("frontage", {}).items():
+        if meta["sequence"] == doc["revision"]:
+            expected_asset = doc["assets"][frontage.file(code, doc["revision"])]
+            check(expected_asset == {k: meta[k] for k in ("bytes", "sha256")}, "state asset mismatch")
     return doc
 
 
@@ -82,7 +99,12 @@ def prove_asset(blob, spec):
 
 def inventory(state, bodies):
     return {
-        "protocol": 1,
+        "protocol": 2 if "frontage" in state else 1,
+        **(
+            {"frontage": {k: frontage.descriptor(v) for k, v in state["frontage"].items()}}
+            if "frontage" in state
+            else {}
+        ),
         "repository": PROJECT,
         "revision": state["revision"],
         "previous": state["prior"],
@@ -147,6 +169,7 @@ def verify_bundle(folder, authority=wire.AUTHORITY, expected=None):
         doc == inventory(state, bodies) and totals(state)["US"] == state["summary"],
         "incorrect manifest statistics",
     )
+    frontage.verify_set(state.get("frontage", {}), bodies, state["revision"], authority)
     accounting.validate(state)
     return state
 
@@ -162,6 +185,7 @@ def successor(before, after):
         after["revision_day"] * 1000 < after["revision"] < (after["revision_day"] + 1) * 1000,
         "version allocation",
     )
+    frontage.successor(before.get("frontage", {}), after.get("frontage", {}), after["revision"])
     for name, snapshot in after["regions"].items():
         prior = before.get("regions", {}).get(name)
         if not prior:
@@ -198,8 +222,12 @@ def make_bundle(state, output, private, commit, prior_folder=None, authority=wir
         "summary": totals(state)["US"],
         "previous_summary": prior.get("summary"),
     }
+    extra = {}
+    if "frontage" in state:
+        state["frontage"] = frontage.publish(state["frontage"], extra, state["revision"], private)
     other = {k: v for k, v in state.items() if k != "regions"}
     bodies = {
+        **extra,
         "monitor.json.gz": zipbytes(canonical(other)),
         "NOTICE.md": (ROOT / "notices/NOTICE.md").read_bytes(),
     }
@@ -239,7 +267,7 @@ def pull(folder, version=None, fetch=get, authority=wire.AUTHORITY):
     with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
         dest = Path(tmp) / "bundle"
         atomic(dest / MANIFEST, packet)
-        for name, limit in files_for(doc["packages"]).items():
+        for name, limit in files_for(doc["packages"], doc.get("frontage"), doc["revision"]).items():
             data = fetch(stable + name, limit=limit, delay=0.06)
             if name == "manifest.json":
                 check(data == canonical(doc), "plain manifest mismatch")

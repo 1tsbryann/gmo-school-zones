@@ -42,3 +42,21 @@ A cache is a private, dedicated directory. Writers hold an exclusive lock. Each 
 * Offline inspection verifies the installed packages and reports the index freshness separately. The last accepted record remains usable for inspection through its own expiry and the package expiry. A missing or damaged selected package stops verification. Older receipts are retained for diagnosis, never silently reactivated after withdrawals.
 * A damaged receipt requires recovery from a trustworthy backup or independent confirmation of the highest accepted revision. The receipt checksum cannot protect a cache against a local party able to rewrite or remove its history.
 * The command reports eligibility by date and speed evidence only. Local time windows, flashing lights, the presence of children, the specific road and direction all require separate interpretation. The command makes no active-speed determination.
+
+## Optional campus downloads
+
+Protocol 1 GMR1 manifests have no campus section. Protocol 2 adds a separate frontage table with exactly one descriptor for each state and D.C. Each carries sequence, SHA-256, bytes, source vintage, expiry and number of clips. The 585-byte road index and regional authority remain unchanged. Each new or changed state appears in the release where its sequence was issued. Later manifests reuse immutable state URLs. Build the path as `/releases/download/db-<sequence>/near-<ST>-<sequence>.gmosites`. Obtain the signed manifest on each online pass. Check its date and sequence, refuse conflicting checksums and older state editions, and authenticate every required data object before committing the new state selection.
+
+SGF1 uses its own signature domain in [wire.py](../src/wire.py). The payload is a gzip member containing canonical JSON bounded to 32 MiB expanded. The full signed download is bounded to 6 MiB per state. Version 1 includes state, sequence, vintage, expiry, attribution, license, retired identifiers and rows. Each row has seven fields in this order.
+
+1. OpenStreetMap street way ID
+2. Street version
+3. Street label
+4. County FIPS
+5. Street travel in encoded orientation, one of both, forward or reverse
+6. Campus references with w or r prefix and observed versions
+7. Clipped latitude and longitude pairs scaled by ten million
+
+This layer cannot express a legal restriction, numeric limit, schedule or entrance. Clip IDs are the first 24 hex digits of SHA-256 over canonical JSON of way ID, sorted campus keys and coordinates as a three-element array. [The verifier](../src/frontage.py) checks evidence shape, ownership, geometry, dates, live and retired identity separation and report totals. [The regional cache](../src/nearby.py) stages immutable packets by digest, recovers broken local packets, retains two editions and atomically commits one signed receipt after all selected states validate. Offline inspection never activates expired data. Even a signed expired state may be installed for its retirement list, with zero available clips.
+
+The dashboard counts active clips at the publication date. State campus and way counts are distinct within each state only. A place or road spanning a border must not be added across states as a count of unique schools or roads.

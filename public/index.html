@@ -45,6 +45,7 @@
               <option value="speed">Verified speeds</option>
               <option value="scheduled">Usable schedules</option>
               <option value="community">Community cautions</option>
+              <option value="frontage">Campus frontage only</option>
             </select>
           </label>
         </div>
@@ -66,6 +67,22 @@
   </section>
   <div class="note"><span aria-hidden="true">i</span><div><strong>A school location alone never establishes a speed zone.</strong>
   A verified speed applies only on the supported part of a road. Check signs for current hours, flashing lights and exceptions.</div></div>
+  <section class="reach" aria-labelledby="reachTitle">
+    <div class="reachContent">
+      <p class="eyebrow" id="reachLabel">Coverage gaps</p>
+      <h2 id="reachTitle">County coverage</h2>
+      <dl id="reachBars"></dl>
+      <p class="footnote" id="gaps"></p>
+    </div>
+    <div class="campus">
+      <p class="eyebrow">Separate optional layer</p>
+      <h2>Campus frontage</h2>
+      <b id="nearCount">—</b>
+      <p id="nearText"></p>
+      <p class="footnote" id="nearInfo"></p>
+      <div id="nearDownload"></div>
+    </div>
+  </section>
   <section class="group" aria-labelledby="detail">
     <p class="eyebrow" id="local">Regional evidence</p>
     <h2 id="detail">What the records support</h2>
@@ -81,6 +98,34 @@
       </div>
     </details>
   </section>
+  <section class="group" aria-labelledby="roadTitle">
+    <p class="eyebrow" id="roadLabel">Road evidence</p>
+    <h2 id="roadTitle">Agency road records</h2>
+    <p class="muted">Search by published street name or record ID. A speed may apply to only part of a trace. Follow local signs. No live activation is inferred.</p>
+    <div class="filters">
+      <label>Find a road<input type="search" id="street" placeholder="Street name or ID" autocomplete="off"></label>
+      <label>Evidence<select id="kind">
+        <option value="all">All agency records</option>
+        <option value="speed">Verified speed</option>
+        <option value="generic">Designation without speed</option>
+        <option value="inferred">Inferred caution</option>
+        <option value="scheduled">Usable schedule</option>
+        <option value="flashing">Flashing lights</option>
+        <option value="conflict">Conflicting evidence</option>
+        <option value="expired">Expired since release</option>
+      </select></label>
+    </div>
+    <p id="matches" role="status" class="footnote">Loading records…</p>
+    <div id="roadTable" class="scroll" tabindex="0" role="region" aria-label="Agency records">
+      <table><caption>Selected records from the published regional packages</caption>
+        <thead><tr><th>Street &amp; county</th><th>Evidence</th><th>Direction</th><th>Valid through</th><th>Source &amp; ID</th></tr></thead>
+        <tbody id="streets"></tbody>
+      </table>
+    </div>
+    <div class="pager"><button id="prevRoad" disabled>Previous</button>
+      <button id="nextRoad" disabled>Next</button></div>
+    <p class="footnote">Forward and reverse refer to the trace order in the download. Records without county ownership and community observations are excluded from this directory.</p>
+  </section>
   <section class="group publication" id="data">
     <div class="sectiontitle"><div><p class="eyebrow">Signed downloads</p><h2>Regional packages</h2></div>
       <a class="textlink" id="release" href="https://github.com/1tsbryann/gmo-school-zones/releases">View releases ↗</a>
@@ -89,6 +134,7 @@
     <div class="packages" id="packages"></div>
     <div class="links"><a id="manifest" href="https://github.com/1tsbryann/gmo-school-zones/releases/latest/download/manifest.json">Release manifest ↓</a>
       <a href="report.json">Coverage JSON ↓</a>
+      <a href="roads.json">Agency road directory ↓</a>
       <a href="https://github.com/1tsbryann/gmo-school-zones/blob/main/notices/NOTICE.md">Source rights ↗</a>
     </div>
   </section>

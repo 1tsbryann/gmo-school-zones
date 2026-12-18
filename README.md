@@ -13,6 +13,7 @@ This project maintains offline school-road observations in the 50 US states and 
 | Public schools | Separate NCES location counts. No road is generated from this count. |
 | Agency designations | Published school roadway inventory or official school restriction matched to a road. This measures mapped traces, not unique legal zones. |
 | Inferred cautions | Corroborated road associations such as pairs of school-control assets. Endpoints can be approximate. |
+| Optional campus frontage | Street sections alongside mapped school grounds. Available independently by state. They contribute zero school zones, legal speeds or rules. |
 | Community cautions | Explicit school evidence on a drivable street in a separate OpenStreetMap derivative. |
 | Observations used | Distinct identifiers supporting the published traces. A trace can depend on multiple signs or blocks. |
 | Speeds and schedules | Speed requires documented direction and a supported inner interval. Timed activation requires a separate rule. Listed times and generic policy values do not confer a schedule. |
@@ -40,6 +41,15 @@ python3.12 src/update.py build/regional --region open-fl --region community-us
 ```
 
 Each check refreshes all previously installed regions. When the database is current, the only response body is the 585-byte signed index. The program exits after one pass. It reports records within their evidence dates and the subset with speed evidence. These counts say nothing about which restrictions are active now.
+
+To inspect the separate OpenStreetMap campus layer for Florida, run the following commands. They use a different receipt from the core downloads.
+
+~~~sh
+python3.12 src/nearby.py build/regional --state FL
+python3.12 src/nearby.py build/regional --offline
+~~~
+
+Open [Miami-Dade](https://1tsbryann.github.io/gmo-school-zones/?area=12086), [Broward](https://1tsbryann.github.io/gmo-school-zones/?area=12011) or [Florida](https://1tsbryann.github.io/gmo-school-zones/?area=FL) to inspect agency traces and the local gaps. The [road directory](https://1tsbryann.github.io/gmo-school-zones/roads.json) is a summary for browsing only. Use the signed regional data for road associations, supported spans and dates.
 
 * [Operations and recovery](docs/operations.md) describes the hosted jobs, costs, limits and failure behavior.
 * [Adding a jurisdiction](docs/sources.md) describes evidence, change review, expiry and attribution.
