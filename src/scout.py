@@ -6,7 +6,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from collect import HTTPS
+from collect import HTTPS, allowed, failure, ServiceError
 from common import ROOT, check, day, load, save
 
 SEARCH = "https://www.arcgis.com/sharing/rest/search"
@@ -22,7 +22,8 @@ def fetch(url, params):
         raw = r.read(2000001)
         check(len(raw) <= 2000000, "metadata size")
         data = json.loads(raw)
-        check("error" not in data, "service rejected query")
+        if "error" in data:
+            raise ServiceError(data["error"].get("code"))
         return data
 
 
@@ -45,15 +46,24 @@ def inventory(spec):
     return result
 
 
-def run(prior, queue):
+def run(prior, queue, cooldown=None):
+    if cooldown is None:
+        cooldown = {}
+    if not allowed(cooldown, day()):
+        return prior
     result = dict(prior)
     errors = 0
     for code, name in queue:
         try:
             result[code] = search(name)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            cooldown.clear()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
             errors += 1
             result[code] = dict(prior.get(code, {}), failed=day())
+            status = failure(cooldown, exc, day())
+            if "retry_day" in status:
+                cooldown.update(status)
+                break
             if errors >= 4:
                 break
         time.sleep(0.85)
@@ -63,8 +73,12 @@ def run(prior, queue):
 def rotate(target):
     counties = load(ROOT / "config/counties.json.gz")
     prior = load(ROOT / "config/scouts.json")
+    cooldown = {}
+    monitors = {}
     try:
         last = fetch("https://1tsbryann.github.io/gmo-school-zones/scout.json", {})
+        cooldown = last.get("cooldown", {})
+        monitors = last.get("monitors", {})
         for k, r in last["queries"].items():
             if (
                 k in counties
@@ -84,9 +98,13 @@ def rotate(target):
     keys = [k for k in order if k.startswith("12")][:3] + [k for k in order if not k.startswith("12")][
         :48
     ]
-    result = run(prior, [(k, counties[k]) for k in keys])
+    result = run(prior, [(k, counties[k]) for k in keys], cooldown)
     watch = {}
     for k, s in load(ROOT / "config/watch.json").items():
+        old = monitors.get(k, {})
+        if not allowed(old, day()):
+            watch[k] = old
+            continue
         try:
             layers = inventory(s)
             count = fetch(
@@ -98,9 +116,9 @@ def rotate(target):
                 segments=count,
                 changed=count != s["baseline"] or layers.get(s["layer"]) != s["name"],
             )
-        except Exception:
-            watch[k] = dict(failed=True)
-    save(target / "scout.json", dict(queries=result, monitors=watch, day=day()))
+        except Exception as exc:
+            watch[k] = dict(failure(old, exc, day()), failed=True)
+    save(target / "scout.json", dict(queries=result, cooldown=cooldown, monitors=watch, day=day()))
 
 
 if __name__ == "__main__":

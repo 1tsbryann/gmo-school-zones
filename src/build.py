@@ -26,6 +26,8 @@ def areas():
 
 
 def due(status, interval, today):
+    if not collect.allowed(status, today):
+        return False
     if status.get("error"):
         return status.get("checked", 0) < today
     return status.get("success", 0) + interval <= today
@@ -41,7 +43,7 @@ def next_version(today, previous):
 
 def failed(prior, exc, today):
     # Never paste service responses, URL parameters or error tracebacks into public status.
-    return {**prior, "checked": today, "error": collect.problem(exc)}
+    return collect.failure(prior, exc, today)
 
 
 def agency_inputs(registry, previous, daily, today, force, online, fetch):
@@ -69,11 +71,17 @@ def agency_inputs(registry, previous, daily, today, force, online, fetch):
         status = before
         generated = {}
         required = projection != before.get("projection")
-        if online and (force or required or due(before, spec["every"], today)):
+        if (
+            online
+            and collect.allowed(before, today)
+            and (force or required or due(before, spec["every"], today))
+        ):
             print("Checking", name, flush=True)
             try:
                 obs, info = collect.inspect_feed(spec, before, today, fetch)
                 info["projection"] = projection
+                if "sign_field" in spec:
+                    info["sign_checks"] = programs.sign_checks(spec, obs)
                 lineage = before if not required else {}
                 info.update(accounting.snapshot(name, obs, lineage))
                 info["bad"] = normalize.verdicts(obs, pins)
@@ -153,11 +161,17 @@ def agency_inputs(registry, previous, daily, today, force, online, fetch):
 def next_state(states, today, bootstrap=False):
     # At most one extract per UTC day. Reserve one in seven turns for Florida.
     # A failed attempt counts as a turn so an outage cannot starve other states.
-    if bootstrap or today >= states.get("FL", {}).get("checked", 0) + 7:
+    if collect.allowed(states.get("FL", {}), today) and (
+        bootstrap or today >= states.get("FL", {}).get("checked", 0) + 7
+    ):
         return "FL"
     priority = ["TX", "CT", "GA", "CA", "OR", "WA"]
     order = priority + sorted(FIPS.keys() - set(priority) - {"FL"})
-    return min(order, key=lambda code: states.get(code, {}).get("checked", 0))
+    return min(
+        [k for k in order if collect.allowed(states.get(k, {}), today)],
+        default=None,
+        key=lambda code: states.get(code, {}).get("checked", 0),
+    )
 
 
 def community_input(registry, previous, daily, today, online):
@@ -181,7 +195,7 @@ def community_input(registry, previous, daily, today, online):
     sites = frontage.prepare(previous, daily["revision"])
     warnings = deepcopy(previous.get("frontage_issues", {}))
     key = next_state(states, today, "frontage" not in previous)
-    if online and today > previous.get("last_rotation", 0):
+    if online and key and today > previous.get("last_rotation", 0):
         print("Checking community extract", key, flush=True)
         try:
             sample = {}
@@ -270,7 +284,11 @@ def community_input(registry, previous, daily, today, online):
 def reference(previous, daily, today, online, fetch):
     old = previous.get("discovery", {})
     daily["discovery"] = old
-    if online and (old.get("version") != collect.DISCOVERY_VERSION or due(old, 7, today)):
+    if (
+        online
+        and collect.allowed(old, today)
+        and (old.get("version") != collect.DISCOVERY_VERSION or due(old, 7, today))
+    ):
         try:
             hits = collect.discover(fetch)
             previous_hits = old.get("items", {})

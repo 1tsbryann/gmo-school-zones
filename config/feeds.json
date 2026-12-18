@@ -2076,6 +2076,7 @@
     "where": "1=1"
   },
   "miami": {
+    "sign_field": "INTRSECTN",
     "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/TrafficSignals_gdb/FeatureServer/0",
     "every": 5,
     "include": [

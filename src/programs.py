@@ -30,10 +30,12 @@ def monitor(before, today, fetch=collect.get):
     result = {}
     for name, (county, url) in load(ROOT / "config/programs.json").items():
         old = before.get(name, {})
-        if old.get("url") == url and old.get("error") in ("HTTP 401", "HTTP 403"):
+        if old.get("url") == url and (
+            old.get("error") == "HTTP 401" or not collect.allowed(old, today)
+        ):
             result[name] = old
             continue
-        if today < old.get("checked", 0) + (2 if old.get("error") else 7) and old.get("url") == url:
+        if today < old.get("checked", 0) + (1 if old.get("error") else 7) and old.get("url") == url:
             result[name] = old
             continue
         try:
@@ -47,7 +49,9 @@ def monitor(before, today, fetch=collect.get):
                 missing=sorted(set(old.get("sites", [])) - set(sites)),
             )
         except (ValueError, OSError, http.client.HTTPException, KeyError) as e:
-            result[name] = dict(old, url=url, checked=today, error=collect.problem(e))
+            result[name] = dict(
+                collect.failure(old if old.get("url") == url else {}, e, today), url=url
+            )
     return result
 
 
@@ -105,6 +109,12 @@ def reconcile(data, roads):
             ):
                 entry["status"] = "recheck source"
                 continue
+            for feed, info in data.get("feeds", {}).items():
+                for hit in info.get("sign_checks", []):
+                    if hit["site"] == site and hit["street"] == street_list:
+                        entry.setdefault("signReview", []).append(
+                            dict(hit, feed=feed, asOf=info["success"], held=bool(info.get("error")))
+                        )
             hits = [
                 uid(r)
                 for r in current
@@ -150,3 +160,30 @@ def reconcile(data, roads):
                 entry["status"] = "campus road caution"
     data["approaches"] = audit
     return list(added.values())
+
+
+def sign_checks(spec, observations):
+    """Review leads only. Never extend geometry or infer enforcement from signs."""
+    import screen
+
+    targets = {}
+    for record in load(ROOT / "config/approaches.json").values():
+        for site, label in record["approaches"]:
+            for alias in label.split("/"):
+                targets.setdefault(street(alias), set()).add((site, label))
+    result = []
+    for key, row in sorted(observations.items()):
+        name = row["fields"][spec["sign_field"]]
+        if not isinstance(name, str):
+            continue
+        candidates = targets.get(street(name.partition("@")[0]), ())
+        if not candidates:
+            continue
+        point = row["paths"][0][0]
+        nearby = screen.near([point, point], 1000)
+        for site, label in sorted(candidates):
+            if site in nearby:
+                result.append(
+                    dict(site=site, street=label, observation=key, metres=round(nearby[site][0]))
+                )
+    return result

@@ -104,7 +104,9 @@ def request(url, *, document_limit=None, **params):
             code == 400 and msg.get("message") == "Invalid URL"
         )
         if attempt == 2 or not transient or "retryAfter" in msg:
-            raise ServiceError(code)
+            err = ServiceError(code)
+            err.retry_after = msg.get("retryAfter")
+            raise err
         time.sleep((15, 45)[attempt])
     raise ServiceError(0)
 
@@ -328,3 +330,35 @@ def discover(fetch=request):
             start = following
     check(hits, "empty discovery")
     return hits
+
+
+def allowed(status, today):
+    return today >= status.get("retry_day", 0)
+
+
+def failure(prior, exc, today):
+    """One scheduled probe after a denial, never an immediate retry."""
+    from email.utils import parsedate_to_datetime
+
+    error = problem(exc)
+    out = {k: v for k, v in prior.items() if k not in ("retry_day", "denials")}
+    out.update(checked=today, error=error)
+    if error in ("HTTP 403", "service error 403", "HTTP 429", "service error 429"):
+        n = min(4, prior.get("denials", 0) + 1)
+        out.update(denials=n, retry_day=today + (1, 2, 4, 7)[n - 1])
+    value = getattr(exc, "retry_after", None)
+    if isinstance(exc, urllib.error.HTTPError):
+        value = (exc.headers or {}).get("Retry-After")
+    if value is not None:
+        try:
+            if str(value).strip().isdigit():
+                deadline = time.time() + int(value)
+            else:
+                date = parsedate_to_datetime(str(value))
+                if date.tzinfo is None:
+                    return out
+                deadline = date.timestamp()
+            out["retry_day"] = max(out.get("retry_day", today + 1), math.ceil(deadline / 86400))
+        except (ValueError, TypeError, OverflowError, OSError):
+            pass
+    return out

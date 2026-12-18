@@ -64,7 +64,7 @@ For the following sources only selected road-control facts, references and indep
 
 Conditional traces and the derived review queue include OpenStreetMap data © OpenStreetMap contributors under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), via Geofabrik. The initial screen uses US data from December 14 and Florida data from December 16, 2026. The weekly program monitors retain federal reference matches and change information only. There is no redistribution of municipal pages, photos, enforcement records or camera locations.
 
-The [Miami-Dade RedSpeed FAQ](https://www.miamidade.gov/global/transportation/public-works/redspeed-initiative.page) lists school and street associations. The December 17, 2026 review uses normalized street facts and independent NCES identifiers. It does not reproduce the FAQ table, assume a camera position, infer hours, or extend an approach beyond independently mapped campus frontage. One repeated association was counted once. The website has denied automated retrieval, so those checks are suspended. An expired review can never renew itself.
+The [Miami-Dade RedSpeed FAQ](https://www.miamidade.gov/global/transportation/public-works/redspeed-initiative.page) lists school and street associations. The December 17, 2026 review uses normalized street facts and independent NCES identifiers. It does not reproduce the FAQ table, assume a camera position, infer hours, or extend an approach beyond independently mapped campus frontage. One repeated association was counted once. The website has denied automated retrieval, so checks back off after each denial. An expired review can never renew itself.
 
 ### Street review and proximity
 
