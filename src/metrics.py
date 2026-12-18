@@ -24,6 +24,11 @@ class Counts:
         counts[typ] += 1
         if typ == "community":
             self.observations.add(("osm", road["id"]))
+            if isinstance(road.get("evidence"), dict) and "support" in road["evidence"]:
+                counts["screenedCautions"] += 1
+                self.observations.update(
+                    ("osm", str(p["way"])) for p in road["evidence"].get("parts", [])
+                )
         else:
             for feed, ident, _ in road["evidence"] + road.get("speed_evidence", []):
                 self.observations.add((feed, ident))
@@ -216,6 +221,19 @@ def dashboard(state, publication, checked, run_id):
                 "rows": None,
                 "error": info.get("error"),
             }
+        )
+    for name, info in state.get("programs", {}).items():
+        freshness.append(
+            dict(
+                label="Program mentions · " + name,
+                url=info["url"],
+                checked=info["checked"],
+                success=info.get("success"),
+                interval=7,
+                seen=len(info.get("sites", [])),
+                rows=None,
+                error=info.get("error"),
+            )
         )
     coverage = totals(state, True)
     check(coverage["US"] == state["summary"], "summary mismatch")

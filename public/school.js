@@ -243,7 +243,7 @@ function health() {
   $('last').textContent='Last verified download '+eventTime(report.checked)+'. Index valid through '+calendar(report.valid)+'.'
   if (late || expired) warning('This report may be stale. Review the latest action run before relying on these records.')
   for (const [title,total] of [['failed checks',report.errors],['held records',report.held],
-    ['duplicate traces removed',report.duplicates],['speed conflicts',report.collisions]]) {
+    ['traces removed since prior release',report.removed || 0],['duplicate traces removed',report.duplicates],['speed conflicts',report.collisions]]) {
     const chip=node('span',null,$('review'))
     node('strong',format(total)+' ',chip)
     chip.append(document.createTextNode(title))
@@ -323,6 +323,11 @@ function coverage(scope) {
       ' conditional speed traces lack a usable schedule. The number of missing zones is unknown.' :
       'No core road evidence in this release. Absence of a record does not rule out a school zone.'
   }
+  const audit=report.screen?.[scope]
+  $('siteAudit').textContent=audit ? format(audit.unmatched || 0)+' of '+format(audit.checked || 0)+
+    ' public and private school records have no core road within 250 m. A nearby road does not establish coverage. '+
+    format(number(scope,'screenedCautions'))+' traces are cautions based on conditional road tags and school records. '+
+    format(audit.pending || 0)+' more segments await corroboration. These counts do not measure verified restrictions.' : ''
   const meta=report.frontage[filter]
   const count=number(scope,'frontage')
   $('nearCount').textContent=format(count)

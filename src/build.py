@@ -14,6 +14,7 @@ import community
 import county
 import frontage
 import normalize
+import programs
 import schools
 import wire
 from common import FIPS, REGIONS, ROOT, canonical, check, day, load, save, sha, uid
@@ -163,6 +164,19 @@ def community_input(registry, previous, daily, today, online):
     latest = previous.get("regions", {}).get("community-us")
     rows = list(latest["roads"] if latest else load(ROOT / "config/reviews/osm.json.gz"))
     states = deepcopy(previous.get("states", {}))
+    if "screened" not in previous:
+        migration = load(ROOT / "config/timed.json.gz")
+        excluded = set(latest["retired"] if latest else []) | {uid(r) for r in rows}
+        rows.extend(
+            r
+            for r in migration["added"]
+            if uid(r) not in excluded
+            and r["reviewed"] <= today <= r["until"]
+            and r["evidence"]["vintage"] >= states.get(r["state"], {}).get("vintage", 0)
+        )
+        daily["screened"] = migration["gaps"]
+    else:
+        daily["screened"] = previous["screened"]
     sites = frontage.prepare(previous, daily["revision"])
     warnings = deepcopy(previous.get("frontage_issues", {}))
     key = next_state(states, today, "frontage" not in previous)
@@ -194,12 +208,16 @@ def community_input(registry, previous, daily, today, online):
                 ) as exc:
                     sample["error"] = collect.problem(exc)
 
-            lines, info = community.download(key, areas(), today, compare)
+            held = []
+            lines, info = community.download(key, areas(), today, compare, held)
             check(
                 info["vintage"] >= states.get(key, {}).get("vintage", frontage.BASELINE),
                 "extract date rollback",
             )
             rows = community.rotate(rows, key, lines)
+            daily["screened"] = sorted(
+                [x for x in daily["screened"] if not x[0].startswith(FIPS[key])] + held
+            )
             states[key] = info
             if "data" in sample:
                 sites[key] = sample["data"]
@@ -314,6 +332,9 @@ def run(previous, today, online=True, force=False, fetch=collect.request):
     agency, approvals = agency_inputs(sources, previous, daily, today, force, online, fetch)
     community_rows = community_input(sources, previous, daily, today, online)
     reference(previous, daily, today, online, fetch)
+    daily["programs"] = previous.get("programs", {})
+    if online and fetch is collect.request:
+        daily["programs"] = programs.monitor(daily["programs"], today)
     rows, duplicates, conflicts = normalize.reconcile(agency)
     public, collisions, _ = normalize.reconcile(community_rows)
     daily["duplicates"] = {**duplicates, **collisions}
@@ -330,6 +351,9 @@ def run(previous, today, online=True, force=False, fetch=collect.request):
         snap = normalize.make_edition(name, origins, filtered, prior, revision, today, removed)
         wire.data_body(snap)
         daily["regions"][name] = snap
+    old = {uid(r) for s in previous.get("regions", {}).values() for r in s["roads"]}
+    active = {uid(r) for s in daily["regions"].values() for r in s["roads"]}
+    daily["lost"] = sorted(old - active)
     accounting.account(daily, agency, approvals)
     return daily
 
@@ -343,6 +367,7 @@ def different(prior, candidate):
         "revision",
         "revision_day",
         "until",
+        "lost",
         "summary",
         "previous_summary",
         "commit",

@@ -12,6 +12,7 @@ import tempfile
 import time
 from pathlib import Path
 
+import gaps
 from common import FIPS, PROJECT, REGIONS, ROOT, canonical, check, save
 from metrics import dashboard, directory
 from release import pull, tag, verify_bundle
@@ -257,6 +258,9 @@ def main():
         doc = dashboard(value, instant, stamp, os.environ["GITHUB_RUN_ID"])
         target = Path("build/dashboard")
         shutil.copytree(ROOT / "public", target)
+        doc["screen"], detail = gaps.audit(value)
+        doc["removed"] = len(detail["removedSincePrevious"])
+        save(target / "gaps.json", detail)
         save(target / "report.json", doc)
         save(target / "roads.json", directory(value))
         print("Verified public edition", doc["revision"], "failed checks", doc["errors"])

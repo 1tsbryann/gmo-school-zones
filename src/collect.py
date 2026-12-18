@@ -282,8 +282,11 @@ def problem(exc):
     return "invalid response"
 
 
-DISCOVERY_VERSION = 2
+DISCOVERY_VERSION = 3
 CATALOG_QUERIES = (
+    '("school speed camera" OR "school zone camera" OR "school speed enforcement" OR "school safety camera")',
+    '("school zone" OR "school safety") AND ("photo enforcement" OR "speed detection" OR "speed monitoring")',
+    '("school zone" OR "school speed") AND (ordinance OR crosswalk OR signals OR "variable speed" OR approach)',
     '"school zones" AND (Florida OR Broward OR Miami OR Palm OR Jacksonville)',
     '("school speed" OR "school beacon" OR "school flasher" OR "school flashers")',
     '"school zones" AND (street OR transportation OR speed)',

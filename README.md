@@ -14,7 +14,7 @@ This project maintains offline school-road observations in the 50 US states and 
 | Agency designations | Published school roadway inventory or official school restriction matched to a road. This measures mapped traces, not unique legal zones. |
 | Inferred cautions | Corroborated road associations such as pairs of school-control assets. Endpoints can be approximate. |
 | Optional campus frontage | Street sections alongside mapped school grounds. Available independently by state. They contribute zero school zones, legal speeds or rules. |
-| Community cautions | Explicit school evidence on a drivable street in a separate OpenStreetMap derivative. |
+| Community cautions | Explicit school evidence or a screened conditional restriction on a drivable street in a separate OpenStreetMap derivative. |
 | Observations used | Distinct identifiers supporting the published traces. A trace can depend on multiple signs or blocks. |
 | Speeds and schedules | Speed requires documented direction and a supported inner interval. Timed activation requires a separate rule. Listed times and generic policy values do not confer a schedule. |
 | Directed approaches | Distinct encoded paths with known travel direction. A bidirectional trace can have two. |
@@ -60,3 +60,11 @@ For a local offline test, run `python3.12 -m unittest discover -s tests -v` and 
 ## Contributing
 
 Include a public source link, evidence dates, clear reuse terms, road identifiers and a reproducible reason for the change. Exclude personal journeys, faces, images, credentials, application builds, private notes and unlicensed map exports. Read the [source terms](notices/NOTICE.md) before using or redistributing data. The OpenStreetMap derivative has its own license and downloadable source data.
+
+### Finding missing roads
+
+Each regional rotation screens both explicit tags and low-speed restrictions with separate morning and afternoon windows. School holiday exclusions, weekday variations, direction, school address agreement and distance to a public or private school are checked independently. A flashing condition by itself never qualifies. The procedure preserves the mapped road, groups continuous compatible one-way fragments and assigns no speed or operating hours. Only the isolated community package gets these cautions.
+
+[Download the review queue](https://1tsbryann.github.io/gmo-school-zones/gaps.json). It lists NCES records farther than 250 m from every core trace, potentially relevant segments that need stronger support, removed road IDs, and school name mentions on monitored government pages. N prefixes public NCES IDs and P prefixes private PPINs. A point can be distant from the road or share a campus with other schools. The check is for triage and cannot count legal zones. Program mentions may include proposed or former sites. They never establish camera placement or an active restriction.
+
+The initial migration in config/timed.json.gz applies once, respects retirements and yields to every subsequent state rotation. Run python3.12 src/campuses.py to reproduce the pinned federal references. Review new editions, ZIP hashes, county codes and location counts before changing those pins. Add government program pages to config/programs.json by county and regenerate the reference names. Reports keep prior associations after a failed check and surface failures and disappeared matches. Weekly catalog discovery includes photo enforcement and signal inventories. Independent validation and authorization for reuse are required before promoting a new source.

@@ -11,6 +11,7 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+import screen
 from collect import HTTPS, get
 from common import MIB, PROJECT, ROOT, STATES, check, clean, day, e7, load, metres, uid
 
@@ -25,10 +26,27 @@ LEVELS = {
     "service",
 }
 TRAVEL = {"yes", "1", "true", "no", "0", "false", "-1", ""}
-DIRECT = {"school_zone", "zone:school", "maxspeed:school"}
+DIRECT = {
+    "school_zone",
+    "school:zone",
+    "zone:school",
+    "maxspeed:school",
+    "maxspeed:school:forward",
+    "maxspeed:school:backward",
+}
 TAGS = (
     DIRECT
-    | {"hazard", "hazard:forward", "hazard:backward", "zone:maxspeed", "maxspeed:type"}
+    | {
+        "traffic_sign",
+        "traffic_sign:forward",
+        "traffic_sign:backward",
+        "zone:traffic",
+        "hazard",
+        "hazard:forward",
+        "hazard:backward",
+        "zone:maxspeed",
+        "maxspeed:type",
+    }
     | {
         ":".join(["maxspeed", *parts])
         for extra in ("variable", "conditional")
@@ -79,7 +97,7 @@ BLOCKED = {
 }
 
 
-def classify(tags):
+def classify(tags, *, screen_timed=False):
     """Accept explicit school evidence on current, drivable surface streets only."""
     if tags.get("highway") not in LEVELS or tags.get("layer", "0") != "0":
         return
@@ -110,7 +128,7 @@ def classify(tags):
         return
     if any(tags.get(k, "").lower().strip() in BAD for k in DIRECT):
         return
-    evidence, ways = {}, set()
+    evidence, ways, potential = {}, set(), {}
     for name in sorted(TAGS.intersection(tags)):
         raw = tags[name].strip()
         text = raw.lower()
@@ -120,21 +138,46 @@ def classify(tags):
             ok = (
                 text in YES
                 or EXPLICIT.search(text)
-                or (name == "maxspeed:school" and re.fullmatch(r"[1-5]?\d\s*mph", text))
+                or (name.startswith("maxspeed:school") and re.fullmatch(r"[1-5]?\d\s*mph", text))
             )
+        elif name.startswith("traffic_sign"):
+            ok = re.fullmatch(r"us:s5-1(?:\(\d{1,2}\))?", text)
         elif name.startswith("hazard"):
             ok = re.search(r"(?<![a-z])school[ _-]?zone(?![a-z])", text)
         else:
             ok = EXPLICIT.search(text)
         if not ok:
+            if (
+                screen_timed
+                and name.startswith("maxspeed:")
+                and "conditional" in name
+                and (kind := screen.signal(text))
+            ):
+                potential[name] = (raw, kind)
             continue
         evidence[name] = clean(raw, 320)
         if "forward" in name:
             ways.add("forward")
         if "backward" in name:
             ways.add("reverse")
+    weak = None
     if not evidence:
-        return
+        if (
+            len(potential) != 1
+            or not tags.get("name")
+            or tags.get("highway") in ("service", "trunk", "living_street")
+        ):
+            return
+        key, (raw, weak) = next(iter(potential.items()))
+        if any("conditional" in k and k.startswith("maxspeed") and k != key for k in tags):
+            return
+        if any(k in tags for k in DIRECT):
+            return
+        evidence[key] = clean(raw, 320)
+        if "forward" in key:
+            ways.add("forward")
+        if "backward" in key:
+            ways.add("reverse")
     direction = "forward" if flow in YES else "reverse" if flow == "-1" else "both"
     if len(ways) == 1:
         support = next(iter(ways))
@@ -155,6 +198,8 @@ def classify(tags):
         )
     )
     road = clean((tags.get("name") or tags.get("ref") or "").strip(), 320, True)
+    if screen_timed:
+        return road, direction, activation, evidence, weak, tags["highway"]
     return road, direction, activation, evidence
 
 
@@ -182,7 +227,7 @@ def simple_line(points):
     return True
 
 
-def extract(path, counties, today, state=None):
+def extract(path, counties, today, state=None, held=None):
     import osmium as osm
 
     with osm.io.Reader(str(path), osm.osm.NOTHING) as reader:
@@ -194,7 +239,7 @@ def extract(path, counties, today, state=None):
         osm.filter.KeyFilter(*sorted(TAGS))
     ):
         try:
-            result = classify(dict(way.tags))
+            result = classify(dict(way.tags), screen_timed=True)
         except (ValueError, UnicodeError):
             continue
         if not result or not 2 <= len(way.nodes) <= 4096 or way.is_closed():
@@ -213,6 +258,10 @@ def extract(path, counties, today, state=None):
             if node.id in wanted and node.location.valid():
                 positions[node.id] = e7(node.location.lon, node.location.lat)
         check(len(positions) == len(wanted), "missing node")
+    return assemble(ways, positions, counties, today, vintage, state, held)
+
+
+def assemble(ways, positions, counties, today, vintage, state=None, held=None):
     output = []
     for ident, (nodes, fields, version) in sorted(ways.items()):
         line = [positions[i] for i in nodes]
@@ -225,7 +274,15 @@ def extract(path, counties, today, state=None):
         area = counties.locate(line)
         if not area or (state and STATES[area[:2]] != state):
             continue
-        road, direction, mode, evidence = fields
+        road, direction, mode, evidence, weak, road_class = fields
+        detail = {}
+        if weak:
+            support = screen.corroborate(line, road, weak)
+            if not support:
+                if held is not None:
+                    held.append([area, ident, weak])
+                continue
+            detail = dict(support=support, roadClass=road_class)
         output.append(
             {
                 "src": "osm",
@@ -240,13 +297,19 @@ def extract(path, counties, today, state=None):
                 "reviewed": today,
                 "until": vintage + 182,
                 "class": "community",
-                "evidence": {"way": ident, "version": version, "vintage": vintage, "tags": evidence},
+                "evidence": {
+                    "way": ident,
+                    "version": version,
+                    "vintage": vintage,
+                    "tags": evidence,
+                    **detail,
+                },
             }
         )
-    return output, vintage
+    return screen.consolidate(output), vintage
 
 
-def download(state, counties, today, inspect=None):
+def download(state, counties, today, inspect=None, held=None):
     url = load(ROOT / "config/regions.json")[state]
     check(
         url.startswith("https://download.geofabrik.de/north-america/us/")
@@ -274,7 +337,7 @@ def download(state, counties, today, inspect=None):
                 strong.update(chunk)
                 out.write(chunk)
         check(md.hexdigest() == checksum, "incomplete extract")
-        roads, vintage = extract(path, counties, today, state)
+        roads, vintage = extract(path, counties, today, state, held)
         if inspect:
             inspect(path, vintage)
         return roads, {
