@@ -26,6 +26,20 @@
     <div class="statusbox"><a id="status" href="#health" role="status">Checking data</a>
     <span id="version">Loading the latest published report…</span></div>
   </section>
+  <details class="audit">
+    <summary>School-by-school audit · <span id="auditScope">Select a region</span></summary>
+    <p id="schoolCounts"></p>
+    <p>NCES public 2024–25 and private 2023–24 records, including shared campuses. Each match needs the same address street and county within 100 m. A match may cover only one approach. Missing matches need review and do not establish that a zone is absent.</p>
+    <p id="sampling"></p>
+    <p><a href="samples.json">Sample records</a> · <a href="scout.json">Source search history</a> · <a id="schoolDownload" hidden>County records</a></p>
+    <p id="scoutNote"></p>
+    <div id="schoolList" hidden>
+      <label>Search this county <input id="schoolName" type="search" placeholder="School name or federal ID"></label>
+      <label>Evidence <select id="category"><option value="">All records</option></select></label>
+      <p id="schoolTotal" role="status"></p>
+      <div class="schoolRows" id="schoolRows"></div>
+    </div>
+  </details>
   <noscript>JavaScript is needed for the interactive map. <a href="gaps.json">School coverage review queue ↓</a>
       <a href="report.json">Open the complete data report</a>.</noscript>
   <div id="warning" role="alert" hidden></div>

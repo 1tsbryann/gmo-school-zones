@@ -187,6 +187,24 @@ def community_input(registry, previous, daily, today, online):
             sample = {}
 
             def compare(path, vintage):
+                if os.environ.get("GMO_PROPOSE_ACCESS") == "1":
+                    # Review candidates stay outside both signed and public site artifacts.
+                    try:
+                        import access
+
+                        candidates = list(access.propose(path, key, frontage.seed(key)[1]["rows"]))
+                        save(
+                            "build/access-review/" + key + ".json.gz",
+                            dict(
+                                state=key,
+                                vintage=vintage,
+                                rows=candidates,
+                                context=access.context(path, candidates),
+                            ),
+                        )
+                        print(key, len(candidates), "address matches for review")
+                    except Exception as err:
+                        print("::warning::Access screening unavailable", type(err).__name__)
                 try:
                     if (
                         key in previous.get("frontage", {})

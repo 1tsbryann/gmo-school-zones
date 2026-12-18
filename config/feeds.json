@@ -1194,6 +1194,44 @@
     },
     "where": "1=1"
   },
+  "fl-manatee": {
+    "endpoint": "https://www.mymanatee.org/gispw/rest/services/Cityworks_Work_Orders/WOs_Traffic/MapServer/92",
+    "every": 7,
+    "include": [
+      "STREET",
+      "SPEED",
+      "SCHOOL_NAME"
+    ],
+    "key": "OBJECTID",
+    "label": "Manatee County school road inventory",
+    "layout": "3499a9f895cc701cf6af740fdf6e3b090197a643d6af514e449fbcbbd684c530",
+    "maximum": 600,
+    "minimum": 200,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "SCHOOL_NAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "SPEED": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "STREET": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "1=1"
+  },
   "fl-ocala": {
     "endpoint": "https://gis.ocalafl.org/arcgis/rest/services/Public/Roadway_Assets/FeatureServer/1",
     "every": 10,

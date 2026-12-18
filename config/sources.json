@@ -163,6 +163,18 @@
     "url": "https://maps.hillsboroughcounty.org/arcgis/rest/services/MaintStar/MapServiceBaseMap_20150801_Production_1/MapServer/39",
     "vintage": 0
   },
+  "fl-manatee": {
+    "adapter": "approved",
+    "baseline": 20805,
+    "credit": "Manatee County Public Works, school inventory facts. U.S. Census Bureau TIGER/Line streets, independently matched. Approximate school area caution only. Check local signs.",
+    "feed": "fl-manatee",
+    "license": "Individual roadway facts and public federal street traces. Agency rights reserved. No endorsement or warranty. See source terms and notices.",
+    "name": "Manatee school road associations",
+    "region": "open-fl",
+    "ttl": 90,
+    "url": "https://www.mymanatee.org/gispw/rest/services/Cityworks_Work_Orders/WOs_Traffic/MapServer/92",
+    "vintage": 0
+  },
   "fl-ocala": {
     "adapter": "approved",
     "baseline": 20805,

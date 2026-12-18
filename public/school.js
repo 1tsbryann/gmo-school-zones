@@ -62,6 +62,7 @@ function chooseCounty(key) {
 }
 function detail() {
   const scope = $('county').value || filter
+  schoolAudit(scope)
   const data = report.coverage[scope] ?? {}
   const n = key => data[key] || 0
   $('locationLabel').textContent = scope === 'US' ? 'National coverage' :
@@ -418,4 +419,53 @@ async function loadRoads() {
     $('matches').textContent='Road directory unavailable for this release. See the regional downloads.'
     $('roadTable').hidden=true
   }
+}
+
+const descriptions = {
+  speed:'Road with speed evidence', designation:'Agency designation', caution:'Road caution',
+  frontage:'Proximity only', unresolved:'Unresolved', conflict:'Conflicting evidence',
+  excluded:'Excluded by virtual / online name filter'
+}
+for (const [k,v] of Object.entries(descriptions)) $('category').add(new Option(v,k))
+let schoolRequest = 0
+function schoolAudit(scope) {
+  const ticket=++schoolRequest
+  const info=report.ledger
+  const s=info?.stats[scope] ?? {}
+  $('auditScope').textContent=label(scope)+' · '+format(s.total)+' school records'
+  $('schoolCounts').textContent=Object.entries(descriptions).map(([k,v])=>v+' '+format(s[k])).join('  ·  ')
+  $('sampling').textContent=info ? 'National sample for this edition · '+format(info.sample)+' schools, '+format(info.withoutMatch)+' without a street match. '+format(info.short)+' with a trace too short for two fixes at 26 mph for at least one simulated 1 Hz offset. Geometry simulation only. No phone or speech is tested here.' : ''
+  $('schoolList').hidden=true
+  $('schoolDownload').hidden=true
+  $('scoutNote').textContent='Choose a county on the map below to inspect individual schools.'
+  if (scope.length!==5) return
+  const file='schools/'+scope+'.json'
+  $('schoolDownload').href=file
+  $('schoolDownload').hidden=!s.total
+  $('scoutNote').textContent='Checking discovery status…'
+  fetch('scout.json').then(r=>r.json()).then(d=>{
+    if(ticket!==schoolRequest)return
+    const q=d.queries[scope], m=d.monitors[scope]
+    $('scoutNote').textContent=(q?.date?'Catalog search '+calendar(q.date)+' · '+q.items.length+' candidate links. County names can overlap across states. Leads require review. ':'Catalog search pending. ')+(q?.failed?'Last attempt failed. ':'')+(m?.failed?'Agency monitor failed.':m?'Agency inventory · '+m.segments+' segments. '+(m.changed?'Change detected.':''):'')
+  }).catch(()=>{if(ticket===schoolRequest)$('scoutNote').textContent='Source status unavailable.'})
+  if (!s.total)return
+  fetch(file).then(r=>r.json()).then(rows=>{
+    if(ticket!==schoolRequest)return
+    $('schoolList').hidden=false
+    const search=$('schoolName'), category=$('category')
+    search.value=category.value=''
+    function show(){
+      const matches=rows.filter(([id,name,k])=>(!category.value||category.value===k)&&(id+' '+name).toLowerCase().includes(search.value.trim().toLowerCase()))
+      $('schoolTotal').textContent=format(matches.length)+' results · '+format(s.nearOnly)+' unresolved records in this county have a nearby trace within 150 m.'
+      const panel=$('schoolRows')
+      panel.replaceChildren()
+      for(const [id,name,k,key,distance,near] of matches){
+        const item=document.createElement('div')
+        item.textContent=name+' · '+id+' — '+descriptions[k]+(key?' · '+distance+' m · '+key:near?' · nearby trace only':'')
+        panel.append(item)
+      }
+    }
+    search.oninput=category.onchange=show
+    show()
+  }).catch(()=>{if(ticket===schoolRequest)$('scoutNote').textContent='County records unavailable. Retry after refreshing.'})
 }

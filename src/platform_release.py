@@ -13,6 +13,8 @@ import time
 from pathlib import Path
 
 import gaps
+import ledger
+import scout
 from common import FIPS, PROJECT, REGIONS, ROOT, canonical, check, save
 from metrics import dashboard, directory
 from release import pull, tag, verify_bundle
@@ -262,6 +264,8 @@ def main():
         doc["approachChecks"] = len(detail["reviewedApproaches"])
         doc["approachHolds"] = sum(not r["matched"] for r in detail["reviewedApproaches"])
         doc["removed"] = len(detail["removedSincePrevious"])
+        doc["ledger"] = ledger.build(value, target)
+        scout.rotate(target)
         save(target / "gaps.json", detail)
         save(target / "report.json", doc)
         save(target / "roads.json", directory(value))

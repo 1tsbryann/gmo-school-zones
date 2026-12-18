@@ -206,3 +206,12 @@ footer{margin-top:61px;padding:33px 0;color:var(--muted);font-size:13px;border-t
 .pager button{font-weight:600;color:var(--green);padding-inline:18px}
 [hidden]{display:none!important}
 @media(max-width:760px){.reach{grid-template-columns:minmax(0,1fr);gap:14px}.reach>div{padding:18px}.reach h2{font-size:20px}#reachBars{font-size:13px}}
+
+.audit{margin:0 0 1.25rem;border:1px solid #b4cfc4;border-radius:1rem;padding:1rem 1.3rem;background:#f3faf7;color:#153d37}
+.audit summary{font-weight:700;cursor:pointer}
+.audit p{line-height:1.55;max-width:85ch}
+.audit a{text-decoration:underline}
+.audit label{display:inline-block;margin:0 .75rem .5rem 0}
+.audit input,.audit select{display:block;max-width:100%;padding:.5rem;border:1px solid #aac4b8;border-radius:.5rem;background:white;color:#153d37}
+.schoolRows{overflow:auto;max-height:24rem;overflow-wrap:anywhere}
+.schoolRows div{padding:.65rem;border-top:1px solid #bfd9ce;font-size:.89rem}

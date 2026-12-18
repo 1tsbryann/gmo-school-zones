@@ -40,12 +40,21 @@ jobs:
       - id: build
         name: Check due feeds and build only changed editions
         env:
+          GMO_PROPOSE_ACCESS: "1"
           FORCE_CHECKS: ${{ inputs.full }}
         run: |
           options=()
           if test -f build/previous.json.gz; then options+=(--previous build/previous.json.gz); fi
           if test "$FORCE_CHECKS" = true; then options+=(--force); fi
           build/venv/bin/python src/build.py "${options[@]}" --out build/candidate.json.gz
+      - name: Retain unsigned address matches for review only
+        if: hashFiles('build/access-review/*.json.gz') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: access-review
+          path: build/access-review
+          retention-days: 30
+          compression-level: 0
       - name: Transfer the reviewed candidate without credentials or upstream downloads
         if: steps.build.outputs.changed == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
