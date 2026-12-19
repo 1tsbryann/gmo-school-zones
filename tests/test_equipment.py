@@ -19,7 +19,8 @@ class EquipmentTest(unittest.TestCase):
         header = b"GMO-EQUIPMENT-1\t1\n"
         row = b"sample\tALPR\tPLATE_READER\tSSID_PREFIX\tUnit-Example\t35\tcontext\tExample module\tTest fixture\n"
         self.assertEqual(feed.validate(header + row), 1)
-        for bad in (b"", row + row, row.replace(b"35", b"99"), row.replace(b"35", b"60"),
+        vendor = b"taser-cid\tBODY_CAM\tBODY_CAMERA\ttaser-cid\t-\t70\tnormal\t-\t-\n"
+        for bad in (b"", vendor, row + row, row.replace(b"35", b"99"), row.replace(b"35", b"60"),
                     row.replace(b"SSID_PREFIX", b"SSID_REGEX"), row.replace(b"Unit-Example", b"abc"),
                     row.replace(b"ALPR", b"UNKNOWN"), row[:-1], row + b"\x00", b"x" * feed.LIMIT):
             with self.assertRaises(ValueError):

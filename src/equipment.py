@@ -36,14 +36,14 @@ def validate(body):
         key, category, role, kind, value, score, mode, label, source = line.split("\t")
         require(re.fullmatch(r"[a-z0-9-]{1,48}", key) and key not in seen)
         seen.add(key)
-        require([category, role] in BASE.values())
+        require(any([category, role] == definition[:2] for definition in BASE.values()))
         require(re.fullmatch(r"[1-9][0-9]?", score) and int(score) <= 90 and mode in {"normal", "context"})
         if key in BASE:
-            require(BASE[key] == [category, role] and label == source == "-")
+            require(BASE[key][:2] == [category, role] and label == source == "-")
         else:
             require(3 <= len(label.strip()) <= 72 and 3 <= len(source.strip()) <= 160)
         if kind == key:
-            require(key in BASE and value == "-")
+            require(key in BASE and len(BASE[key]) == 2 and value == "-")
         else:
             require(kind in LITERAL and re.fullmatch(LITERAL[kind], value) and value == value.strip())
         if mode == "context" or kind in {"OUI", "COMPANY_ID"}:
