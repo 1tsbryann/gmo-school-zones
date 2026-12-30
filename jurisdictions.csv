@@ -1,25 +1,25 @@
 scope,state,GEOID,jurisdiction,reference_sites,next_check
 state,AL,01,Alabama,4,reconcile against agency inventory
 state,AK,02,Alaska,0,unknown - investigate programs
-state,AZ,04,Arizona,16,reconcile against agency inventory
+state,AZ,04,Arizona,27,reconcile against agency inventory
 state,AR,05,Arkansas,0,unknown - investigate programs
-state,CA,06,California,16,reconcile against agency inventory
-state,CO,08,Colorado,10,reconcile against agency inventory
-state,CT,09,Connecticut,0,unknown - investigate programs
+state,CA,06,California,27,reconcile against agency inventory
+state,CO,08,Colorado,15,reconcile against agency inventory
+state,CT,09,Connecticut,5,reconcile against agency inventory
 state,DE,10,Delaware,59,reconcile against agency inventory
 state,DC,11,District of Columbia,50,reconcile against agency inventory
-state,FL,12,Florida,269,reconcile against agency inventory
+state,FL,12,Florida,275,reconcile against agency inventory
 state,GA,13,Georgia,0,unknown - investigate programs
 state,HI,15,Hawaii,10,reconcile against agency inventory
 state,ID,16,Idaho,0,unknown - investigate programs
-state,IL,17,Illinois,286,reconcile against agency inventory
+state,IL,17,Illinois,161,reconcile against agency inventory
 state,IN,18,Indiana,0,unknown - investigate programs
-state,IA,19,Iowa,5,reconcile against agency inventory
+state,IA,19,Iowa,12,reconcile against agency inventory
 state,KS,20,Kansas,0,unknown - investigate programs
 state,KY,21,Kentucky,0,unknown - investigate programs
 state,LA,22,Louisiana,7,reconcile against agency inventory
 state,ME,23,Maine,0,unknown - investigate programs
-state,MD,24,Maryland,126,reconcile against agency inventory
+state,MD,24,Maryland,170,reconcile against agency inventory
 state,MA,25,Massachusetts,0,unknown - investigate programs
 state,MI,26,Michigan,0,unknown - investigate programs
 state,MN,27,Minnesota,0,unknown - investigate programs
@@ -31,12 +31,12 @@ state,NV,32,Nevada,0,unknown - investigate programs
 state,NH,33,New Hampshire,0,unknown - investigate programs
 state,NJ,34,New Jersey,0,unknown - investigate programs
 state,NM,35,New Mexico,0,unknown - investigate programs
-state,NY,36,New York,443,reconcile against agency inventory
+state,NY,36,New York,471,reconcile against agency inventory
 state,NC,37,North Carolina,0,unknown - investigate programs
 state,ND,38,North Dakota,0,unknown - investigate programs
 state,OH,39,Ohio,0,unknown - investigate programs
 state,OK,40,Oklahoma,0,unknown - investigate programs
-state,OR,41,Oregon,5,reconcile against agency inventory
+state,OR,41,Oregon,16,reconcile against agency inventory
 state,PA,42,Pennsylvania,25,reconcile against agency inventory
 state,RI,44,Rhode Island,0,unknown - investigate programs
 state,SC,45,South Carolina,0,unknown - investigate programs
@@ -45,8 +45,8 @@ state,TN,47,Tennessee,11,reconcile against agency inventory
 state,TX,48,Texas,0,unknown - investigate programs
 state,UT,49,Utah,0,unknown - investigate programs
 state,VT,50,Vermont,0,unknown - investigate programs
-state,VA,51,Virginia,17,reconcile against agency inventory
-state,WA,53,Washington,30,reconcile against agency inventory
+state,VA,51,Virginia,35,reconcile against agency inventory
+state,WA,53,Washington,52,reconcile against agency inventory
 state,WV,54,West Virginia,0,unknown - investigate programs
 state,WI,55,Wisconsin,0,unknown - investigate programs
 state,WY,56,Wyoming,0,unknown - investigate programs
@@ -159,7 +159,7 @@ county,AZ,04007,Gila County,0,unknown - investigate programs
 county,AZ,04009,Graham County,0,unknown - investigate programs
 county,AZ,04011,Greenlee County,0,unknown - investigate programs
 county,AZ,04012,La Paz County,0,unknown - investigate programs
-county,AZ,04013,Maricopa County,16,reconcile against agency inventory
+county,AZ,04013,Maricopa County,27,reconcile against agency inventory
 county,AZ,04015,Mohave County,0,unknown - investigate programs
 county,AZ,04017,Navajo County,0,unknown - investigate programs
 county,AZ,04019,Pima County,0,unknown - investigate programs
@@ -260,7 +260,7 @@ county,CA,06029,Kern County,0,unknown - investigate programs
 county,CA,06031,Kings County,0,unknown - investigate programs
 county,CA,06033,Lake County,0,unknown - investigate programs
 county,CA,06035,Lassen County,0,unknown - investigate programs
-county,CA,06037,Los Angeles County,0,unknown - investigate programs
+county,CA,06037,Los Angeles County,11,reconcile against agency inventory
 county,CA,06039,Madera County,0,unknown - investigate programs
 county,CA,06041,Marin County,0,unknown - investigate programs
 county,CA,06043,Mariposa County,0,unknown - investigate programs
@@ -316,7 +316,7 @@ county,CO,08023,Costilla County,0,unknown - investigate programs
 county,CO,08025,Crowley County,0,unknown - investigate programs
 county,CO,08027,Custer County,0,unknown - investigate programs
 county,CO,08029,Delta County,0,unknown - investigate programs
-county,CO,08031,Denver County,0,unknown - investigate programs
+county,CO,08031,Denver County,1,reconcile against agency inventory
 county,CO,08033,Dolores County,0,unknown - investigate programs
 county,CO,08035,Douglas County,0,unknown - investigate programs
 county,CO,08037,Eagle County,0,unknown - investigate programs
@@ -335,7 +335,7 @@ county,CO,08061,Kiowa County,0,unknown - investigate programs
 county,CO,08063,Kit Carson County,0,unknown - investigate programs
 county,CO,08065,Lake County,0,unknown - investigate programs
 county,CO,08067,La Plata County,0,unknown - investigate programs
-county,CO,08069,Larimer County,0,unknown - investigate programs
+county,CO,08069,Larimer County,4,reconcile against agency inventory
 county,CO,08071,Las Animas County,0,unknown - investigate programs
 county,CO,08073,Lincoln County,0,unknown - investigate programs
 county,CO,08075,Logan County,0,unknown - investigate programs
@@ -370,7 +370,7 @@ county,CT,09130,Lower Connecticut River Valley Planning Region,0,unknown - inves
 county,CT,09140,Naugatuck Valley Planning Region,0,unknown - investigate programs
 county,CT,09150,Northeastern Connecticut Planning Region,0,unknown - investigate programs
 county,CT,09160,Northwest Hills Planning Region,0,unknown - investigate programs
-county,CT,09170,South Central Connecticut Planning Region,0,unknown - investigate programs
+county,CT,09170,South Central Connecticut Planning Region,5,reconcile against agency inventory
 county,CT,09180,Southeastern Connecticut Planning Region,0,unknown - investigate programs
 county,CT,09190,Western Connecticut Planning Region,0,unknown - investigate programs
 county,DE,10001,Kent County,12,reconcile against agency inventory
@@ -404,7 +404,7 @@ county,FL,12049,Hardee County,0,unknown - investigate programs
 county,FL,12051,Hendry County,0,unknown - investigate programs
 county,FL,12053,Hernando County,0,unknown - investigate programs
 county,FL,12055,Highlands County,0,unknown - investigate programs
-county,FL,12057,Hillsborough County,25,reconcile against agency inventory
+county,FL,12057,Hillsborough County,27,reconcile against agency inventory
 county,FL,12059,Holmes County,0,unknown - investigate programs
 county,FL,12061,Indian River County,0,unknown - investigate programs
 county,FL,12063,Jackson County,0,unknown - investigate programs
@@ -419,7 +419,7 @@ county,FL,12079,Madison County,0,unknown - investigate programs
 county,FL,12081,Manatee County,0,unknown - investigate programs
 county,FL,12083,Marion County,0,unknown - investigate programs
 county,FL,12085,Martin County,0,unknown - investigate programs
-county,FL,12086,Miami-Dade County,67,reconcile against agency inventory
+county,FL,12086,Miami-Dade County,70,reconcile against agency inventory
 county,FL,12087,Monroe County,0,unknown - investigate programs
 county,FL,12089,Nassau County,0,unknown - investigate programs
 county,FL,12091,Okaloosa County,2,reconcile against agency inventory
@@ -433,7 +433,7 @@ county,FL,12105,Polk County,23,reconcile against agency inventory
 county,FL,12107,Putnam County,0,unknown - investigate programs
 county,FL,12109,St. Johns County,0,unknown - investigate programs
 county,FL,12111,St. Lucie County,0,unknown - investigate programs
-county,FL,12113,Santa Rosa County,2,reconcile against agency inventory
+county,FL,12113,Santa Rosa County,3,reconcile against agency inventory
 county,FL,12115,Sarasota County,13,reconcile against agency inventory
 county,FL,12117,Seminole County,0,unknown - investigate programs
 county,FL,12119,Sumter County,0,unknown - investigate programs
@@ -667,7 +667,7 @@ county,IL,17023,Clark County,0,unknown - investigate programs
 county,IL,17025,Clay County,0,unknown - investigate programs
 county,IL,17027,Clinton County,0,unknown - investigate programs
 county,IL,17029,Coles County,0,unknown - investigate programs
-county,IL,17031,Cook County,286,reconcile against agency inventory
+county,IL,17031,Cook County,161,reconcile against agency inventory
 county,IL,17033,Crawford County,0,unknown - investigate programs
 county,IL,17035,Cumberland County,0,unknown - investigate programs
 county,IL,17037,DeKalb County,0,unknown - investigate programs
@@ -923,7 +923,7 @@ county,IA,19147,Palo Alto County,0,unknown - investigate programs
 county,IA,19149,Plymouth County,0,unknown - investigate programs
 county,IA,19151,Pocahontas County,0,unknown - investigate programs
 county,IA,19153,Polk County,0,unknown - investigate programs
-county,IA,19155,Pottawattamie County,0,unknown - investigate programs
+county,IA,19155,Pottawattamie County,7,reconcile against agency inventory
 county,IA,19157,Poweshiek County,0,unknown - investigate programs
 county,IA,19159,Ringgold County,0,unknown - investigate programs
 county,IA,19161,Sac County,0,unknown - investigate programs
@@ -1259,13 +1259,13 @@ county,MD,24013,Carroll County,0,unknown - investigate programs
 county,MD,24015,Cecil County,0,unknown - investigate programs
 county,MD,24017,Charles County,0,unknown - investigate programs
 county,MD,24019,Dorchester County,0,unknown - investigate programs
-county,MD,24021,Frederick County,0,unknown - investigate programs
+county,MD,24021,Frederick County,7,reconcile against agency inventory
 county,MD,24023,Garrett County,0,unknown - investigate programs
 county,MD,24025,Harford County,0,unknown - investigate programs
-county,MD,24027,Howard County,0,unknown - investigate programs
+county,MD,24027,Howard County,17,reconcile against agency inventory
 county,MD,24029,Kent County,0,unknown - investigate programs
-county,MD,24031,Montgomery County,7,reconcile against agency inventory
-county,MD,24033,Prince George's County,21,reconcile against agency inventory
+county,MD,24031,Montgomery County,12,reconcile against agency inventory
+county,MD,24033,Prince George's County,36,reconcile against agency inventory
 county,MD,24035,Queen Anne's County,0,unknown - investigate programs
 county,MD,24037,St. Mary's County,0,unknown - investigate programs
 county,MD,24039,Somerset County,0,unknown - investigate programs
@@ -1944,7 +1944,7 @@ county,NY,36111,Ulster County,0,unknown - investigate programs
 county,NY,36113,Warren County,0,unknown - investigate programs
 county,NY,36115,Washington County,0,unknown - investigate programs
 county,NY,36117,Wayne County,0,unknown - investigate programs
-county,NY,36119,Westchester County,0,unknown - investigate programs
+county,NY,36119,Westchester County,28,reconcile against agency inventory
 county,NY,36121,Wyoming County,0,unknown - investigate programs
 county,NY,36123,Yates County,0,unknown - investigate programs
 county,NC,37001,Alamance County,0,unknown - investigate programs
@@ -2290,7 +2290,7 @@ county,OR,41043,Linn County,0,unknown - investigate programs
 county,OR,41045,Malheur County,0,unknown - investigate programs
 county,OR,41047,Marion County,0,unknown - investigate programs
 county,OR,41049,Morrow County,0,unknown - investigate programs
-county,OR,41051,Multnomah County,0,unknown - investigate programs
+county,OR,41051,Multnomah County,11,reconcile against agency inventory
 county,OR,41053,Polk County,0,unknown - investigate programs
 county,OR,41055,Sherman County,0,unknown - investigate programs
 county,OR,41057,Tillamook County,0,unknown - investigate programs
@@ -2883,7 +2883,7 @@ county,VA,51005,Alleghany County,0,unknown - investigate programs
 county,VA,51007,Amelia County,0,unknown - investigate programs
 county,VA,51009,Amherst County,0,unknown - investigate programs
 county,VA,51011,Appomattox County,0,unknown - investigate programs
-county,VA,51013,Arlington County,0,unknown - investigate programs
+county,VA,51013,Arlington County,4,reconcile against agency inventory
 county,VA,51015,Augusta County,0,unknown - investigate programs
 county,VA,51017,Bath County,0,unknown - investigate programs
 county,VA,51019,Bedford County,0,unknown - investigate programs
@@ -2981,7 +2981,7 @@ county,VA,51570,Colonial Heights city,0,unknown - investigate programs
 county,VA,51580,Covington city,0,unknown - investigate programs
 county,VA,51590,Danville city,0,unknown - investigate programs
 county,VA,51595,Emporia city,0,unknown - investigate programs
-county,VA,51600,Fairfax city,0,unknown - investigate programs
+county,VA,51600,Fairfax city,4,reconcile against agency inventory
 county,VA,51610,Falls Church city,0,unknown - investigate programs
 county,VA,51620,Franklin city,0,unknown - investigate programs
 county,VA,51630,Fredericksburg city,0,unknown - investigate programs
@@ -3001,7 +3001,7 @@ county,VA,51730,Petersburg city,0,unknown - investigate programs
 county,VA,51735,Poquoson city,0,unknown - investigate programs
 county,VA,51740,Portsmouth city,0,unknown - investigate programs
 county,VA,51750,Radford city,0,unknown - investigate programs
-county,VA,51760,Richmond city,0,unknown - investigate programs
+county,VA,51760,Richmond city,10,reconcile against agency inventory
 county,VA,51770,Roanoke city,0,unknown - investigate programs
 county,VA,51775,Salem city,0,unknown - investigate programs
 county,VA,51790,Staunton city,0,unknown - investigate programs
@@ -3026,7 +3026,7 @@ county,WA,53025,Grant County,0,unknown - investigate programs
 county,WA,53027,Grays Harbor County,0,unknown - investigate programs
 county,WA,53029,Island County,0,unknown - investigate programs
 county,WA,53031,Jefferson County,0,unknown - investigate programs
-county,WA,53033,King County,23,reconcile against agency inventory
+county,WA,53033,King County,34,reconcile against agency inventory
 county,WA,53035,Kitsap County,0,unknown - investigate programs
 county,WA,53037,Kittitas County,0,unknown - investigate programs
 county,WA,53039,Klickitat County,0,unknown - investigate programs
@@ -3036,11 +3036,11 @@ county,WA,53045,Mason County,0,unknown - investigate programs
 county,WA,53047,Okanogan County,0,unknown - investigate programs
 county,WA,53049,Pacific County,0,unknown - investigate programs
 county,WA,53051,Pend Oreille County,0,unknown - investigate programs
-county,WA,53053,Pierce County,7,reconcile against agency inventory
+county,WA,53053,Pierce County,12,reconcile against agency inventory
 county,WA,53055,San Juan County,0,unknown - investigate programs
 county,WA,53057,Skagit County,0,unknown - investigate programs
 county,WA,53059,Skamania County,0,unknown - investigate programs
-county,WA,53061,Snohomish County,0,unknown - investigate programs
+county,WA,53061,Snohomish County,6,reconcile against agency inventory
 county,WA,53063,Spokane County,0,unknown - investigate programs
 county,WA,53065,Stevens County,0,unknown - investigate programs
 county,WA,53067,Thurston County,0,unknown - investigate programs
@@ -3912,7 +3912,7 @@ place,AZ,0409690,Camp Verde town,0,unknown - investigate programs
 place,AZ,0410180,Carefree town,0,unknown - investigate programs
 place,AZ,0410530,Casa Grande city,0,unknown - investigate programs
 place,AZ,0411300,Cave Creek town,0,unknown - investigate programs
-place,AZ,0412000,Chandler city,0,unknown - investigate programs
+place,AZ,0412000,Chandler city,11,reconcile against agency inventory
 place,AZ,0412840,Chino Valley town,0,unknown - investigate programs
 place,AZ,0413890,Clarkdale town,0,unknown - investigate programs
 place,AZ,0414380,Clifton town,0,unknown - investigate programs
@@ -4594,7 +4594,7 @@ place,CA,0616560,Cotati city,0,unknown - investigate programs
 place,CA,0616742,Covina city,0,unknown - investigate programs
 place,CA,0617022,Crescent City city,0,unknown - investigate programs
 place,CA,0617498,Cudahy city,0,unknown - investigate programs
-place,CA,0617568,Culver City city,0,unknown - investigate programs
+place,CA,0617568,Culver City city,11,reconcile against agency inventory
 place,CA,0617610,Cupertino city,0,unknown - investigate programs
 place,CA,0617750,Cypress city,0,unknown - investigate programs
 place,CA,0617918,Daly City city,0,unknown - investigate programs
@@ -5042,7 +5042,7 @@ place,CO,0819355,De Beque town,0,unknown - investigate programs
 place,CO,0819630,Deer Trail town,0,unknown - investigate programs
 place,CO,0819795,Del Norte town,0,unknown - investigate programs
 place,CO,0819850,Delta city,0,unknown - investigate programs
-place,CO,0820000,Denver city,0,unknown - investigate programs
+place,CO,0820000,Denver city,1,reconcile against agency inventory
 place,CO,0820440,Dillon town,0,unknown - investigate programs
 place,CO,0820495,Dinosaur town,0,unknown - investigate programs
 place,CO,0820770,Dolores town,0,unknown - investigate programs
@@ -5065,7 +5065,7 @@ place,CO,0826600,Firestone town,0,unknown - investigate programs
 place,CO,0826765,Flagler town,0,unknown - investigate programs
 place,CO,0826875,Fleming town,0,unknown - investigate programs
 place,CO,0827040,Florence city,0,unknown - investigate programs
-place,CO,0827425,Fort Collins city,0,unknown - investigate programs
+place,CO,0827425,Fort Collins city,4,reconcile against agency inventory
 place,CO,0827700,Fort Lupton city,0,unknown - investigate programs
 place,CO,0827810,Fort Morgan city,0,unknown - investigate programs
 place,CO,0827865,Fountain city,0,unknown - investigate programs
@@ -5268,7 +5268,7 @@ place,CT,0947290,Middletown city,0,unknown - investigate programs
 place,CT,0947515,Milford city (balance),0,unknown - investigate programs
 place,CT,0949880,Naugatuck borough,0,unknown - investigate programs
 place,CT,0950370,New Britain city,0,unknown - investigate programs
-place,CT,0952000,New Haven city,0,unknown - investigate programs
+place,CT,0952000,New Haven city,5,reconcile against agency inventory
 place,CT,0952280,New London city,0,unknown - investigate programs
 place,CT,0952910,Newtown borough,0,unknown - investigate programs
 place,CT,0955990,Norwalk city,0,unknown - investigate programs
@@ -5448,7 +5448,7 @@ place,FL,1221850,Fanning Springs city,0,unknown - investigate programs
 place,FL,1222100,Fellsmere city,0,unknown - investigate programs
 place,FL,1222175,Fernandina Beach city,0,unknown - investigate programs
 place,FL,1222550,Flagler Beach city,0,unknown - investigate programs
-place,FL,1222975,Florida City city,4,reconcile against agency inventory
+place,FL,1222975,Florida City city,5,reconcile against agency inventory
 place,FL,1224000,Fort Lauderdale city,0,unknown - investigate programs
 place,FL,1224100,Fort Meade city,0,unknown - investigate programs
 place,FL,1224125,Fort Myers city,0,unknown - investigate programs
@@ -5474,7 +5474,7 @@ place,FL,1227575,Greenville town,0,unknown - investigate programs
 place,FL,1227600,Greenwood town,0,unknown - investigate programs
 place,FL,1227650,Gretna city,0,unknown - investigate programs
 place,FL,1227800,Groveland city,0,unknown - investigate programs
-place,FL,1228000,Gulf Breeze city,2,reconcile against agency inventory
+place,FL,1228000,Gulf Breeze city,3,reconcile against agency inventory
 place,FL,1228175,Gulfport city,0,unknown - investigate programs
 place,FL,1228275,Gulf Stream town,0,unknown - investigate programs
 place,FL,1228400,Haines City city,5,reconcile against agency inventory
@@ -5581,7 +5581,7 @@ place,FL,1244000,Melbourne Beach town,0,unknown - investigate programs
 place,FL,1244075,Melbourne Village town,0,unknown - investigate programs
 place,FL,1244300,Mexico Beach city,0,unknown - investigate programs
 place,FL,1245000,Miami city,0,unknown - investigate programs
-place,FL,1245025,Miami Beach city,5,reconcile against agency inventory
+place,FL,1245025,Miami Beach city,8,reconcile against agency inventory
 place,FL,1245060,Miami Gardens city,5,reconcile against agency inventory
 place,FL,1245100,Miami Lakes town,0,unknown - investigate programs
 place,FL,1245175,Miami Shores village,0,unknown - investigate programs
@@ -5606,7 +5606,7 @@ place,FL,1248900,Noma town,0,unknown - investigate programs
 place,FL,1249225,North Bay Village city,0,unknown - investigate programs
 place,FL,1249425,North Lauderdale city,0,unknown - investigate programs
 place,FL,1249450,North Miami city,0,unknown - investigate programs
-place,FL,1249475,North Miami Beach city,3,reconcile against agency inventory
+place,FL,1249475,North Miami Beach city,2,reconcile against agency inventory
 place,FL,1249600,North Palm Beach village,0,unknown - investigate programs
 place,FL,1249675,North Port city,0,unknown - investigate programs
 place,FL,1249725,North Redington Beach town,0,unknown - investigate programs
@@ -5708,7 +5708,7 @@ place,FL,1270075,Surfside town,0,unknown - investigate programs
 place,FL,1270345,Sweetwater city,0,unknown - investigate programs
 place,FL,1270600,Tallahassee city,0,unknown - investigate programs
 place,FL,1270675,Tamarac city,0,unknown - investigate programs
-place,FL,1271000,Tampa city,20,reconcile against agency inventory
+place,FL,1271000,Tampa city,22,reconcile against agency inventory
 place,FL,1271150,Tarpon Springs city,0,unknown - investigate programs
 place,FL,1271225,Tavares city,0,unknown - investigate programs
 place,FL,1271400,Temple Terrace city,0,unknown - investigate programs
@@ -6639,7 +6639,7 @@ place,IL,1709531,Bull Valley village,0,unknown - investigate programs
 place,IL,1709538,Bulpitt village,0,unknown - investigate programs
 place,IL,1709551,Buncombe village,0,unknown - investigate programs
 place,IL,1709577,Bunker Hill city,0,unknown - investigate programs
-place,IL,1709642,Burbank city,0,unknown - investigate programs
+place,IL,1709642,Burbank city,1,reconcile against agency inventory
 place,IL,1709681,Bureau Junction village,0,unknown - investigate programs
 place,IL,1709759,Burlington village,0,unknown - investigate programs
 place,IL,1709798,Burnham village,0,unknown - investigate programs
@@ -6704,7 +6704,7 @@ place,IL,1712970,Cherry village,0,unknown - investigate programs
 place,IL,1713074,Cherry Valley village,0,unknown - investigate programs
 place,IL,1713139,Chester city,0,unknown - investigate programs
 place,IL,1713165,Chesterfield village,0,unknown - investigate programs
-place,IL,1714000,Chicago city,286,reconcile against agency inventory
+place,IL,1714000,Chicago city,156,reconcile against agency inventory
 place,IL,1714026,Chicago Heights city,0,unknown - investigate programs
 place,IL,1714065,Chicago Ridge village,0,unknown - investigate programs
 place,IL,1714117,Chillicothe city,0,unknown - investigate programs
@@ -7021,7 +7021,7 @@ place,IL,1735515,Holiday Hills village,0,unknown - investigate programs
 place,IL,1735671,Hollowayville village,0,unknown - investigate programs
 place,IL,1735814,Homer village,0,unknown - investigate programs
 place,IL,1735835,Homer Glen village,0,unknown - investigate programs
-place,IL,1735866,Hometown city,0,unknown - investigate programs
+place,IL,1735866,Hometown city,1,reconcile against agency inventory
 place,IL,1735879,Homewood village,0,unknown - investigate programs
 place,IL,1736061,Hoopeston city,0,unknown - investigate programs
 place,IL,1736074,Hooppole village,0,unknown - investigate programs
@@ -7570,7 +7570,7 @@ place,IL,1769914,Sigel town,0,unknown - investigate programs
 place,IL,1769979,Silvis city,0,unknown - investigate programs
 place,IL,1770005,Simpson village,0,unknown - investigate programs
 place,IL,1770031,Sims village,0,unknown - investigate programs
-place,IL,1770122,Skokie village,0,unknown - investigate programs
+place,IL,1770122,Skokie village,3,reconcile against agency inventory
 place,IL,1770161,Sleepy Hollow village,0,unknown - investigate programs
 place,IL,1770213,Smithboro village,0,unknown - investigate programs
 place,IL,1770226,Smithfield village,0,unknown - investigate programs
@@ -8534,7 +8534,7 @@ place,IA,1916590,Corwith city,0,unknown - investigate programs
 place,IA,1916635,Corydon city,0,unknown - investigate programs
 place,IA,1916725,Cotter city,0,unknown - investigate programs
 place,IA,1916815,Coulter city,0,unknown - investigate programs
-place,IA,1916860,Council Bluffs city,0,unknown - investigate programs
+place,IA,1916860,Council Bluffs city,7,reconcile against agency inventory
 place,IA,1916950,Craig city,0,unknown - investigate programs
 place,IA,1917130,Crawfordsville city,0,unknown - investigate programs
 place,IA,1917175,Crescent city,0,unknown - investigate programs
@@ -10695,7 +10695,7 @@ place,MD,2416787,Chevy Chase Village town,0,unknown - investigate programs
 place,MD,2417050,Church Creek town,0,unknown - investigate programs
 place,MD,2417100,Church Hill town,0,unknown - investigate programs
 place,MD,2417600,Clear Spring town,0,unknown - investigate programs
-place,MD,2418750,College Park city,0,unknown - investigate programs
+place,MD,2418750,College Park city,2,reconcile against agency inventory
 place,MD,2418850,Colmar Manor town,0,unknown - investigate programs
 place,MD,2420050,Cottage City town,0,unknown - investigate programs
 place,MD,2420775,Crisfield city,0,unknown - investigate programs
@@ -10713,8 +10713,8 @@ place,MD,2425800,Elkton town,0,unknown - investigate programs
 place,MD,2426200,Emmitsburg town,0,unknown - investigate programs
 place,MD,2427400,Fairmount Heights town,0,unknown - investigate programs
 place,MD,2427900,Federalsburg town,0,unknown - investigate programs
-place,MD,2428725,Forest Heights town,0,unknown - investigate programs
-place,MD,2430325,Frederick city,0,unknown - investigate programs
+place,MD,2428725,Forest Heights town,1,reconcile against agency inventory
+place,MD,2430325,Frederick city,7,reconcile against agency inventory
 place,MD,2430850,Friendsville town,0,unknown - investigate programs
 place,MD,2430900,Frostburg city,0,unknown - investigate programs
 place,MD,2430950,Fruitland city,0,unknown - investigate programs
@@ -10743,7 +10743,7 @@ place,MD,2441500,Indian Head town,0,unknown - investigate programs
 place,MD,2443100,Keedysville town,0,unknown - investigate programs
 place,MD,2443500,Kensington town,0,unknown - investigate programs
 place,MD,2444450,Kitzmiller town,0,unknown - investigate programs
-place,MD,2445400,Landover Hills town,0,unknown - investigate programs
+place,MD,2445400,Landover Hills town,1,reconcile against agency inventory
 place,MD,2445750,La Plata town,0,unknown - investigate programs
 place,MD,2445900,Laurel city,4,reconcile against agency inventory
 place,MD,2446250,Laytonsville town,0,unknown - investigate programs
@@ -10800,7 +10800,7 @@ place,MD,2473075,Snow Hill town,0,unknown - investigate programs
 place,MD,2473350,Somerset town,0,unknown - investigate programs
 place,MD,2475650,Sudlersville town,0,unknown - investigate programs
 place,MD,2476550,Sykesville town,0,unknown - investigate programs
-place,MD,2476650,Takoma Park city,0,unknown - investigate programs
+place,MD,2476650,Takoma Park city,5,reconcile against agency inventory
 place,MD,2476725,Taneytown city,0,unknown - investigate programs
 place,MD,2477200,Templeville town,0,unknown - investigate programs
 place,MD,2477825,Thurmont town,0,unknown - investigate programs
@@ -15203,7 +15203,7 @@ place,NY,3680186,West Hampton Dunes village,0,unknown - investigate programs
 place,NY,3680203,West Haverstraw village,0,unknown - investigate programs
 place,NY,3681292,West Winfield village,0,unknown - investigate programs
 place,NY,3681622,Whitehall village,0,unknown - investigate programs
-place,NY,3681677,White Plains city,0,unknown - investigate programs
+place,NY,3681677,White Plains city,11,reconcile against agency inventory
 place,NY,3681710,Whitesboro village,0,unknown - investigate programs
 place,NY,3681831,Whitney Point village,0,unknown - investigate programs
 place,NY,3682084,Williamsville village,0,unknown - investigate programs
@@ -15216,7 +15216,7 @@ place,NY,3682953,Woodridge village,0,unknown - investigate programs
 place,NY,3682986,Woodsburgh village,0,unknown - investigate programs
 place,NY,3683272,Wurtsboro village,0,unknown - investigate programs
 place,NY,3683371,Wyoming village,0,unknown - investigate programs
-place,NY,3684000,Yonkers city,0,unknown - investigate programs
+place,NY,3684000,Yonkers city,17,reconcile against agency inventory
 place,NY,3684099,Yorkville village,0,unknown - investigate programs
 place,NY,3684143,Youngstown village,0,unknown - investigate programs
 place,NC,3700160,Aberdeen town,0,unknown - investigate programs
@@ -17816,7 +17816,7 @@ place,OR,4157150,Pendleton city,0,unknown - investigate programs
 place,OR,4157450,Philomath city,0,unknown - investigate programs
 place,OR,4157500,Phoenix city,0,unknown - investigate programs
 place,OR,4157650,Pilot Rock city,0,unknown - investigate programs
-place,OR,4159000,Portland city,0,unknown - investigate programs
+place,OR,4159000,Portland city,11,reconcile against agency inventory
 place,OR,4159250,Port Orford city,0,unknown - investigate programs
 place,OR,4159600,Powers city,0,unknown - investigate programs
 place,OR,4159650,Prairie City city,0,unknown - investigate programs
@@ -21436,7 +21436,7 @@ place,VA,5125008,Edinburg town,0,unknown - investigate programs
 place,VA,5125408,Elkton town,0,unknown - investigate programs
 place,VA,5125808,Emporia city,0,unknown - investigate programs
 place,VA,5126416,Exmore town,0,unknown - investigate programs
-place,VA,5126496,Fairfax city,0,unknown - investigate programs
+place,VA,5126496,Fairfax city,4,reconcile against agency inventory
 place,VA,5127200,Falls Church city,0,unknown - investigate programs
 place,VA,5127440,Farmville town,0,unknown - investigate programs
 place,VA,5127824,Fincastle town,0,unknown - investigate programs
@@ -21534,7 +21534,7 @@ place,VA,5165392,Radford city,0,unknown - investigate programs
 place,VA,5166512,Remington town,0,unknown - investigate programs
 place,VA,5166896,Rich Creek town,0,unknown - investigate programs
 place,VA,5166928,Richlands town,0,unknown - investigate programs
-place,VA,5167000,Richmond city,0,unknown - investigate programs
+place,VA,5167000,Richmond city,10,reconcile against agency inventory
 place,VA,5167208,Ridgeway town,0,unknown - investigate programs
 place,VA,5168000,Roanoke city,0,unknown - investigate programs
 place,VA,5168496,Rocky Mount town,0,unknown - investigate programs
@@ -21601,7 +21601,7 @@ place,WA,5303180,Auburn city,0,unknown - investigate programs
 place,WA,5303736,Bainbridge Island city,0,unknown - investigate programs
 place,WA,5304475,Battle Ground city,0,unknown - investigate programs
 place,WA,5304895,Beaux Arts Village town,0,unknown - investigate programs
-place,WA,5305210,Bellevue city,0,unknown - investigate programs
+place,WA,5305210,Bellevue city,3,reconcile against agency inventory
 place,WA,5305280,Bellingham city,0,unknown - investigate programs
 place,WA,5305560,Benton City city,0,unknown - investigate programs
 place,WA,5306085,Bingen city,0,unknown - investigate programs
@@ -21655,7 +21655,7 @@ place,WA,5319035,Duvall city,0,unknown - investigate programs
 place,WA,5320155,East Wenatchee city,0,unknown - investigate programs
 place,WA,5320260,Eatonville town,0,unknown - investigate programs
 place,WA,5320645,Edgewood city,0,unknown - investigate programs
-place,WA,5320750,Edmonds city,0,unknown - investigate programs
+place,WA,5320750,Edmonds city,1,reconcile against agency inventory
 place,WA,5321030,Electric City city,0,unknown - investigate programs
 place,WA,5321240,Ellensburg city,0,unknown - investigate programs
 place,WA,5321450,Elma city,0,unknown - investigate programs
@@ -21664,13 +21664,13 @@ place,WA,5321730,Endicott town,0,unknown - investigate programs
 place,WA,5322010,Entiat city,0,unknown - investigate programs
 place,WA,5322045,Enumclaw city,0,unknown - investigate programs
 place,WA,5322080,Ephrata city,0,unknown - investigate programs
-place,WA,5322640,Everett city,0,unknown - investigate programs
+place,WA,5322640,Everett city,5,reconcile against agency inventory
 place,WA,5322745,Everson city,0,unknown - investigate programs
 place,WA,5322990,Fairfield town,0,unknown - investigate programs
 place,WA,5323340,Farmington town,0,unknown - investigate programs
-place,WA,5323515,Federal Way city,0,unknown - investigate programs
+place,WA,5323515,Federal Way city,3,reconcile against agency inventory
 place,WA,5323620,Ferndale city,0,unknown - investigate programs
-place,WA,5323795,Fife city,0,unknown - investigate programs
+place,WA,5323795,Fife city,5,reconcile against agency inventory
 place,WA,5323970,Fircrest city,0,unknown - investigate programs
 place,WA,5324810,Forks city,0,unknown - investigate programs
 place,WA,5325615,Friday Harbor town,0,unknown - investigate programs
@@ -21699,7 +21699,7 @@ place,WA,5334645,Kalama city,0,unknown - investigate programs
 place,WA,5335065,Kelso city,0,unknown - investigate programs
 place,WA,5335170,Kenmore city,0,unknown - investigate programs
 place,WA,5335275,Kennewick city,0,unknown - investigate programs
-place,WA,5335415,Kent city,0,unknown - investigate programs
+place,WA,5335415,Kent city,1,reconcile against agency inventory
 place,WA,5335485,Kettle Falls city,0,unknown - investigate programs
 place,WA,5335940,Kirkland city,0,unknown - investigate programs
 place,WA,5336045,Kittitas city,0,unknown - investigate programs
@@ -21788,7 +21788,7 @@ place,WA,5357220,Rainier city,0,unknown - investigate programs
 place,WA,5357430,Raymond city,0,unknown - investigate programs
 place,WA,5357465,Reardan town,0,unknown - investigate programs
 place,WA,5357535,Redmond city,0,unknown - investigate programs
-place,WA,5357745,Renton city,0,unknown - investigate programs
+place,WA,5357745,Renton city,4,reconcile against agency inventory
 place,WA,5357850,Republic city,0,unknown - investigate programs
 place,WA,5358235,Richland city,0,unknown - investigate programs
 place,WA,5358410,Ridgefield city,0,unknown - investigate programs

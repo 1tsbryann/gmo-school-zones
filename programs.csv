@@ -1,0 +1,91 @@
+state,agency,evidence,estimated_sites,public_web_leads,source_ids
+AL,Phenix City,mapped,4,0,nat-phenix
+AZ,Chandler,mapped,11,0,city-chandler
+AZ,Mesa,mapped,16,0,us-az
+CA,Culver City,mapped,11,0,gis-culver
+CA,San Francisco,mapped,16,0,nat-sf
+CO,Boulder,mapped,10,0,nat-boulder
+CO,Denver,mapped,1,0,city-denver
+CO,Fort Collins,mapped,4,0,city-fc
+CT,New Haven,mapped,5,0,city-nh
+DC,Washington,mapped,50,0,nat-dc
+DE,Delaware DOT,mapped,59,0,nat-de
+FL,Aventura,mapped,7,0,fl-av fl-state-aventura
+FL,Bal Harbour Village,mapped,2,1,fl-bh fl-state-bal-harbour-village
+FL,Bartow,mapped,4,0,fl-state-bartow
+FL,Belle Isle,mapped,4,0,fl-state-belle-isle
+FL,Boynton Beach,mapped,8,0,fl-bb fl-state-boynton-beach
+FL,Clearwater,mapped,2,0,fl-state-clearwater
+FL,Coral Gables,mapped,6,0,fl-cg fl-state-coral-gables
+FL,Crestview,mapped,2,0,fl-state-crestview
+FL,Davie,mapped,7,0,fl-davie fl-state-davie
+FL,Florida City,mapped,6,0,fl-state-florida-city
+FL,Green Cove Springs,mapped,3,0,fl-state-green-cove-springs
+FL,Gulf Breeze,mapped,3,0,fl-state-gulf-breeze
+FL,Haines City,mapped,6,0,fl-state-haines-city
+FL,Hillsborough County,mapped,5,0,fl-hcso fl-state-hillsborough-county
+FL,Key Biscayne,mapped,1,0,fl-state-key-biscayne
+FL,Kissimmee,mapped,10,0,fl-state-kissimmee
+FL,Lake Hamilton,mapped,1,0,fl-state-lake-hamilton
+FL,Lakeland,mapped,9,0,fl-lake fl-state-lakeland
+FL,Lake Wales,mapped,3,0,fl-lw
+FL,Maitland,source held,0,0,fl-state-maitland
+FL,Medley,mapped,4,0,fl-state-medley
+FL,Miami Beach,mapped,8,1,fl-mb fl-state-miami-beach
+FL,Miami Gardens,mapped,5,0,fl-mg fl-state-miami-gardens
+FL,Miami Springs,mapped,5,0,fl-ms fl-state-miami-springs
+FL,New Port Richey,mapped,4,0,fl-state-new-port-richey
+FL,North Miami Beach,mapped,4,0,fl-nmb fl-state-north-miami-beach
+FL,Ocoee,mapped,6,0,fl-state-ocoee
+FL,Opa-Locka,mapped,3,0,fl-state-opa-locka
+FL,Orange County,mapped,35,0,fl-oc fl-state-orange-county
+FL,Orange Park,mapped,3,0,fl-state-orange-park
+FL,Orlando,mapped,25,0,fl-state-orlando
+FL,Osceola County,mapped,8,0,fl-osc fl-state-osceola-county
+FL,Pensacola,mapped,4,0,fl-state-pensacola
+FL,Pinecrest,mapped,7,1,fl-pc fl-state-pinecrest
+FL,Port Richey,mapped,2,0,fl-state-port-richey
+FL,Sarasota,mapped,13,0,fl-state-sarasota
+FL,South Miami,source held,0,0,fl-state-south-miami
+FL,Sunny Isles Beach,mapped,5,0,fl-sib fl-state-sunny-isles-beach
+FL,Sunrise,mapped,10,0,fl-state-sunrise fl-sun
+FL,Tampa,mapped,22,0,fl-state-tampa fl-tampa
+FL,West Miami,mapped,7,0,fl-state-west-miami
+FL,West Park,source held,0,0,fl-state-west-park
+FL,Winter Park,mapped,6,0,fl-state-winter-park
+HI,Honolulu,mapped,10,0,us-hi
+IA,Council Bluffs,mapped,7,0,gis-bluffs
+IA,Davenport,mapped,5,0,nat-davenport
+IL,Burbank,mapped,3,0,gis-burbank
+IL,Chicago,mapped,155,0,nat-chicago
+IL,Skokie,mapped,3,0,gis-skokie
+LA,New Orleans,mapped,7,0,nat-orleans
+MD,Baltimore,mapped,99,0,nat-baltimore
+MD,Frederick,mapped,7,0,gis-frederick
+MD,Howard County,mapped,17,0,city-howard
+MD,Landover Hills,mapped,1,0,gis-landover
+MD,Laurel,mapped,4,0,nat-laurel
+MD,Prince George's County,mapped,30,0,gis-pg nat-pg
+MD,Rockville,mapped,7,0,nat-rockville
+MD,Takoma Park,mapped,5,0,gis-takoma
+NY,New York City,mapped,443,0,nat-nyc
+NY,White Plains,mapped,11,0,gis-white
+NY,Yonkers,mapped,17,0,gis-yonkers
+OR,Medford,mapped,5,0,nat-medford
+OR,Portland,mapped,11,0,city-portland
+PA,Philadelphia,mapped,25,0,nat-phila
+RI,Providence,source held,0,0,us-ri
+TN,Knoxville,mapped,11,0,us-tn
+VA,Arlington,mapped,4,0,gis-ar
+VA,Chesapeake,mapped,6,0,nat-chesapeake
+VA,Fairfax,mapped,4,0,gis-fairfax
+VA,Richmond,mapped,10,0,city-richmond
+VA,Virginia Beach,mapped,11,0,nat-vb
+WA,Bellevue,mapped,3,0,gis-belle
+WA,Edmonds,mapped,1,0,gis-edmonds
+WA,Everett,mapped,5,0,gis-everett
+WA,Federal Way,mapped,3,0,gis-federal
+WA,Fife,mapped,5,0,gis-fife
+WA,Renton,mapped,5,0,gis-rent
+WA,Seattle,mapped,23,0,nat-seattle
+WA,Tacoma,mapped,7,0,nat-tacoma
