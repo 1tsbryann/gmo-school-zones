@@ -1,0 +1,216 @@
+[
+  {
+    "bounds": [
+      45.432,
+      -122.84,
+      45.658,
+      -122.466
+    ],
+    "county": "41051",
+    "id": "city-portland",
+    "interval": 7,
+    "jurisdiction": "Portland",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "headers": [
+        "Location",
+        "Direction of travel",
+        "Status"
+      ],
+      "minimum": 13,
+      "required": "Intersection safety cameras issue citations for speeding and red light running.",
+      "separator": "(?: at | and )",
+      "start": "Intersection safety cameras",
+      "statuses": {
+        "Construction": "planned",
+        "Design": "planned",
+        "Enforcing": "confirmed",
+        "Offline": "inactive",
+        "Removed": "removed",
+        "Warning": "pending"
+      },
+      "stop": "What are speed and intersection safety cameras",
+      "updated": "Updated ([A-Za-z]+ [0-9]{1,2}, 20[0-9]{2})"
+    },
+    "place": "4159000",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "OR",
+    "unit": "listed approaches",
+    "url": "https://www.portland.gov/transportation/vision-zero/safety-cameras"
+  },
+  {
+    "bounds": [
+      39.61,
+      -105.11,
+      39.92,
+      -104.61
+    ],
+    "county": "08031",
+    "id": "city-denver",
+    "interval": 7,
+    "jurisdiction": "Denver",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "count": "Currently, there are ([a-z0-9]+) intersections in the City set-up with Photo Red Light equipment",
+      "minimum": 3,
+      "required": "Photo Red Light equipment that monitor traffic 24/7 and capture incidents",
+      "separator": " & ",
+      "start": "Photo Red Lights",
+      "stop": "More Information",
+      "tail": true
+    },
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "CO",
+    "unit": "listed approaches",
+    "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Police-Department/Traffic-Enforcement-and-Safety/Photo-Radar-Enforcement"
+  },
+  {
+    "bounds": [
+      39.115,
+      -77.195,
+      39.356,
+      -76.68
+    ],
+    "county": "24027",
+    "id": "city-howard",
+    "interval": 7,
+    "jurisdiction": "Howard County",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "count": "Red light cameras are at ([0-9]+) intersections in the county",
+      "minimum": 17,
+      "publishedAsOf": "October 2025",
+      "required": "Red light cameras are at",
+      "separator": " & ",
+      "start": "Where are red light cameras located in Howard County?",
+      "stop": "NOTE: Locations subject to change"
+    },
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "MD",
+    "unit": "listed intersections",
+    "url": "https://www.howardcountymd.gov/police/red-light-camera-program"
+  },
+  {
+    "bounds": [
+      37.445,
+      -77.609,
+      37.626,
+      -77.38
+    ],
+    "county": "51760",
+    "id": "city-richmond",
+    "interval": 7,
+    "jurisdiction": "Richmond",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "count": "with ([0-9]+) safety cameras installed and operational",
+      "effective": "2026-09-27",
+      "minimum": 10,
+      "pinned": "e5465559b5d558c0a7fbcfce2b482729bc385e416035c70c6c29b5c518f22f68",
+      "required": "The City of Richmond has completed installation of its pilot Safety Camera Program",
+      "separator": " & ",
+      "start": "safety cameras installed and operational or entering the warning period:",
+      "staticUntil": "2027-02-26",
+      "stop": "Drivers are encouraged to:"
+    },
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "VA",
+    "unit": "listed intersections",
+    "url": "https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program"
+  },
+  {
+    "bounds": [
+      33.195,
+      -111.975,
+      33.358,
+      -111.754
+    ],
+    "county": "04013",
+    "id": "city-chandler",
+    "interval": 7,
+    "jurisdiction": "Chandler",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "count": "Currently, there are ([0-9]+) intersections in Chandler equipped",
+      "lists": 2,
+      "minimum": 10,
+      "required": "These cameras monitor both red light and speed violations.",
+      "separator": " and ",
+      "start": "The intersections are:",
+      "stop": "The red light and speed on green cameras"
+    },
+    "place": "0412000",
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "AZ",
+    "unit": "listed intersections",
+    "url": "https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement"
+  },
+  {
+    "bounds": [
+      40.469,
+      -105.159,
+      40.658,
+      -104.99
+    ],
+    "county": "08069",
+    "id": "city-fc",
+    "interval": 7,
+    "jurisdiction": "Fort Collins",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "count": "detect red-light violations at ([a-z0-9]+) intersections in the city",
+      "minimum": 5,
+      "required": "automated camera systems to detect red-light violations",
+      "separator": " and ",
+      "start": "intersections in the city:",
+      "stop": "A warning sign is clearly posted"
+    },
+    "place": "0827425",
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "CO",
+    "unit": "listed intersections",
+    "url": "https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement"
+  },
+  {
+    "bounds": [
+      41.241,
+      -72.987,
+      41.368,
+      -72.84
+    ],
+    "context": "https://www.newhavenct.gov/home/showpublisheddocument/26794/638986460442870000",
+    "county": "09170",
+    "id": "city-nh",
+    "interval": 7,
+    "jurisdiction": "New Haven",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "effective": "2026-10-16",
+      "minimum": 6,
+      "pinned": "b70f818e9454fca736a9f5052eb8ce1da59b8a6f74cb14e0af94175e19e00815",
+      "required": "Speed and Red Light Cameras Are Live Citywide!",
+      "separator": " and ",
+      "start": "Red Light Enforcement",
+      "staticUntil": "2027-03-30",
+      "stop": "Speed Enforcement"
+    },
+    "place": "0952000",
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "CT",
+    "unit": "listed intersections",
+    "url": "https://saferoutesforall.org/speed-red-light-cameras/"
+  }
+]

@@ -1,0 +1,308 @@
+{
+  "records": [
+    {
+      "edges": [
+        [
+          610887495,
+          610887496
+        ],
+        [
+          610887502,
+          632942016
+        ]
+      ],
+      "expires": "2027-02-26",
+      "heading": null,
+      "id": "city-richmond:0a6666f4ca26740dbfcd7361",
+      "label": "Chamberlayne Avenue & Laburnum Avenue",
+      "lat": 37.584616,
+      "lon": -77.447233,
+      "node": 405968182,
+      "precision": "intersection",
+      "roads": [
+        "CHAMBERLAYNE AVE",
+        "W LABURNUM AVE"
+      ],
+      "source": "city-richmond",
+      "spreadMeters": 18.8,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          610890426,
+          610890427
+        ],
+        [
+          632941902,
+          639928595
+        ]
+      ],
+      "expires": "2027-02-26",
+      "heading": null,
+      "id": "city-richmond:109399ae88148ea7e591cd7f",
+      "label": "Chamberlayne Avenue & Brookland Park Boulevard",
+      "lat": 37.572226,
+      "lon": -77.445073,
+      "node": 405969569,
+      "precision": "intersection",
+      "roads": [
+        "CHAMBERLAYNE AVE",
+        "W BROOKLAND PARK BLVD"
+      ],
+      "source": "city-richmond",
+      "spreadMeters": 22.3,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          201548306
+        ],
+        [
+          201548266,
+          610890954
+        ]
+      ],
+      "expires": "2027-02-26",
+      "heading": null,
+      "id": "city-richmond:3f03758afe7e6c25a8eab070",
+      "label": "Fairfield Avenue & Mechanicsville Turnpike",
+      "lat": 37.54903,
+      "lon": -77.414385,
+      "node": 41833460,
+      "precision": "intersection",
+      "roads": [
+        "FAIRFIELD AVE",
+        "MECHANICSVILLE TPKE"
+      ],
+      "source": "city-richmond",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          201541287
+        ],
+        [
+          201542975,
+          201542977
+        ]
+      ],
+      "expires": "2027-02-26",
+      "heading": null,
+      "id": "city-richmond:6e7df922e30174c94b7c768c",
+      "label": "25th Street & Main Street",
+      "lat": 37.529036,
+      "lon": -77.421285,
+      "node": 41833608,
+      "precision": "intersection",
+      "roads": [
+        "N 25 ST",
+        "E MAIN ST"
+      ],
+      "source": "city-richmond",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          632941918,
+          637657252
+        ],
+        [
+          610889906,
+          610889907
+        ]
+      ],
+      "expires": "2027-02-26",
+      "heading": null,
+      "id": "city-richmond:8f97ed719761d17dd82eb115",
+      "label": "Hull Street Road & East Belt Boulevard",
+      "lat": 37.502139,
+      "lon": -77.47372,
+      "node": 405969335,
+      "precision": "intersection",
+      "roads": [
+        "HULL ST RD",
+        "E BELT BLVD"
+      ],
+      "source": "city-richmond",
+      "spreadMeters": 16.4,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          610889841,
+          632941920
+        ],
+        [
+          610889839,
+          632941921
+        ]
+      ],
+      "expires": "2027-02-26",
+      "heading": null,
+      "id": "city-richmond:a11f4d923f01861fe22d1253",
+      "label": "Hull Street & Warwick Road",
+      "lat": 37.492815,
+      "lon": -77.488286,
+      "node": 405969303,
+      "precision": "intersection",
+      "roads": [
+        "HULL ST RD",
+        "WARWICK RD"
+      ],
+      "source": "city-richmond",
+      "spreadMeters": 26.9,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          201542694,
+          201598248
+        ],
+        [
+          610884351,
+          654947767
+        ]
+      ],
+      "expires": "2027-02-26",
+      "heading": null,
+      "id": "city-richmond:b604c4d1454132e1282fb48f",
+      "label": "Commerce Road & Maury Street",
+      "lat": 37.519585,
+      "lon": -77.4376,
+      "node": 41834112,
+      "precision": "intersection",
+      "roads": [
+        "COMMERCE RD",
+        "MAURY ST"
+      ],
+      "source": "city-richmond",
+      "spreadMeters": 13.2,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          201536595,
+          201536759
+        ],
+        [
+          610887477
+        ]
+      ],
+      "expires": "2027-02-26",
+      "heading": null,
+      "id": "city-richmond:c286dea8086eaf28714fa1f9",
+      "label": "Midlothian Turnpike & German School Road",
+      "lat": 37.505205,
+      "lon": -77.504596,
+      "node": 41830735,
+      "precision": "intersection",
+      "roads": [
+        "MIDLOTHIAN TPKE",
+        "E GERMAN SCHOOL RD"
+      ],
+      "source": "city-richmond",
+      "spreadMeters": 21.1,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          201541813,
+          610885198
+        ],
+        [
+          201541812
+        ]
+      ],
+      "expires": "2027-02-26",
+      "heading": null,
+      "id": "city-richmond:de3652ee4f4dbe3471241932",
+      "label": "Hull Street & Cowardin Avenue",
+      "lat": 37.518129,
+      "lon": -77.448531,
+      "node": 41833993,
+      "precision": "intersection",
+      "roads": [
+        "HULL ST",
+        "COWARDIN AVE"
+      ],
+      "source": "city-richmond",
+      "spreadMeters": 17.1,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          632941908,
+          632941922
+        ],
+        [
+          610889758,
+          610889759
+        ]
+      ],
+      "expires": "2027-02-26",
+      "heading": null,
+      "id": "city-richmond:e8840a17521b279c003f6a7f",
+      "label": "Belvidere Street & Cary Street",
+      "lat": 37.544456,
+      "lon": -77.449098,
+      "node": 405969265,
+      "precision": "intersection",
+      "roads": [
+        "S BELVIDERE ST",
+        "W CARY ST"
+      ],
+      "source": "city-richmond",
+      "spreadMeters": 16.7,
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "bounds": [
+        37.445,
+        -77.609,
+        37.626,
+        -77.38
+      ],
+      "county": "51760",
+      "date": "2026-12-30",
+      "geometrySources": {
+        "EDGES": {
+          "sha256": "3d0d30d4839392a5d50becb3d361129008f77067b281e3d9ca39bad85130fdc1",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_51760_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "612417fbd3cf9d1aae85cfed84a0af7ff8c446ab4b525f0687464d62ad13424d",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_51760_featnames.zip"
+        }
+      },
+      "id": "city-richmond",
+      "interval": 7,
+      "jurisdiction": "Richmond",
+      "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+      "policyDigest": "5b849ddb23f050e11d2953e93cdc858a88af2369e16d7511d4bac9d7241bb17e",
+      "receipt": "e5465559b5d558c0a7fbcfce2b482729bc385e416035c70c6c29b5c518f22f68",
+      "reported": 10,
+      "reviewThrough": "2027-03-30",
+      "roadEdition": 2026,
+      "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+      "state": "VA",
+      "statusCounts": {
+        "confirmed": 10
+      },
+      "unit": "listed intersections",
+      "url": "https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program"
+    }
+  ]
+}

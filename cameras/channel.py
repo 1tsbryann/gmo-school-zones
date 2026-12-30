@@ -4,18 +4,19 @@ import argparse
 import csv
 import gzip
 import io
-from collections import Counter
-import datetime as dt
 import json
 import os
-from pathlib import Path
 import tempfile
 import time
-from redline import ROOT, STATES, date, day, encode, inspect, publish, require
+from collections import Counter
+from pathlib import Path
+
+import review
+from redline import ROOT, STATES, encode, inspect, publish, require
 
 
 def summary(data, sites):
-    report = {k: data[k] for k in ("revision", "issued", "checks", "discovery")}
+    report = {k: data[k] for k in ("revision", "issued", "checks")}
     report["states"] = {code: dict(sites=0, directions=0, rows=0) for code in sorted(STATES)}
     report["sources"] = []
     report["status"] = dict(Counter(row["status"] for row in data["links"]))
@@ -23,8 +24,8 @@ def summary(data, sites):
     report["sites"] = len(sites)
     report["directions"] = sum(len(s["directions"]) for s in sites)
     report["geometry"] = sum(
-        bool(r.get("approach")) and l["status"] == "confirmed"
-        for r, l in zip(sorted(data["records"], key=lambda r: (r["source"], r["id"])), data["links"])
+        bool(r.get("approach")) and link["status"] == "confirmed"
+        for r, link in zip(sorted(data["records"], key=lambda r: (r["source"], r["id"])), data["links"])
     )
     for site in sites:
         state = report["states"][site["state"]]
@@ -47,6 +48,7 @@ def summary(data, sites):
 def jurisdictions(folder, doc, sites):
     # Geographic presence is independent of which agency operates or owns a road.
     lookup = json.loads((ROOT / "junction-geography.json").read_text())
+    lookup.update(doc.get("newMapping", {}))
     hits = Counter()
     missing = 0
     for site in sites:
@@ -88,6 +90,7 @@ def stage(candidate, folder, previous):
     require(
         set(payload) == {"sources", "records", "discovery", "checks"}, "unexpected candidate fields"
     )
+    old = None
     if previous:
         old = inspect(previous)[2]
         require(
@@ -99,7 +102,11 @@ def stage(candidate, folder, previous):
         key.write_text(os.environ.pop("GMO_REDLINE_SIGNER"))
         data, sites = publish(payload, folder, previous, key, now, today)
     doc = summary(data, sites)
+    doc["newMapping"] = data["discovery"].get("geography", {}).get("points", {})
     jurisdictions(folder, doc, sites)
+    del doc["newMapping"]
+    doc["discovery"] = review.write(folder, data, doc)
+    doc["comparison"] = review.change(data, old)
     (folder / "coverage.json").write_bytes(encode(doc))
     print(doc["revision"], doc["sites"], doc["directions"], doc["status"])
 

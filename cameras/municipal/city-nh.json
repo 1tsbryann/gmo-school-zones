@@ -1,0 +1,192 @@
+{
+  "records": [
+    {
+      "edges": [
+        [
+          3701141,
+          3701264
+        ],
+        [
+          3701126,
+          3701265
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-nh:16453a7d0c35317ab8cab996",
+      "label": "College Street & George Street",
+      "lat": 41.305033,
+      "lon": -72.930336,
+      "node": 65970081,
+      "precision": "intersection",
+      "roads": [
+        "COLLEGE ST",
+        "GEORGE ST"
+      ],
+      "source": "city-nh",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          3703900,
+          3703903
+        ],
+        [
+          3703897,
+          3703901
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-nh:55cf8dd5e4d00c83be9389cc",
+      "label": "Quinnipiac Avenue & East Grand Avenue",
+      "lat": 41.308242,
+      "lon": -72.886242,
+      "node": 65971860,
+      "precision": "intersection",
+      "roads": [
+        "QUINNIPIAC AVE",
+        "E GRAND AVE"
+      ],
+      "source": "city-nh",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "heading": null,
+      "id": "city-nh:9d01d0638518c36e79fcf3d8",
+      "label": "MLK Jr. Boulevard & Church Street",
+      "reason": "no shared eligible road node in jurisdiction",
+      "source": "city-nh",
+      "status": "candidate"
+    },
+    {
+      "edges": [
+        [
+          3699823,
+          3699825
+        ],
+        [
+          3699822,
+          3699826
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-nh:bc8c97e642716a7c929b9188",
+      "label": "Prospect Street & Highland Street",
+      "lat": 41.32852,
+      "lon": -72.92198,
+      "node": 65969275,
+      "precision": "intersection",
+      "roads": [
+        "PROSPECT ST",
+        "HIGHLAND ST"
+      ],
+      "source": "city-nh",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          3700046,
+          651698808
+        ],
+        [
+          3700001,
+          3701435
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-nh:efee8397b253faac84ada9ca",
+      "label": "Orange Street & Edwards Street",
+      "lat": 41.318187,
+      "lon": -72.914668,
+      "node": 65969388,
+      "precision": "intersection",
+      "roads": [
+        "ORANGE ST",
+        "EDWARDS ST"
+      ],
+      "source": "city-nh",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          3700544,
+          3744520
+        ],
+        [
+          3700432,
+          637214748
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-nh:f4799a6b998d8b401fa52875",
+      "label": "Park Street & South Frontage Road",
+      "lat": 41.305611,
+      "lon": -72.935963,
+      "node": 65969641,
+      "precision": "intersection",
+      "roads": [
+        "PARK ST",
+        "S FRONTAGE RD"
+      ],
+      "source": "city-nh",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "bounds": [
+        41.241,
+        -72.987,
+        41.368,
+        -72.84
+      ],
+      "context": "https://www.newhavenct.gov/home/showpublisheddocument/26794/638986460442870000",
+      "county": "09170",
+      "date": "2026-12-30",
+      "geometrySources": {
+        "EDGES": {
+          "sha256": "5cfd61dc5aaaaa5a792184ffa6b98fbebfba068a4c26d095068ffd45f694eb53",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_09170_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "6ee69964a0420440246a31fdeba5df8c036dbecbf185dcb713cb54965d87b447",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_09170_featnames.zip"
+        },
+        "PLACE": {
+          "sha256": "83308c4da971082ea3a90a1abd73c1bd682024c4d908668dac97785ea7a90265",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_09_place.zip"
+        }
+      },
+      "id": "city-nh",
+      "interval": 7,
+      "jurisdiction": "New Haven",
+      "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+      "place": "0952000",
+      "policyDigest": "340efa275bff37235bbed8373f6060b4d73c6ff88d1c1338416642e442d308a0",
+      "receipt": "b70f818e9454fca736a9f5052eb8ce1da59b8a6f74cb14e0af94175e19e00815",
+      "reported": 6,
+      "reviewThrough": "2027-03-30",
+      "roadEdition": 2026,
+      "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+      "state": "CT",
+      "statusCounts": {
+        "candidate": 1,
+        "confirmed": 5
+      },
+      "unit": "listed intersections",
+      "url": "https://saferoutesforall.org/speed-red-light-cameras/"
+    }
+  ]
+}

@@ -24,19 +24,49 @@ function render(doc) {
     const option = add(el('area'),'option',key + ' · ' + count(doc.states[key].sites) + ' sites')
     option.value = key
   }
+  const series = doc.comparison
+  if (series?.previous) {
+    const old = series.previous.locations
+    const net = doc.sites - old
+    el('comparison').hidden = false
+    el('delta').textContent = count(old) + ' → ' + count(doc.sites) + ' estimated intersections (' +
+      (net > 0 ? '+' : '') + count(net) + '). Source records added: ' + count(series.added) + ' · Removed or expired: ' + count(series.dropped) + '.'
+    el('accounting').textContent = (old !== series.previousPublished
+      ? 'The earlier dashboard showed ' + count(series.previousPublished) + '. Both totals above use the same updated grouping. ' : '') +
+      'Approach addresses at one intersection can be grouped using agency data. The earlier proximity and street-name method would show ' + count(series.withoutAddressJoin) + ' locations in this edition.'
+  }
+  const d = doc.discovery
+  if (d?.governmentPool) {
+    el('research').hidden = false
+    el('progress').textContent = count(d.arcgis) + ' ArcGIS items and ' + count(d.socrata) +
+      ' Socrata entries screened. ' + count(d.reviewLinks) + ' links in the research queue, including ' +
+      count(d.agencyLinks) + ' from government sites. These may include unrelated or non-US sources. They do not trigger warnings.'
+    el('research-health').textContent = count(d.governmentExamined) + ' of ' + count(d.governmentPool) +
+      ' eligible .gov domains attempted, including ' + count(d.governmentFailed) + ' unavailable or deferred. ' +
+      count(d.governmentAttempts) + ' attempted in this run. ' + count(d.expiring) + ' sources have records expiring within 14 days.' + (d.errors.length ? ' Checks held: ' + d.errors.join(', ') + '.' : '')
+  }
   const key = new URL(location.href).searchParams.get('area')
   if (states.includes(key)) el('area').value = key
+  const national = el('delta').textContent
   const renderTable = () => {
     const area = el('area').value
     const query = el('filter').value.toLowerCase().trim()
     const rows = el('rows')
     rows.replaceChildren()
+    if (area && series?.previous) {
+      const prior = series.previous.states[area] || 0
+      el('delta').textContent = national + '  ' + area + '  ·  ' + count(prior) + ' → ' + count(doc.states[area].sites) + ' estimated intersections, using the same grouping for both editions.'
+    } else if (series?.previous) {
+      el('delta').textContent = national
+    }
     const selected = doc.sources.filter(s => (!area || s.state === area) && (s.jurisdiction + ' ' + (s.county || '')).toLowerCase().includes(query))
     for (const s of selected.sort((a,b) => (a.state+a.jurisdiction).localeCompare(b.state+b.jurisdiction))) {
       const row = add(rows,'tr')
       const link = add(add(row,'td'),'a',s.state+' · '+s.jurisdiction)
       if (s.url.startsWith('https://')) link.href = s.url
-      add(row,'td',s.date)
+      const dates = add(row,'td',s.date)
+      if (s.monitoring) add(dates,'small',s.monitoring)
+      if (s.nextExpiry) add(dates,'small','First expiry ' + s.nextExpiry)
       add(row,'td',(s.reported ?? 'Unknown')+' '+s.unit+(s.reportedCameras !== undefined ? ' · '+s.reportedCameras+' cameras' : '')+(s.asOf ? ' as of '+s.asOf : ''))
       add(row,'td',count(s.sites))
       add(row,'td',count(s.directions))

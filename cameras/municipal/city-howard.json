@@ -1,0 +1,528 @@
+{
+  "records": [
+    {
+      "edges": [
+        [
+          158967822,
+          158967823
+        ],
+        [
+          158967820,
+          158967821
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:010e272c0151dcdb56179cce",
+      "label": "Little Patuxent Parkway & Columbia Road",
+      "lat": 39.22589,
+      "lon": -76.855346,
+      "node": 56930301,
+      "precision": "intersection",
+      "roads": [
+        "LITTLE PATUXENT PKWY",
+        "COLUMBIA RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 25.5,
+      "status": "confirmed"
+    },
+    {
+      "heading": null,
+      "id": "city-howard:1a9ab4ae90ddaf47556b9e6e",
+      "label": "Little Patuxent Parkway & Governor Warfield Parkway",
+      "reason": "separated crossing nodes",
+      "source": "city-howard",
+      "status": "candidate"
+    },
+    {
+      "edges": [
+        [
+          158926686,
+          158960097
+        ],
+        [
+          158926683,
+          158940334
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:2b3beee69f8178c9da7dc440",
+      "label": "All Saints Road & North Laurel Road",
+      "lat": 39.121571,
+      "lon": -76.847385,
+      "node": 56909717,
+      "precision": "intersection",
+      "roads": [
+        "ALL SAINTS RD",
+        "N LAUREL RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "heading": null,
+      "id": "city-howard:387415b999a3482278c5b8a5",
+      "label": "Broken Land Parkway & Cradlerock Way North",
+      "reason": "no shared eligible road node in jurisdiction",
+      "source": "city-howard",
+      "status": "candidate"
+    },
+    {
+      "edges": [
+        [
+          158922958,
+          158961029
+        ],
+        [
+          158945786,
+          158947700
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:47b1049ec4fc6a7505fc4d8f",
+      "label": "Governor Warfield Parkway & Windstream Drive",
+      "lat": 39.220348,
+      "lon": -76.861279,
+      "node": 56906549,
+      "precision": "intersection",
+      "roads": [
+        "GOVERNOR WARFIELD PKWY",
+        "WINDSTREAM DR"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 18.3,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158947638,
+          158947641
+        ],
+        [
+          158947636,
+          158947637
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:4872a49dc0d56bd11a64f717",
+      "label": "Cedar Lane & Hickory Ridge Road",
+      "lat": 39.210947,
+      "lon": -76.886536,
+      "node": 56916169,
+      "precision": "intersection",
+      "roads": [
+        "CEDAR LN",
+        "HICKORY RIDGE RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 9.8,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158961038,
+          158968522
+        ],
+        [
+          158967829,
+          655651356
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:539757c6995b90078d8442ac",
+      "label": "Little Patuxent Parkway & Broken Land Parkway",
+      "lat": 39.21162,
+      "lon": -76.866806,
+      "node": 56926916,
+      "precision": "intersection",
+      "roads": [
+        "LITTLE PATUXENT PKWY",
+        "BROKENLAND PKWY"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 26.9,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158947332,
+          158963084
+        ],
+        [
+          158963082
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:5c1f20e22b1ae4221e1dc6ea",
+      "label": "Broken Land Parkway & Snowden River Parkway",
+      "lat": 39.17788,
+      "lon": -76.847982,
+      "node": 56909199,
+      "precision": "intersection",
+      "roads": [
+        "BROKENLAND PKWY",
+        "SNOWDEN RIVER PKWY"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 12.6,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158926369,
+          158926380
+        ],
+        [
+          158926368
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:6634c9b46b2d051789fde95c",
+      "label": "Dobbin Road & Dobbin Center Way",
+      "lat": 39.197111,
+      "lon": -76.820543,
+      "node": 56909466,
+      "precision": "intersection",
+      "roads": [
+        "DOBBIN RD",
+        "DOBBIN CENTER WAY"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "heading": null,
+      "id": "city-howard:755e1b65c4c2972f8cb6c5e6",
+      "label": "Baltimore National Pike & North Ridge Road",
+      "reason": "no directionally consistent compact junction",
+      "source": "city-howard",
+      "status": "candidate"
+    },
+    {
+      "edges": [
+        [
+          158959117,
+          158967559
+        ],
+        [
+          158945957,
+          158966045
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:78acbdddf7dc2113bf45b3bd",
+      "label": "Baltimore National Pike & St. Johns Lane",
+      "lat": 39.277058,
+      "lon": -76.825719,
+      "node": 56906827,
+      "precision": "intersection",
+      "roads": [
+        "BALTIMORE NATIONAL PIKE",
+        "ST JOHNS LN"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 21.4,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158947687,
+          158969786
+        ],
+        [
+          654142008,
+          657980782
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:836cd0b704846a1a7ca4bbad",
+      "label": "Broken Land Parkway & Hickory Ridge Road",
+      "lat": 39.206805,
+      "lon": -76.866564,
+      "node": 56916193,
+      "precision": "intersection",
+      "roads": [
+        "BROKENLAND PKWY",
+        "HICKORY RIDGE RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 23.8,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158926088,
+          158964235
+        ],
+        [
+          158947036
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:987b05932bb504653d026a50",
+      "label": "Snowden River Parkway & Berger Road",
+      "lat": 39.175644,
+      "lon": -76.839972,
+      "node": 56909234,
+      "precision": "intersection",
+      "roads": [
+        "SNOWDEN RIVER PKWY",
+        "BERGER RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 12.7,
+      "status": "confirmed"
+    },
+    {
+      "heading": null,
+      "id": "city-howard:9d9d7d357127da98f2d28d2f",
+      "label": "Washington Boulevard & Corridor Road",
+      "reason": "separated crossing nodes",
+      "source": "city-howard",
+      "status": "candidate"
+    },
+    {
+      "edges": [
+        [
+          158948609,
+          657995407
+        ],
+        [
+          158947253
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:a050532acaa4d613c100dd0b",
+      "label": "Snowden River Parkway & Dried Earth Boulevard",
+      "lat": 39.195892,
+      "lon": -76.809051,
+      "node": 56912767,
+      "precision": "intersection",
+      "roads": [
+        "SNOWDEN RIVER PKWY",
+        "DRIED EARTH BLVD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 21.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158961077,
+          655654160
+        ],
+        [
+          158947682
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:b263c7aa75b6f2f25c7c4106",
+      "label": "Cedar Lane & Freetown Road",
+      "lat": 39.196566,
+      "lon": -76.885079,
+      "node": 56907884,
+      "precision": "intersection",
+      "roads": [
+        "CEDAR LN",
+        "FREETOWN RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 8.8,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158971915,
+          635560474
+        ],
+        [
+          158947070
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:b536a11eff57fc1d77b39503",
+      "label": "Snowden River Parkway & McGaw Road",
+      "lat": 39.185944,
+      "lon": -76.817734,
+      "node": 56909509,
+      "precision": "intersection",
+      "roads": [
+        "SNOWDEN RIVER PKWY",
+        "MCGAW RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158961118,
+          158971522
+        ],
+        [
+          158947793,
+          158960941
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:e6eb6db7634dc9980add9249",
+      "label": "Broken Land Parkway & Stevens Forest Road",
+      "lat": 39.197523,
+      "lon": -76.851647,
+      "node": 56908160,
+      "precision": "intersection",
+      "roads": [
+        "BROKENLAND PKWY",
+        "STEVENS FOREST RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 29.6,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158924628,
+          158961018
+        ],
+        [
+          158961015
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:e6ec60de771a89af8f31fd7c",
+      "label": "Little Patuxent Parkway & Banneker Road",
+      "lat": 39.213559,
+      "lon": -76.870143,
+      "node": 56907953,
+      "precision": "intersection",
+      "roads": [
+        "LITTLE PATUXENT PKWY",
+        "BANNEKER RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158964606,
+          158971027
+        ],
+        [
+          158964604,
+          158964605
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:e7f6972ca00162452ca76f5e",
+      "label": "Snowden River Parkway & Oakland Mills Road",
+      "lat": 39.17896,
+      "lon": -76.828033,
+      "node": 56929229,
+      "precision": "intersection",
+      "roads": [
+        "SNOWDEN RIVER PKWY",
+        "OAKLAND MILLS RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 16.8,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          158931457,
+          158962168
+        ],
+        [
+          158949707,
+          619672066
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-howard:f6384fc18965767d153c1c34",
+      "label": "Columbia Road & Old Annapolis Road",
+      "lat": 39.24324,
+      "lon": -76.844286,
+      "node": 56907086,
+      "precision": "intersection",
+      "roads": [
+        "COLUMBIA RD",
+        "OLD ANNAPOLIS RD"
+      ],
+      "source": "city-howard",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "asOf": "October 2025",
+      "bounds": [
+        39.115,
+        -77.195,
+        39.356,
+        -76.68
+      ],
+      "county": "24027",
+      "date": "2026-12-30",
+      "geometrySources": {
+        "EDGES": {
+          "sha256": "bbb70e0e5f9250581c0b107a70f49e8e094fa43de96c1871d0c3676e08a055e9",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_24027_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "353a7f3d2323edca0fa761169062063681fa204cb8b1198678f42e31386909f0",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_24027_featnames.zip"
+        }
+      },
+      "id": "city-howard",
+      "interval": 7,
+      "jurisdiction": "Howard County",
+      "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+      "policyDigest": "4282dbf6c30445d488edfc52c1c764f3ac2858813e888833e2ebb4dbf2881d89",
+      "receipt": "5db14596733787baa352c64b861d7979ecd63b59df7de48c13ef8b7d69269caa",
+      "reported": 21,
+      "reviewThrough": "2027-03-30",
+      "roadEdition": 2026,
+      "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+      "state": "MD",
+      "statusCounts": {
+        "candidate": 4,
+        "confirmed": 17
+      },
+      "unit": "listed intersections",
+      "url": "https://www.howardcountymd.gov/police/red-light-camera-program"
+    }
+  ]
+}

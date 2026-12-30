@@ -1,8 +1,13 @@
 name: Red-light camera data
 on:
   workflow_dispatch:
+    inputs:
+      dashboard:
+        type: boolean
+        description: Refresh the camera page using the last successful public site
+        default: false
   schedule:
-    - cron: '17 7 * * 4'
+    - cron: '17 7 * * *'
 
 permissions:
   contents: read
@@ -19,16 +24,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Install pinned GIS reader and check PDF text support on the collection runner only
+        run: |
+          set -euo pipefail
+          python3.12 -m venv build/readers
+          build/readers/bin/python -m pip install --no-deps --only-binary=:all: --require-hashes -r cameras/requirements.txt
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
       - name: Test, restore last signed snapshots, and check due publishers
         run: |
           set -euo pipefail
-          python3.12 -m unittest discover -s cameras/tests -v
-          python3.12 -m unittest discover -s cameras/florida -v
-          python3.12 -m unittest discover -s cameras/national -v
+          for suite in tests florida national municipal layers; do
+            build/readers/bin/python -m unittest discover -s "cameras/$suite" -v
+          done
           bash cameras/restore.sh
           prior=()
           if test -d build/previous; then prior+=(--prior build/previous); fi
-          python3.12 cameras/harvest.py --out build/candidate.json "${prior[@]}"
+          build/readers/bin/python cameras/harvest.py --out build/candidate.json "${prior[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: camera-candidate
@@ -95,3 +109,59 @@ jobs:
             cmp "$path" "build/roundtrip/$f"
           done
           python3.12 cameras/channel.py build/roundtrip
+
+
+  # One-time site updates are optional. The normal site workflow includes these static files.
+  camera-page:
+    needs: publish
+    if: github.event_name == 'workflow_dispatch' && inputs.dashboard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    concurrency:
+      group: school-roads-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Reuse the verified dashboard without collecting or changing school data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(gh run list --workflow database.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$run"
+          gh run download "$run" --name github-pages --dir build/published
+          mkdir -p build/dashboard
+          python3.12 - <<'PY'
+          import pathlib, tarfile, shutil
+          target=pathlib.Path('build/dashboard')
+          with tarfile.open('build/published/artifact.tar') as src:
+              src.extractall(target, filter='data')
+          assert (target/'report.json').is_file() and (target/'index.html').is_file()
+          for ext in ('css','js','html'):
+              f=pathlib.Path('public/cameras.'+ext)
+              shutil.copyfile(f,target/f.name)
+          PY
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: build/dashboard
+          retention-days: 1
+  deploy-camera-page:
+    needs: camera-page
+    if: needs.camera-page.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - id: site
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

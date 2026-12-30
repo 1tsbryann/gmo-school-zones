@@ -1,0 +1,172 @@
+{
+  "records": [
+    {
+      "edges": [
+        [
+          609020841,
+          652262278
+        ],
+        [
+          609022940,
+          646588030
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-fc:1aa70c1d1062aa378eb64893",
+      "label": "S. Shields St. & W. Prospect Rd.",
+      "lat": 40.567242,
+      "lon": -105.096021,
+      "node": 84780851,
+      "precision": "intersection",
+      "roads": [
+        "S SHIELDS ST",
+        "W PROSPECT RD"
+      ],
+      "source": "city-fc",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "heading": null,
+      "id": "city-fc:3951b898a5131568f8654394",
+      "label": "S. Timberline Rd. & E. Harmony Rd.",
+      "reason": "no shared eligible road node in jurisdiction",
+      "source": "city-fc",
+      "status": "candidate"
+    },
+    {
+      "edges": [
+        [
+          188493667,
+          188493670
+        ],
+        [
+          188493669,
+          636176865
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-fc:4a3ae62f53be6f91ac1c9efc",
+      "label": "S. Shields St. & W. Harmony Rd.",
+      "lat": 40.523602,
+      "lon": -105.096138,
+      "node": 84782754,
+      "precision": "intersection",
+      "roads": [
+        "S SHIELDS ST",
+        "W HARMONY RD"
+      ],
+      "source": "city-fc",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          188547978,
+          188620123
+        ],
+        [
+          188620763,
+          645455442
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-fc:6c874d7fbeccc4fa2f93fe8f",
+      "label": "S. Lemay Ave. & E. Drake Rd.",
+      "lat": 40.552119,
+      "lon": -105.058009,
+      "node": 84781835,
+      "precision": "intersection",
+      "roads": [
+        "S LEMAY AVE",
+        "E DRAKE RD"
+      ],
+      "source": "city-fc",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "heading": null,
+      "id": "city-fc:b4a27cbf4155d4a955cb85c8",
+      "label": "S. Shields St. & W. Mulberry Rd.",
+      "reason": "no shared eligible road node in jurisdiction",
+      "source": "city-fc",
+      "status": "candidate"
+    },
+    {
+      "edges": [
+        [
+          639475985,
+          639475986
+        ],
+        [
+          639476090,
+          653326603
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-fc:e3498608d14b50d1c72288f1",
+      "label": "Drake Rd. & S. College Ave.",
+      "lat": 40.552576,
+      "lon": -105.077173,
+      "node": 424461458,
+      "precision": "intersection",
+      "roads": [
+        "W DRAKE RD",
+        "S COLLEGE AVE"
+      ],
+      "source": "city-fc",
+      "spreadMeters": 13.7,
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "bounds": [
+        40.469,
+        -105.159,
+        40.658,
+        -104.99
+      ],
+      "county": "08069",
+      "date": "2026-12-30",
+      "geometrySources": {
+        "EDGES": {
+          "sha256": "305332357fe512d037eb313925e067227c1d395474f3318087885cede2d069cb",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_08069_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "3b7334e90e5250b0914a651949fe24dd91d7363b966a076f32305c4bc5fc45d9",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_08069_featnames.zip"
+        },
+        "PLACE": {
+          "sha256": "92cecb137f658528c3b33010e853c46415d9ead682a087de71cfe656fab16db5",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_08_place.zip"
+        }
+      },
+      "id": "city-fc",
+      "interval": 7,
+      "jurisdiction": "Fort Collins",
+      "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+      "place": "0827425",
+      "policyDigest": "1a06aec60eabb49d656b54dcca1946f1f55f25e3bcdccc79bd1b9e7603c2289b",
+      "receipt": "91bfb127dcecb27f77a54352bf9250388e065d7eb500de8a2f5a1ee0a5841969",
+      "reported": 6,
+      "reviewThrough": "2027-03-30",
+      "roadEdition": 2026,
+      "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+      "state": "CO",
+      "statusCounts": {
+        "candidate": 2,
+        "confirmed": 4
+      },
+      "unit": "listed intersections",
+      "url": "https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement"
+    }
+  ]
+}

@@ -6,6 +6,8 @@ Changes include selecting only red-light entries, checking reported operation, j
 
 ## City of Chicago
 
+[Red Light Camera Violations](https://data.cityofchicago.org/d/spqx-js37) supplies aggregated address-to-intersection matches for grouping. No individual violation, driver, image or plate data is used.
+
 [City of Chicago Red Light Camera Locations](https://data.cityofchicago.org/d/thvf-6diy) · [Data Terms of Use](https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html). Keep this notice with any application download. The City may require termination of reuse.
 
 This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one’s own risk.

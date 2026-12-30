@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "heading": 90,
+      "id": "city-denver:17ab8a01ac9d97093d929fbc",
+      "label": "6th & Kalamath",
+      "reason": "separated crossing nodes",
+      "source": "city-denver",
+      "status": "candidate"
+    },
+    {
+      "heading": 0,
+      "id": "city-denver:4c9f04ac8c36eb6cf6926bee",
+      "label": "36th & Quebec",
+      "reason": "separated crossing nodes",
+      "source": "city-denver",
+      "status": "candidate"
+    },
+    {
+      "heading": 270,
+      "id": "city-denver:67fc0d4c34efd52d17c7efcc",
+      "label": "8th & Speer",
+      "reason": "ambiguous street expansion",
+      "source": "city-denver",
+      "status": "candidate"
+    },
+    {
+      "edges": [
+        [
+          177330699,
+          177331405
+        ],
+        [
+          177330697,
+          177330700
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 90,
+      "id": "city-denver:f9571105296177e8b723eeb4",
+      "label": "6th & Lincoln",
+      "lat": 39.725646,
+      "lon": -104.986261,
+      "node": 54978313,
+      "precision": "intersection",
+      "roads": [
+        "E 6 AVE",
+        "LINCOLN ST"
+      ],
+      "source": "city-denver",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "bounds": [
+        39.61,
+        -105.11,
+        39.92,
+        -104.61
+      ],
+      "county": "08031",
+      "date": "2026-12-30",
+      "geometrySources": {
+        "EDGES": {
+          "sha256": "84bb563103371f7e5bbf3d2933603f51921fda2f4e48e77999050218934d426c",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_08031_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "08431f0bdd355f161e0b12cc855d23db87f3737ac803d553e70122478fc550c7",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_08031_featnames.zip"
+        }
+      },
+      "id": "city-denver",
+      "interval": 7,
+      "jurisdiction": "Denver",
+      "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+      "policyDigest": "92fb01df35a0a7d04e06072aaebb345503c8cdb06e1b563ad32a9a4c1c1bedc1",
+      "receipt": "771eba986665fa1c11f8a758b340a0a0e1643f047500f50952e5ac810032dad6",
+      "reported": 4,
+      "reviewThrough": "2027-03-30",
+      "roadEdition": 2026,
+      "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+      "state": "CO",
+      "statusCounts": {
+        "candidate": 3,
+        "confirmed": 1
+      },
+      "unit": "listed approaches",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Police-Department/Traffic-Enforcement-and-Safety/Photo-Radar-Enforcement"
+    }
+  ]
+}

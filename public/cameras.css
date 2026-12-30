@@ -13,3 +13,7 @@
 .scroll-rl th{position:sticky;top:0;background:#e7f1ed}
 .scroll-rl td:nth-child(2){white-space:nowrap}
 @media(max-width:700px){.camera-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card-rl,.camera-grid>div{padding:14px}.filters>*{width:100%}}
+
+.scroll-rl small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.change h2,#research h2{margin-top:0;margin-bottom:12px}
+.change p:last-child,#research p:last-child{margin-bottom:0}

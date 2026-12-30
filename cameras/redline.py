@@ -5,11 +5,11 @@ import gzip
 import hashlib
 import json
 import math
-from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
@@ -127,6 +127,14 @@ def validate(data, today):
             "bad travel bearing",
         )
         if r.get("approach"):
+            require(
+                all(
+                    type(c) in (int, float) and math.isfinite(c) and -180 <= c <= 180
+                    for pt in r["approach"]
+                    for c in pt
+                ),
+                "bad path coordinate",
+            )
             pts = r["approach"]
             require(h is not None and 2 <= len(pts) <= 64, "approach")
             coords = [dict(lat=a, lon=b) for a, b in pts]
@@ -149,7 +157,11 @@ def streets(text):
     return sorted(value) if len(value) == 2 and all(len(x) >= 3 for x in value) else None
 
 
-def reconcile(data, today):
+def reconcile(data, today, joins=None):
+    from join import lookup
+
+    if joins is None:
+        joins = data.get("discovery", {}).get("crosswalks", {})
     sources = validate(data, today)
     active, grid, sites, links = [], {}, [], []
     # Direct anchor matching avoids chaining several short blocks into a single gigantic junction.
@@ -174,20 +186,35 @@ def reconcile(data, today):
             for b in range(x - 2, x + 3)
             for i in grid.get((state, a, b), [])
         ]
+        group = lookup(row, joins)
         pair = streets(row["label"])
         near = sorted(
             (d, i)
             for d, i in near
-            if d < 40 or (d < 120 and pair and pair == streets(sites[i]["point"]["label"]))
+            if (
+                d < 40
+                or (
+                    d < 120
+                    and (
+                        (pair and pair == streets(sites[i]["point"]["label"]))
+                        or (group and group in sites[i]["junctions"])
+                    )
+                )
+            )
+            and not (group and any(k == group[0] and v != group[1] for k, v in sites[i]["junctions"]))
         )
         if near:
             i = near[0][1]
         else:
             i = len(sites)
-            sites.append(dict(point=row, id=key, state=state, directions=set(), sources=set()))
+            sites.append(
+                dict(point=row, id=key, state=state, directions=set(), sources=set(), junctions=set())
+            )
             grid.setdefault((state, y, x), []).append(i)
         site = sites[i]
         site["sources"].add(s["id"])
+        if group:
+            site["junctions"].add(group)
         heading = row.get("heading")
         if heading is not None:
             site["directions"].add(round(heading) % 360)
@@ -239,6 +266,7 @@ def packet_lines(rows, name):
                 )
             )
         )
+    require(all(len(line.encode("utf-16-le")) < 8192 for line in result), "Android record length")
     body = ("\n".join(result) + "\n").encode()
     require(len(body) <= 12_000_000, "uncompressed size")
     return gzip.compress(body, compresslevel=9, mtime=0)

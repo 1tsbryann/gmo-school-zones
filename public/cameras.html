@@ -23,6 +23,8 @@
 <div class="statusbox"><span id="status" role="status">Checking publication</span><span id="version"></span></div></section>
 <div class="camera-grid" id="stats"></div>
 <p class="muted" id="explanation">Intersection totals are estimates. An approach is a direction of travel at a junction. Neither counts physical cameras. Reports cannot tell you whether a camera is operating now.</p>
+<section class="card-rl change" hidden id="comparison"><h2>Changes since the last release</h2>
+<p id="delta"></p><p class="muted" id="accounting"></p></section>
 <section class="card-rl" id="sources">
 <div class="filters"><h2>Coverage by publisher</h2>
 <select aria-label="State or territory" id="area"><option value="">All states and territories</option></select>
@@ -30,6 +32,12 @@
 <p id="context" class="muted"></p>
 <div class="scroll-rl"><table><thead><tr><th>Agency area</th><th>Reviewed</th><th>Reported</th><th>Sites</th><th>Directions</th><th>Evidence and holds</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
+<section class="card-rl" hidden id="research"><h2>Source discovery</h2>
+<p id="progress"></p>
+<p class="muted" id="research-health"></p>
+<p><a href="https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/redlight-v1/programs.csv">Agency register</a> ·
+<a href="https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/redlight-v1/maintenance.csv">Source dates and upcoming expirations</a> ·
+<a href="https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/redlight-v1/discovery.csv">Unverified research links</a></p></section>
 <section class="card-rl" id="data"><h2>Coverage gaps and downloads</h2>
 <p id="gaps"></p>
 <p id="health"></p>

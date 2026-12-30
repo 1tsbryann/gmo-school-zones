@@ -1,0 +1,349 @@
+{
+  "records": [
+    {
+      "edges": [
+        [
+          128243145,
+          128924498
+        ],
+        [
+          128924500
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:08c3618222739dd270194635",
+      "label": "Arizona Avenue & Ray Road",
+      "lat": 33.320673,
+      "lon": -111.8416,
+      "node": 88009807,
+      "precision": "intersection",
+      "roads": [
+        "N ARIZONA AVE",
+        "E RAY RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          128238235,
+          128923882
+        ],
+        [
+          128238180,
+          128946443
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:242f778ae6117a40cd3a3481",
+      "label": "Chandler Blvd & Kyrene Road",
+      "lat": 33.305345,
+      "lon": -111.945703,
+      "node": 88006668,
+      "precision": "intersection",
+      "roads": [
+        "W CHANDLER BLVD",
+        "N KYRENE RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          637879347,
+          639801963
+        ],
+        [
+          637879341,
+          637879342
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:44011b42477724705df73771",
+      "label": "Arizona Avenue & Ocotillo Road",
+      "lat": 33.247637,
+      "lon": -111.841147,
+      "node": 423990045,
+      "precision": "intersection",
+      "roads": [
+        "S ARIZONA AVE",
+        "E OCOTILLO RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 12.4,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          128285962,
+          128777547
+        ],
+        [
+          128968609
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:66637cba44a14cc232d88dd2",
+      "label": "Ray Road & Rural Road",
+      "lat": 33.320009,
+      "lon": -111.928156,
+      "node": 88006638,
+      "precision": "intersection",
+      "roads": [
+        "W RAY RD",
+        "N RURAL RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          128271936,
+          128968226
+        ],
+        [
+          128785640,
+          243919623
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:6962468b7112e55dcff3b720",
+      "label": "Ray Road & Dobson Road",
+      "lat": 33.320586,
+      "lon": -111.876378,
+      "node": 88025764,
+      "precision": "intersection",
+      "roads": [
+        "W RAY RD",
+        "N DOBSON RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          128242777,
+          128965944
+        ],
+        [
+          128785855,
+          128946382
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:74074a48c9c92205f450c24e",
+      "label": "Alma School Road & Ray Road",
+      "lat": 33.320608,
+      "lon": -111.859133,
+      "node": 88009907,
+      "precision": "intersection",
+      "roads": [
+        "N ALMA SCHOOL RD",
+        "W RAY RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          128242254,
+          128924382
+        ],
+        [
+          128242252
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:7f3e61b96ca735e30bc8f850",
+      "label": "Alma School Road & Warner Road",
+      "lat": 33.335089,
+      "lon": -111.859066,
+      "node": 88009337,
+      "precision": "intersection",
+      "roads": [
+        "N ALMA SCHOOL RD",
+        "E WARNER RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "heading": null,
+      "id": "city-chandler:81ddff08e589ea31b942b495",
+      "label": "Ray Road & McClintock Rd",
+      "reason": "no shared eligible road node in jurisdiction",
+      "source": "city-chandler",
+      "status": "candidate"
+    },
+    {
+      "edges": [
+        [
+          128349593,
+          128965960
+        ],
+        [
+          128242564
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:9596f60cfc9eb2ffb54b1376",
+      "label": "Arizona Avenue & Warner Road",
+      "lat": 33.335126,
+      "lon": -111.841706,
+      "node": 87994538,
+      "precision": "intersection",
+      "roads": [
+        "N ARIZONA AVE",
+        "E WARNER RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          243996739,
+          244003141
+        ],
+        [
+          243996740,
+          244003134
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:a590d941afbef57c4ca6510d",
+      "label": "Alma School Road & Queen Creek Road",
+      "lat": 33.261998,
+      "lon": -111.858655,
+      "node": 88267049,
+      "precision": "intersection",
+      "roads": [
+        "S ALMA SCHOOL RD",
+        "W QUEEN CREEK RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 27.6,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          128794827,
+          128968665
+        ],
+        [
+          128804310,
+          128965934
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:e8c3b7d0c3a6088cc37fb78f",
+      "label": "Chandler Boulevard & Dobson Road",
+      "lat": 33.305991,
+      "lon": -111.87635,
+      "node": 88006852,
+      "precision": "intersection",
+      "roads": [
+        "W CHANDLER BLVD",
+        "N DOBSON RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          128243785,
+          640590482
+        ],
+        [
+          128243786,
+          128924579
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": null,
+      "id": "city-chandler:f8f6fb0a0c8529b965aff8fc",
+      "label": "McQueen Road & Queen Creek Road",
+      "lat": 33.262378,
+      "lon": -111.824122,
+      "node": 88010755,
+      "precision": "intersection",
+      "roads": [
+        "S MCQUEEN RD",
+        "E QUEEN CREEK RD"
+      ],
+      "source": "city-chandler",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "bounds": [
+        33.195,
+        -111.975,
+        33.358,
+        -111.754
+      ],
+      "county": "04013",
+      "date": "2026-12-30",
+      "geometrySources": {
+        "EDGES": {
+          "sha256": "ced3c4679f08534d09b33c47dc1a4e3caa2046f8a3f686cecebd9b1a038d39ff",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_04013_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "6158b4ff5e0d2ae754e5f1d8640ba1175d924c14c2a4c2e2a88e9f4f958f76b1",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_04013_featnames.zip"
+        },
+        "PLACE": {
+          "sha256": "ef72502cf1c4cb3537c89fa855b124ee2432f35f0d07b1ad2b2138118e5e175c",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_04_place.zip"
+        }
+      },
+      "id": "city-chandler",
+      "interval": 7,
+      "jurisdiction": "Chandler",
+      "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+      "place": "0412000",
+      "policyDigest": "44c5bd10f4d6e9d74066fe85226af61f730280622957770659833da3036e1265",
+      "receipt": "a86ea491c4674b35ddd41c943eaba5cf1745c7d39cabc28045548fdf508b31ac",
+      "reported": 12,
+      "reviewThrough": "2027-03-30",
+      "roadEdition": 2026,
+      "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+      "state": "AZ",
+      "statusCounts": {
+        "candidate": 1,
+        "confirmed": 11
+      },
+      "unit": "listed intersections",
+      "url": "https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement"
+    }
+  ]
+}

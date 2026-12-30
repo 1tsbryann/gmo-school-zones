@@ -13,7 +13,7 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-from feed import RECEIPTS, build, digest, require
+from feed import RECEIPTS, build, digest, monitor, require, tables, topology
 
 
 def canonical(city):
@@ -76,6 +76,7 @@ def edge_audit(folder, data):
         nodes = {r["node"] for r in rows}
         points, lines = {}, {}
         needed = {t for r in rows for t in r.get("edges", [])}
+        needed.update(r["midpointEdge"] for r in rows if "midpointEdge" in r)
         with zipfile.ZipFile(file) as files:
             with shapefile.Reader(
                 shp=files.open(file.stem + ".shp"),
@@ -96,6 +97,14 @@ def edge_audit(folder, data):
                         require(rec.MTFCC in {"S1200", "S1400"}, "unsupported edge type")
                         lines[rec.TLID] = line
         for row in rows:
+            if "midpointEdge" in row:
+                a, b = lines[row["midpointEdge"]]
+                require(
+                    100 < topology.distance(a, b) < 750
+                    and tuple(round((u + v) / 2, 7) for u, v in zip(a, b)) == (row["lon"], row["lat"]),
+                    "mid-block point is not on the reported segment",
+                )
+                continue
             p = points[row["node"]]
             require(p[0] == row["lon"] and p[1] == row["lat"], "unmatched node")
             if "approach" not in row:
@@ -119,15 +128,49 @@ def edge_audit(folder, data):
         print("TIGER geometry verified", county, len(rows))
 
 
+def replay(folder, data):
+    """Resolve the six reviewed inventories as if every row were a new arrival."""
+
+    def local_archive(url, expected):
+        body = (folder / url.rsplit("/", 1)[1]).read_bytes()
+        require(topology.sha(body) == expected, "local geography mismatch")
+        return body
+
+    for key in sorted(monitor.SCOPE):
+        snapshot = "fl-" + key
+        previous = {r["receipt"]: r for r in data["records"] if r["source"] == snapshot}
+        observations = tables.parse(key, (folder / snapshot).read_bytes())
+        require({e.fingerprint() for e in observations} == previous.keys(), "roster changed")
+        roads, bounds = monitor.geometry(key, observations, local_archive)
+        supported = matched = 0
+        for e in observations:
+            row = previous[e.fingerprint()]
+            require(row.get("ended", "") == e.end, "end date changed")
+            supported += row["status"] == "confirmed"
+            point = None if e.end else monitor.locate(key, e, roads, bounds)
+            if point:
+                require(
+                    row["status"] == "confirmed"
+                    and point["node"] == row["node"]
+                    and point["heading"] == row["heading"],
+                    f"roster mismatch {snapshot} {row['id']}",
+                )
+                matched += 1
+        print(snapshot, "matched", matched, "of", supported, "other rows held", len(previous) - supported)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--annual", type=Path)
     parser.add_argument("--edges", type=Path)
+    parser.add_argument("--replay", type=Path)
     args = parser.parse_args()
-    if not (args.annual or args.edges):
-        parser.error("supply --annual or --edges")
+    if not (args.annual or args.edges or args.replay):
+        parser.error("supply --annual, --edges or --replay")
     data = build()
     if args.annual:
         annual(args.annual, data)
     if args.edges:
         edge_audit(args.edges, data)
+    if args.replay:
+        replay(args.replay, data)

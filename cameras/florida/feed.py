@@ -16,6 +16,15 @@ import urllib.request
 from hashlib import sha256
 from pathlib import Path
 
+if __package__:
+    from . import monitor_fl as monitor
+    from . import tables_fl as tables
+    from . import topology
+else:
+    import monitor_fl as monitor
+    import tables_fl as tables
+    import topology
+
 
 def digest(key, body):
     if key in ("state", "oc", "osc"):
@@ -55,6 +64,15 @@ RECEIPTS = {
 AGENT = "GMO-Maps public camera ledger (+https://github.com/1tsbryann/gmo-school-zones)"
 
 
+DYNAMIC = {"fl-tampa", "fl-hcso", "fl-sib", "fl-mb", "fl-oc", "fl-osc", "fl-lake"}
+
+
+def group_for(source_id: str) -> str:
+    if source_id.startswith("fl-state-"):
+        return "fl-state"
+    return source_id if source_id in DYNAMIC else "fl-manual"
+
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -91,6 +109,8 @@ def verify(data):
             )
             if state[k]["program"] == "ended":
                 require(r["status"] == "retired", "ended program")
+        if k.removeprefix("fl-") in monitor.SCOPE:
+            require(re.fullmatch(r"[a-f0-9]{64}", r.get("receipt", "")), "missing roster receipt")
         if r["status"] != "confirmed":
             continue
         point = (r["node"], r.get("heading"))
@@ -98,6 +118,13 @@ def verify(data):
         active.add(point)
         require("&" in r["label"] and 24 < r["lat"] < 31.1 and -88 < r["lon"] < -79, "location")
         require((k in state) == ("approach" not in r), "source does not authorize approach")
+        if "midpointEdge" in r:
+            require(
+                k in state
+                and r["node"] == -r["midpointEdge"]
+                and r.get("corroboration", "").startswith("https://"),
+                "unsubstantiated block signal",
+            )
         if k not in state:
             p = r["approach"]
             require(p[-1] == [r["lat"], r["lon"]] and 2 <= len(p) <= 64 and r["edges"], "course")
@@ -108,9 +135,19 @@ def verify(data):
             require(25 < math.hypot(x, y) * 111195 < 360, "course length")
             require(
                 abs((angle - r["heading"] + 180) % 360 - 180) < 1.5
-                and abs((angle - r["declared"] + 180) % 360 - 180) <= 28,
+                and abs((angle - r["declared"] + 180) % 360 - 180) <= 35,
                 "travel direction",
             )
+            if topology.angle(angle, r["declared"]) > 28:
+                require(
+                    math.hypot(x, y) * 111195 >= 89
+                    and all(
+                        topology.angle(topology.bearing(a[::-1], b[::-1]), angle) <= 7.1
+                        for a, b in zip(p, p[1:])
+                    ),
+                    "unproven diagonal travel",
+                )
+
     require(all(counts[k] == s["reviewRows"] for k, s in sources.items()), "unaccounted source rows")
     require(
         len(ids) == 285 and ids.count("TBD") == 1 and len(set(ids)) == 284 and ids.count("25269026") == 2,
@@ -118,16 +155,46 @@ def verify(data):
     )
 
 
-def refresh(data, download=fetch):
+def refresh(data, download=fetch, only=None, prior=None):
     urls = {s["id"].removeprefix("fl-"): s["url"] for s in data["sources"]}
     urls["state"] = urls["state-aventura"]
-    for key, approved in RECEIPTS.items():
+    if only in (None, "fl-state"):
         require(
-            digest(key, download(urls[key])) == approved, f"{key} red-light source changed, review required"
+            digest("state", download(urls["state"])) == RECEIPTS["state"],
+            "annual report changed, reconcile before replacing",
         )
+        annual_check(urls["state"], download)
+    if only in (None, "fl-lake"):
+        require(
+            digest("lake", download(urls["lake"])) == RECEIPTS["lake"],
+            "approval list changed, check activation separately",
+        )
+    today = dt.datetime.now(dt.timezone.utc).date()
+    for key in sorted(monitor.SCOPE):
+        source_id = "fl-" + key
+        if only and only != source_id:
+            continue
+        source = next(s for s in data["sources"] if s["id"] == source_id)
+        rows = [r for r in data["records"] if r["source"] == source_id]
+        if prior is not None and only == source_id:
+            require(
+                len(prior["sources"]) == 1
+                and prior["sources"][0]["id"] == source_id
+                and all(r["source"] == source_id for r in prior["records"]),
+                "group mismatch",
+            )
+            source.update({k: prior["sources"][0][k] for k in ("date", "reported", "reviewRows")})
+            rows = prior["records"]
+        incoming = tables.parse(key, download(urls[key]))
+        monitor.delta(key, source, rows, incoming, today)
+        data["records"] = [r for r in data["records"] if r["source"] != source_id] + rows
+    verify(data)
+
+
+def annual_check(current, download):
     # Annual report filenames follow the end of the fiscal year.
     for year in range(2026, dt.datetime.now(dt.timezone.utc).year + 1):
-        url = urls["state"].replace("2025.pdf", str(year) + ".pdf")
+        url = current.replace("2025.pdf", str(year) + ".pdf")
         try:
             new_report = download(url)
         except urllib.error.HTTPError as e:
@@ -138,14 +205,18 @@ def refresh(data, download=fetch):
         raise ValueError(f"new annual Florida report to reconcile {url}")
 
 
-def build(online=False):
+def build(online=False, only=None, prior=None):
     def read(file):
         return [json.loads(line) for line in (ROOT / file).read_text().splitlines()]
 
     data = dict(sources=read("sources.jsonl"), records=read("locations.jsonl"))
     verify(data)
     if online:
-        refresh(data)
+        refresh(data, only=only, prior=prior)
+    if only:
+        data["sources"] = [s for s in data["sources"] if group_for(s["id"]) == only]
+        data["records"] = [r for r in data["records"] if group_for(r["source"]) == only]
+        require(data["sources"], "unknown Florida group")
     return data
 
 
@@ -153,5 +224,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--only")
+    parser.add_argument("--prior", type=Path)
     args = parser.parse_args()
-    args.out.write_text(json.dumps(build(args.refresh), separators=(",", ":"), sort_keys=True))
+    args.out.write_text(
+        json.dumps(
+            build(args.refresh, args.only, json.loads(args.prior.read_text()) if args.prior else None),
+            separators=(",", ":"),
+            sort_keys=True,
+        )
+    )

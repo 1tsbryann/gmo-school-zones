@@ -1,0 +1,412 @@
+{
+  "records": [
+    {
+      "heading": 270,
+      "id": "city-portland:09b2cbe8a3314af71c97e91b",
+      "label": "NE Sandy & César E Chávez boulevards",
+      "reason": "no shared eligible road node in jurisdiction",
+      "source": "city-portland",
+      "status": "candidate"
+    },
+    {
+      "heading": 0,
+      "id": "city-portland:177e45548d86a9847bf54eee",
+      "label": "SE 82nd Avenue & Woodstock Boulevard",
+      "source": "city-portland",
+      "status": "inactive"
+    },
+    {
+      "edges": [
+        [
+          157508124,
+          657063092
+        ],
+        [
+          157508156,
+          157546003,
+          157590050
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 0,
+      "id": "city-portland:31193bffbdc65bf902bc4e74",
+      "label": "SE Grand Avenue & Madison Street",
+      "lat": 45.512941,
+      "lon": -122.660753,
+      "node": 53970026,
+      "precision": "intersection",
+      "roads": [
+        "SE GRAND AVE",
+        "SE MADISON ST"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "heading": 270,
+      "id": "city-portland:3392be7c3cd80bf273822dfd",
+      "label": "SE Foster Road & 96th Avenue",
+      "reason": "no shared eligible road node in jurisdiction",
+      "source": "city-portland",
+      "status": "candidate"
+    },
+    {
+      "heading": 180,
+      "id": "city-portland:370901985ee5e9fb7d672a64",
+      "label": "NE Martin Luther King Jr. & Lloyd boulevards",
+      "reason": "no shared eligible road node in jurisdiction",
+      "source": "city-portland",
+      "status": "candidate"
+    },
+    {
+      "heading": 0,
+      "id": "city-portland:3add9e276d55abac978bb61e",
+      "label": "NE César E Chávez boulevards & Sandy Boulevard",
+      "reason": "no shared eligible road node in jurisdiction",
+      "source": "city-portland",
+      "status": "candidate"
+    },
+    {
+      "edges": [
+        [
+          157522466,
+          157561137
+        ],
+        [
+          655464337,
+          655472718
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 270,
+      "id": "city-portland:474dc73d1a8e7c87be739e66",
+      "label": "SE Stark Street & 148th Avenue",
+      "lat": 45.519156,
+      "lon": -122.510693,
+      "node": 53978943,
+      "precision": "intersection",
+      "roads": [
+        "SE STARK ST",
+        "SE 148 AVE"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          157519558,
+          652333196
+        ],
+        [
+          647822526,
+          657048822
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 0,
+      "id": "city-portland:51f8fed1003ffd164543d7c3",
+      "label": "NE 122nd Avenue & Halsey",
+      "lat": 45.533574,
+      "lon": -122.537636,
+      "node": 53976881,
+      "precision": "intersection",
+      "roads": [
+        "NE 122 AVE",
+        "NE HALSEY ST"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          157514076
+        ],
+        [
+          157514100,
+          157514112
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 180,
+      "id": "city-portland:76ee17849871b12e50839c74",
+      "label": "NE 82nd Ave & E Burnside Street",
+      "lat": 45.522781,
+      "lon": -122.579056,
+      "node": 53973501,
+      "precision": "intersection",
+      "roads": [
+        "NE 82 AVE",
+        "E BURNSIDE ST"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          157518771,
+          157518981
+        ],
+        [
+          157518765,
+          157518772
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 270,
+      "id": "city-portland:7f8fa9f4ace3f0249311048e",
+      "label": "SE Stark Street & 99th Avenue",
+      "lat": 45.519056,
+      "lon": -122.5623,
+      "node": 53976343,
+      "precision": "intersection",
+      "roads": [
+        "SE STARK ST",
+        "SE 99 AVE"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          157519722,
+          157561265
+        ],
+        [
+          157519720,
+          157519723
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 90,
+      "id": "city-portland:82bc23e943068a3dc0721416",
+      "label": "SE Stark Street & 122nd Avenue",
+      "lat": 45.519023,
+      "lon": -122.537779,
+      "node": 53977002,
+      "precision": "intersection",
+      "roads": [
+        "SE STARK ST",
+        "SE 122 AVE"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          157504955,
+          157504999
+        ],
+        [
+          157504954,
+          157504956
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 270,
+      "id": "city-portland:8c110eacf3e831a7a2cda023",
+      "label": "NE Broadway & Grand Avenue",
+      "lat": 45.535067,
+      "lon": -122.660631,
+      "node": 53968331,
+      "precision": "intersection",
+      "roads": [
+        "NE BROADWAY ST",
+        "NE GRAND AVE"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          157518989,
+          157518998
+        ],
+        [
+          157518996,
+          157518999
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 90,
+      "id": "city-portland:94b20674cdf8c338fa0f6c2c",
+      "label": "SE Washington Street & 103rd Drive",
+      "lat": 45.518333,
+      "lon": -122.5576,
+      "node": 53976493,
+      "precision": "intersection",
+      "roads": [
+        "SE WASHINGTON ST",
+        "SW 103 DR"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          157505233,
+          157505235
+        ],
+        [
+          157505234,
+          157505260
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 0,
+      "id": "city-portland:a73dc0916070ee7e370454d7",
+      "label": "NE Grand Avenue & Couch Street",
+      "lat": 45.523645,
+      "lon": -122.660702,
+      "node": 53968473,
+      "precision": "intersection",
+      "roads": [
+        "NE GRAND AVE",
+        "NE COUCH ST"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          157514062,
+          157514067
+        ],
+        [
+          157514066,
+          157514068
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 0,
+      "id": "city-portland:a869bdc97820e681387ecabd",
+      "label": "NE 82nd Avenue & Glisan St",
+      "lat": 45.526423,
+      "lon": -122.579038,
+      "node": 53973492,
+      "precision": "intersection",
+      "roads": [
+        "NE 82 AVE",
+        "NE GLISAN ST"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          157518984,
+          157518986
+        ],
+        [
+          157518985,
+          157574941
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 270,
+      "id": "city-portland:c54eb4438d631d2fca9b1d34",
+      "label": "SE Stark Street & 102nd Avenue",
+      "lat": 45.519052,
+      "lon": -122.55842,
+      "node": 53976487,
+      "precision": "intersection",
+      "roads": [
+        "SE STARK ST",
+        "SE 102 AVE"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          157514066,
+          157514068
+        ],
+        [
+          157514062,
+          157514067
+        ]
+      ],
+      "expires": "2027-03-30",
+      "heading": 270,
+      "id": "city-portland:d3d047f8548117a4f24c0439",
+      "label": "NE Glisan Street & 82nd Avenue",
+      "lat": 45.526423,
+      "lon": -122.579038,
+      "node": 53973492,
+      "precision": "intersection",
+      "roads": [
+        "NE GLISAN ST",
+        "NE 82 AVE"
+      ],
+      "source": "city-portland",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "bounds": [
+        45.432,
+        -122.84,
+        45.658,
+        -122.466
+      ],
+      "county": "41051",
+      "date": "2026-12-30",
+      "geometrySources": {
+        "EDGES": {
+          "sha256": "5bbb6e652989a30bc3667a94cfde37d62262206d0542a8727219727d08111559",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_41051_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "e17dbbbb03474b38f3fa4b6385466c32c8ca05bbc7015cedea16be7734d2f31f",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_41051_featnames.zip"
+        },
+        "PLACE": {
+          "sha256": "48ae57d6e8f6760d24438ef66fbf06b6f1955fde884c8d89beb24db9818ce659",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_41_place.zip"
+        }
+      },
+      "id": "city-portland",
+      "interval": 7,
+      "inventoryDate": "2026-12-11",
+      "jurisdiction": "Portland",
+      "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+      "place": "4159000",
+      "policyDigest": "310d12468739763abd0c84acaf56524f4146f6236032f8fc284d7cd77d5e3258",
+      "receipt": "3f607197b9a4630e27a04f70fcf7ab7c99bd9242782fa85a590e0647b8825172",
+      "reported": 17,
+      "roadEdition": 2026,
+      "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+      "state": "OR",
+      "statusCounts": {
+        "candidate": 4,
+        "confirmed": 12,
+        "inactive": 1
+      },
+      "unit": "listed approaches",
+      "url": "https://www.portland.gov/transportation/vision-zero/safety-cameras"
+    }
+  ]
+}

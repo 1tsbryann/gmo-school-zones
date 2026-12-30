@@ -1,0 +1,2 @@
+# Read federal public shapefiles during online updates. Signing is stdlib-only.
+pyshp==3.2.0 --hash=sha256:c7c1c67d04d25533e6a09c014c805a4f012df0ad1b78fb08aa7b8a2612a7ae26
