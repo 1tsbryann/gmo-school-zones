@@ -1,0 +1,561 @@
+state,agency,url,format,page,entry,street_pair_id,direction_hint,context,comparison,existing_road,existing_cross
+FL,Bal Harbour Village,https://balharbourfl.gov/departments/bh-police-department/red-light-camera-violation/,html,1,1,976c4a1fdfece40293c67762b098ee9d,,candidate,requires review,,
+FL,Bal Harbour Village,https://balharbourfl.gov/departments/bh-police-department/red-light-camera-violation/,html,1,2,ae3a2adc5fa5b7a06cd4fea77fafc61b,,candidate,requires review,,
+FL,Bal Harbour Village,https://balharbourfl.gov/departments/bh-police-department/red-light-camera-violation/,html,1,3,fa399b4e2eec24072e30f08307f5aab7,,candidate,existing street pair,96th St,Harding Ave
+WA,Bellevue,https://bellevuewa.gov/city-government/departments/police/police-services/traffic-and-photo-enforcement,html,1,1,329d792c0b50bf7f411aa40be8db3d54,SB,candidate,existing street pair,Main Street,148th Avenue Northeast
+WA,Bellevue,https://bellevuewa.gov/city-government/departments/police/police-services/traffic-and-photo-enforcement,html,1,2,5d68d027b71217bbb0e893258ec489c6,,unclear,requires review,,
+WA,Bellevue,https://bellevuewa.gov/city-government/departments/police/police-services/traffic-and-photo-enforcement,html,1,3,314402e89f676d3b6fb7cfa8c8ddd0c6,,unclear,existing street pair,NE 8th Street,112th Avenue Northeast
+WA,Bellevue,https://bellevuewa.gov/city-government/departments/police/police-services/traffic-and-photo-enforcement,html,1,4,92c4256a6f72c961101cec4f1cee7fc6,WB,candidate,existing street pair,NE 8th Street,116th Avenue Northeast
+VA,Chesapeake,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement,html,1,1,4d3eafbec8c62b84056f73ba73cea03f,,candidate,requires review,,
+VA,Chesapeake,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement,html,1,2,27fa0b2b52d28b32cadaac5837e1ec23,,candidate,requires review,,
+VA,Chesapeake,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement,html,1,3,038312a214c2a50bb4ca07503dc50343,,candidate,requires review,,
+VA,Chesapeake,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement,html,1,4,3e69051452b847bf7da7a23d56ceefa2,,unclear,requires review,,
+VA,Chesapeake,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement,html,1,5,5274f64d1e9f6065c42408b37a4c0a03,,candidate,existing street pair,Greenbrier Parkway,Volvo Parkway
+VA,Chesapeake,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement,html,1,6,0e59ff809d9481187842765a3737663c,,candidate,requires review,,
+VA,Chesapeake,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement,html,1,7,b56af99f27ceae525d2b766714dc885e,,candidate,requires review,,
+VA,Chesapeake,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement,html,1,8,d1de53c62d2c48a86d0d589cc6a1e29e,,unclear,requires review,,
+VA,Chesapeake,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement,html,1,9,8dfe3263c124d6705294b8be79f5a5d8,,candidate,requires review,,
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,1,28fd7c696b58de8543fd351a8ae28692,SB,candidate,existing street pair,Mamaroneck Ave,Bryant Ave
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,2,28fd7c696b58de8543fd351a8ae28692,NB,candidate,existing street pair,Mamaroneck Ave,Bryant Ave
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,3,11866ff2ab3f8f137ba47981dc25a42f,EB,candidate,existing street pair,Main St,Martin Luther King Jr Blvd
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,4,a571ef250032687c8d32bcaa78615738,EB,candidate,existing street pair,Main St,Bank St
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,5,26033dc8724e28ba452edd4c0aca127f,WB,candidate,existing street pair,Martine Ave,Mamaroneck Ave
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,6,90e997a19d8e955c544badd4efe090e6,NB,candidate,existing street pair,Bank St,Hamilton Ave
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,7,90e997a19d8e955c544badd4efe090e6,WB,candidate,existing street pair,Bank St,Hamilton Ave
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,8,14ddcedf01988f2d7510958dbbd53195,WB,candidate,existing street pair,Hamilton Ave,Cottage Pl
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,9,0ff83e2d1b5a46f47a1157d2c8be2773,EB,candidate,requires review,,
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,10,0ff83e2d1b5a46f47a1157d2c8be2773,WB,candidate,requires review,,
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,11,d798e591dd717791e5c29fd74f1e9cc8,NB,candidate,existing street pair,North St,Bryant Ave
+NY,White Plains,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,html,1,12,4bde4304ce17bf619d1714a53746f8dd,SB,candidate,existing street pair,Tarrytown Rd,Central Ave
+RI,East Providence,https://eastprovidenceri.gov/PublicSafetyCams,html,1,1,9668c22c2f77117d430e19fa7245710b,,proposed,requires review,,
+RI,East Providence,https://eastprovidenceri.gov/PublicSafetyCams,html,1,2,c48b8ada87ddd37e93c7d074845defe0,,proposed,requires review,,
+RI,East Providence,https://eastprovidenceri.gov/PublicSafetyCams,html,1,3,b36a6c5617346bea82380fd428e44567,,proposed,requires review,,
+RI,East Providence,https://eastprovidenceri.gov/PublicSafetyCams,html,1,4,d2513d4194e6fde60fe8587455acc86b,,proposed,requires review,,
+RI,East Providence,https://eastprovidenceri.gov/PublicSafetyCams,html,1,5,815d597d07b89f299a326bbbeb7a969f,,proposed,requires review,,
+RI,East Providence,https://eastprovidenceri.gov/sites/default/files/field/files-docs/east_providence_leaflet-final2._4.27.pdf,pdf,1,1,9668c22c2f77117d430e19fa7245710b,,unclear,requires review,,
+RI,East Providence,https://eastprovidenceri.gov/sites/default/files/field/files-docs/east_providence_leaflet-final2._4.27.pdf,pdf,1,2,c48b8ada87ddd37e93c7d074845defe0,,mixed,requires review,,
+RI,East Providence,https://eastprovidenceri.gov/sites/default/files/field/files-docs/east_providence_leaflet-final2._4.27.pdf,pdf,1,3,b36a6c5617346bea82380fd428e44567,,mixed,requires review,,
+RI,East Providence,https://eastprovidenceri.gov/sites/default/files/field/files-docs/east_providence_leaflet-final2._4.27.pdf,pdf,1,4,70e4618144abcb5ce59671295f4ae264,,proposed,requires review,,
+FL,Hillsborough County,https://hcfl.gov/government/codes-and-ordinances/red-for-a-reason/red-light-cameras,html,1,1,d887d2700160630f121a6ac5782053b5,NB,candidate,existing street pair,Bloomingdale Avenue,Bell Shoals Road
+FL,Hillsborough County,https://hcfl.gov/government/codes-and-ordinances/red-for-a-reason/red-light-cameras,html,1,2,b2ff9babcd97a0789182be8a37ec8595,NB,candidate,requires review,,
+FL,Hillsborough County,https://hcfl.gov/government/codes-and-ordinances/red-for-a-reason/red-light-cameras,html,1,3,1ef250845622820aa50904da47aa1bfc,,candidate,existing street pair,Fletcher Avenue,Bruce B. Downs Boulevard
+FL,Hillsborough County,https://hcfl.gov/government/codes-and-ordinances/red-for-a-reason/red-light-cameras,html,1,4,0b1c0ca487bf79212feb111a16d3ca02,EB,candidate,requires review,,
+FL,Hillsborough County,https://hcfl.gov/government/codes-and-ordinances/red-for-a-reason/red-light-cameras,html,1,5,20c5b6097391b0254e53c8685dbbfe07,,candidate,existing street pair,Waters Avenue,Anderson Road
+FL,Hillsborough County,https://hcfl.gov/government/codes-and-ordinances/red-for-a-reason/red-light-cameras,html,1,6,e75ea9c077269394959650513c525aef,,candidate,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/red-light-safety-program/,html,1,1,c21f757f4e5978d68db59ada11bab6d4,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/red-light-safety-program/,html,1,2,a6219ded6f409f79e4eda6d4afe30e2a,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/red-light-safety-program/,html,1,3,75fb7f874e47f3cea10b0ee6db7bac62,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/red-light-safety-program/,html,1,4,8e36829eaaa73bb63b88060b3269d688,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/red-light-safety-program/,html,1,5,f349ff5d016a50c350cfec6d920a1889,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/red-light-safety-program/,html,1,6,489f2ae1be7f6337325e998b3083e25b,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/red-light-safety-program/,html,1,7,8ba166db088e0ab6f9de29254057b127,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/red-light-safety-program/,html,1,8,e723213f3a588bf0c9a29c07a96b1455,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/red-light-safety-program/,html,1,9,e94cba7a22c119a2a6f741724ea6a217,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/red-light-safety-program/,html,1,10,f5b3761ffbcf9dd640ffadc709d8bb12,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,html,1,1,c21f757f4e5978d68db59ada11bab6d4,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,html,1,2,a6219ded6f409f79e4eda6d4afe30e2a,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,html,1,3,75fb7f874e47f3cea10b0ee6db7bac62,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,html,1,4,8e36829eaaa73bb63b88060b3269d688,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,html,1,5,f349ff5d016a50c350cfec6d920a1889,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,html,1,6,489f2ae1be7f6337325e998b3083e25b,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,html,1,7,8ba166db088e0ab6f9de29254057b127,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,html,1,8,e723213f3a588bf0c9a29c07a96b1455,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,html,1,9,e94cba7a22c119a2a6f741724ea6a217,,unclear,requires review,,
+HI,Honolulu,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,html,1,10,f5b3761ffbcf9dd640ffadc709d8bb12,,unclear,requires review,,
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,1,3bc660dbe3b34f4fc9b3d837c17dfe19,WB,candidate,requires review,,
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,2,b47c970643c5064b04c05d3716a17f69,EB,candidate,existing street pair,Kingston Pike,Montvue Rd
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,3,b47c970643c5064b04c05d3716a17f69,WB,candidate,existing street pair,Kingston Pike,Montvue Rd
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,4,ec503d5d89827975f135e69cef7a86a0,NB,candidate,existing street pair,N Broadway St,Adair Dr
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,5,7cc729fb1e6156726eb509db8e41da37,NB,candidate,existing street pair,Parkside Dr,Lovell Rd
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,6,7cc729fb1e6156726eb509db8e41da37,EB,candidate,existing street pair,Parkside Dr,Lovell Rd
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,7,1539d135d01df3cda0b9d67dcf5b3dc6,EB,candidate,requires review,,
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,8,1539d135d01df3cda0b9d67dcf5b3dc6,WB,candidate,requires review,,
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,9,60bcacd4e5ccec6d26229c54dc70004b,EB,candidate,existing street pair,Kingston Pike,Mabry Hood Rd
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,10,60bcacd4e5ccec6d26229c54dc70004b,WB,candidate,existing street pair,Kingston Pike,Mabry Hood Rd
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,11,bfed938f064f226e9341f5ed2bc7066a,EB,candidate,requires review,,
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,12,bfed938f064f226e9341f5ed2bc7066a,WB,candidate,requires review,,
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,13,ce34cbfc1881f25898b0e0322a91e92a,NB,candidate,requires review,,
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,14,ce34cbfc1881f25898b0e0322a91e92a,SB,candidate,requires review,,
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,15,d8840f5bf46526a4c1fa62921b2d6793,EB,candidate,existing street pair,Kingston Pike,Walker Springs Rd
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,16,d8840f5bf46526a4c1fa62921b2d6793,WB,candidate,existing street pair,Kingston Pike,Walker Springs Rd
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,17,83175954d5c42112e5232bdbad0225c2,EB,candidate,existing street pair,Parkside Dr,Turkey Cove Ln
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,18,83175954d5c42112e5232bdbad0225c2,WB,candidate,existing street pair,Parkside Dr,Turkey Cove Ln
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,19,866eecff67ca96ef974c2452961e47b0,EB,candidate,existing street pair,Kingston Pike,Ebenezer Rd Sw
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,20,866eecff67ca96ef974c2452961e47b0,WB,candidate,existing street pair,Kingston Pike,Ebenezer Rd Sw
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,21,450a051a051ace35c49e0b3c9e663258,NB,candidate,requires review,,
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,22,ae75c95234b0bd44162075237bb17277,,candidate,requires review,,
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,23,088030641059735a2f52d2ee76d39982,WB,candidate,existing street pair,Chapman Hwy,Stone Rd
+TN,Knoxville,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,html,1,24,f76a77ebaf5b8d4b9767707fb3bba71c,SB,candidate,existing street pair,N Gallaher View Rd Nw,Walbrook Dr
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,1,f53ddf9b3234dad05e9552da26c7d290,,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,2,f798901e437008f4f161b135d1e6c7cd,,candidate,existing street pair,Cleveland Heights Blvd,E Edgewood Dr
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,3,1089ac02c7eda1889e2716cd6b9824b3,WB,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,4,31df740816f39485b20a67e09998e740,,candidate,existing street pair,Florida Avenue,George Jenkins Boulevard
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,5,a1d3e1de0595215b34cfe898264a5f12,NB,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,6,8e93d0d8fc9b5650690592dd634e6ac6,WB,candidate,existing street pair,George Jenkins Blvd,Kathleen Rd
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,7,94c5d159f4372c683c296fb366648556,NB,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,8,ca701a98a91255b1b9dcbc02805adf00,SB,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,9,c6a709673fcd2cda2f77f5b1951206f9,,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,10,19a2b955388b0f7692a2376cc82dd571,,candidate,existing street pair,Massachusetts Avenue,E. Parker Street
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,11,959f0782c450f69d360937563d656871,WB,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,12,8f13216fb86f3e5aafb11b6604af2d4d,WB,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,13,5efeee5f509bd3beffb0c13fb1312ee3,WB,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,14,77f1507997f14549e37aeee002f1a9fd,,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,15,cb6bc5d5f34fdf47c70ce8dc40ee9891,SB,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,16,1089ac02c7eda1889e2716cd6b9824b3,,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,17,0631948d98bf712d347e8c56af137de6,,candidate,requires review,,
+FL,Lakeland,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,html,1,18,c2cd1fc3ac4ef8a369de40eb2db54f5f,,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,1,9cd528f684ce2656fc17d359a4b4b329,NB,candidate,existing street pair,N Hiawassee Rd,W Colonial Dr
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,2,dbe61214089d0171aa8572ef87cc62bf,NB,candidate,existing street pair,Central Florida Pkwy,S John Young Pkwy
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,3,f6d80fed2665722228a120538603acf1,EB,candidate,existing street pair,S Texas Ave,W Oak Ridge Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,4,82e55639936db4eb623a56ed50833907,NB,unclear,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,5,aa7b430e690c63991cf9c46bc99c29b2,NB,candidate,existing street pair,Old Winter Garden Rd,S Hiawassee Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,6,ad5a634f1c42cf661acb9c3b19c39f26,SB,candidate,existing street pair,S Chickasaw Trail,Lake Underhill Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,7,81822d0d11594e819d4cd8c4a572b559,WB,candidate,existing street pair,Lake Underhill Rd,S Dean Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,8,010b837afbcdbede5b27d65ea1aed977,EB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,9,35002d33f8ef3fc44a23fa8b757ad188,NB,unclear,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,10,98974d81f8bbb75395b4dddd36bd1271,NB,unclear,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,11,26588b84b8ee2161322a4e0df1aa54d7,NB,unclear,existing street pair,Rouse Rd,University Blvd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,12,26588b84b8ee2161322a4e0df1aa54d7,EB,candidate,existing street pair,Rouse Rd,University Blvd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,13,7d7dafa402d1b404c8d0aba9ac220d2c,NB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,14,9cd1f2b4f90fcd18785b0b2696e04efc,WB,candidate,existing street pair,Americana Blvd,S Texas Ave
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,15,bc767d18d07aa7636ec21a91a61b343b,NB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,16,bc767d18d07aa7636ec21a91a61b343b,SB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,17,79e52f36c083642c8164b6e0e5e882ba,SB,candidate,existing street pair,Clarcona Ocoee Rd,N Pine Hills Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,18,6c72c8644ab8f378f0687910df7ea750,NB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,19,4665421ed75a30f934620cd144563037,NB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,20,19fcb02ad1ebb994c8512e2d5b9879ad,NB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,21,439820955a14b6e208d5a4d88b9affa6,EB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,22,439820955a14b6e208d5a4d88b9affa6,WB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,23,21cc4e178b301cdae5400132e14075c3,EB,candidate,existing street pair,Palm Pkwy,S Apopka Vineland Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,24,21cc4e178b301cdae5400132e14075c3,NB,candidate,existing street pair,Palm Pkwy,S Apopka Vineland Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,25,64937d349c88814f643e129b85b8f8c6,NB,candidate,existing street pair,N Alafaya Trl,Waterford Lakes Pkwy
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,26,32d24d8673631abd2df11eb9da3b0577,SB,candidate,existing street pair,Hoffner Ave,S Conway Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,27,e178ac9729a84e1ef33200ba0e737cd3,EB,candidate,existing street pair,Adanson St,Lee Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,28,22059e49cbe76fdc00aee067f376d93b,NB,candidate,existing street pair,S John Young Pkwy,W Town Center Blvd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,29,fca8e4c2ffca1b0019e10784f2b050ab,SB,candidate,existing street pair,E Colonial Dr,N Goldenrod Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,30,065a2f4cca6dd82e4fe687a1f9928508,WB,candidate,existing street pair,Edgewater Dr,Lee Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,31,1882f4fff6736d3e175480e1f73509b7,NB,candidate,existing street pair,N Pine Hills Rd,W Colonial Dr
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,32,484c6b515232568465c6fc831901c28c,NB,candidate,existing street pair,Americana Blvd,S Orange Blossom Trl
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,33,64937d349c88814f643e129b85b8f8c6,SB,candidate,existing street pair,N Alafaya Trl,Waterford Lakes Pkwy
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,34,86c8b856389584cc0a361696dc40a1a9,NB,candidate,existing street pair,N Hiawassee Rd,Silver Star Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,35,86c8b856389584cc0a361696dc40a1a9,SB,candidate,existing street pair,N Hiawassee Rd,Silver Star Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,36,1882f4fff6736d3e175480e1f73509b7,EB,candidate,existing street pair,N Pine Hills Rd,W Colonial Dr
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,37,22059e49cbe76fdc00aee067f376d93b,SB,candidate,existing street pair,S John Young Pkwy,W Town Center Blvd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,38,7614a4092399b971e7a7b6f3d6fb3ef8,SB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,39,ae7ad242c25ea3e0e5a265d6afb73380,WB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,40,1882f4fff6736d3e175480e1f73509b7,EB,unclear,existing street pair,N Pine Hills Rd,W Colonial Dr
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,41,7614a4092399b971e7a7b6f3d6fb3ef8,SB,unclear,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,42,9cd1f2b4f90fcd18785b0b2696e04efc,EB,candidate,existing street pair,Americana Blvd,S Texas Ave
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,43,80c5fd31d614ed315cd464344593a61a,SB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,44,80c5fd31d614ed315cd464344593a61a,NB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,45,0643fb3534f834bdfb792e8ea966339a,WB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,46,0643fb3534f834bdfb792e8ea966339a,EB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,47,1ac732408574c0e16c7dbd73d9ea391c,EB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,48,1ac732408574c0e16c7dbd73d9ea391c,SB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,49,19fcb02ad1ebb994c8512e2d5b9879ad,SB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,50,e178ac9729a84e1ef33200ba0e737cd3,WB,candidate,existing street pair,Adanson St,Lee Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,51,6c72c8644ab8f378f0687910df7ea750,SB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,52,8badef0f6ecc9f0b417c4097cc15b62a,EB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,53,19fcb02ad1ebb994c8512e2d5b9879ad,SB,unclear,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,54,64937d349c88814f643e129b85b8f8c6,SB,unclear,existing street pair,N Alafaya Trl,Waterford Lakes Pkwy
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,55,aa7b430e690c63991cf9c46bc99c29b2,EB,candidate,existing street pair,Old Winter Garden Rd,S Hiawassee Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,56,aa7b430e690c63991cf9c46bc99c29b2,EB,unclear,existing street pair,Old Winter Garden Rd,S Hiawassee Rd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,57,cf138bf58879d0a00ca443a1f4b2e6ac,NB,candidate,existing street pair,Consulate Dr,S Orange Blossom Trl
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,58,cf138bf58879d0a00ca443a1f4b2e6ac,NB,unclear,existing street pair,Consulate Dr,S Orange Blossom Trl
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,59,34c8c63c0b0717b969cbbbfb96f0e24e,SB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,60,2b76995e50106b48810eccf2c4457f6f,SB,candidate,requires review,,
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,61,27fa5cc855dd6d180389b7518f630f09,EB,candidate,existing street pair,Suntree Blvd,University Blvd
+FL,Orange County,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,pdf,1,62,27fa5cc855dd6d180389b7518f630f09,WB,candidate,existing street pair,Suntree Blvd,University Blvd
+AL,Phenix City,https://phenixcityal.gov/police-department/programs/red-light-safety-program/,html,1,1,de174b02dbe90230339c62ec62b00d60,,unclear,existing street pair,13th Street,Broad Street
+AL,Phenix City,https://phenixcityal.gov/police-department/programs/red-light-safety-program/,html,1,2,d277bfcc164d9b356f31c441409517a0,,unclear,existing street pair,Crawford Road,17th Avenue
+AL,Phenix City,https://phenixcityal.gov/police-department/programs/red-light-safety-program/,html,1,3,6c8ba5645f1b943d562cd18d49311603,,unclear,existing street pair,Crawford Road,Opelika Road
+AL,Phenix City,https://phenixcityal.gov/police-department/programs/red-light-safety-program/,html,1,4,e35ae6f8e249f97fe6fcb290881cfef2,,unclear,existing street pair,Summerville Road,Stadium Drive
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,1,0bccccb0825268d013d26a2338a728cf,,candidate,existing street pair,Roosevelt Boulevard,Grant Avenue
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,2,17bae6e689c8cfb9a6b95b5d260a1221,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,3,8f434c64e58792f84c09bd00be66710c,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,4,e376e8c557e5a9849871762b53c40125,,candidate,existing street pair,Broad Street,Oregon Avenue
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,5,f38e71f9ae9adddf94f72935413fecbe,,candidate,existing street pair,34th Street,Grays Ferry Avenue
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,6,2af5a2ab4138b075a0036696d2d3623a,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,7,3da7c95600cf86c2a9a1803922d8ee3c,,candidate,existing street pair,Roosevelt Boulevard,Rhawn Street
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,8,0debb1145a8da5836d69d844622723a7,,candidate,existing street pair,Roosevelt Boulevard,Welsh Road
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,9,f02ebb7047b0e7af6d129af2dc5f9da7,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,10,8ced38d75f87c5df8364e3fb46519653,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,11,ea66a64bc8e5b8b984afd0347aee7af7,,candidate,existing street pair,North Broad Street,West Hunting Park Avenue
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,12,6a427d173b387bf54a2fa6411d0495fa,,candidate,existing street pair,South 58th Street,Walnut Street
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,13,56d2b0c09a7c233378444efe4fa9c179,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,14,732fe09c19154321d4fc03425587bd9e,,candidate,existing street pair,Belmont Ave,Parkside Ave
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,15,d93dd2b538355b6752954ad5187466d5,,candidate,existing street pair,Rising Sun Avenue,Levick Street
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,16,ada94ac419b53944cc96fa25edff0b0c,,candidate,existing street pair,North Front Street,W Hunting Park Avenue
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,17,8cbd26041cdd03b1873061be960fc2d7,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,18,7243712865f58a5ee7a79129225db139,,candidate,existing street pair,Rising Sun Avenue,Adams Avenue
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,19,a013a53a45c1829239ab34b9b4b731a2,,candidate,existing street pair,Castor Avenue,Aramingo Avenue
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,20,e727e176a1c17adb7b75a0ad7747c687,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,21,6259ad9cf52d4123fb08bbc7a344d9a9,,candidate,existing street pair,Henry Avenue,Walnut Lane
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,22,1bd838ed85dc21eb8db576a9da97707a,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,23,814c88ac3b9b55b6c0b1ded22055e651,,candidate,existing street pair,Island Avenue,Lindbergh Boulevard
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,24,a21dacaeeacdf096f029ad4fcf9146eb,,candidate,existing street pair,Grant Avenue,Academy Road
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,25,ffeec0f2265a69277830ffd7396c1a93,,candidate,existing street pair,Bustleton Avenue,Byberry Road
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,26,8a35fd5cee96f301d10eb90a3fa9ac28,,candidate,existing street pair,Woodhaven Road,Knights Road
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,27,8beef7b2bd22f8d71a26ae5911614e06,,candidate,existing street pair,Byberry Road,Worthington Road
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,28,5d9cbe795cc99e892a80929c194a0043,,candidate,existing street pair,Ogontz Avenue,Stenton Avenue
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,29,f765105b1d86b527fd52d2756fa1f146,,candidate,existing street pair,Island Avenue,Bartram Avenue
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,30,1a63ffabbe8261d9eafe91b8b0bf0df7,,candidate,existing street pair,2nd St,Erie Ave
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,31,14214283a55b2a3fab8b5ebab331c908,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,32,f87b866b175cbf46e6bbc4a31738820b,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/red-light-cameras/,html,1,33,d5f73f02e8eb0a94fb915519f750942b,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2021-Red-Light-Report-compressed.pdf,pdf,3,1,c4be62a337206e3c82c948aebce55326,,proposed,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2021-Red-Light-Report-compressed.pdf,pdf,3,2,6cbfea63d3739b2de5986bfdd3d88c93,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2021-Red-Light-Report-compressed.pdf,pdf,8,3,8b17ea4a17054510ac11f298e4bfe8cd,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2021-Red-Light-Report-compressed.pdf,pdf,9,4,61911420efffe9b6888fd3933b8dd04e,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2021-Red-Light-Report-compressed.pdf,pdf,14,5,015f15223dba13ec79bcededc6c3aaf3,,proposed,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,1,0bccccb0825268d013d26a2338a728cf,,candidate,existing street pair,Roosevelt Boulevard,Grant Avenue
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,2,17bae6e689c8cfb9a6b95b5d260a1221,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,3,8f434c64e58792f84c09bd00be66710c,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,4,7d6980db7254c5a91e138f4b2ea309e0,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,5,2af5a2ab4138b075a0036696d2d3623a,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,6,0debb1145a8da5836d69d844622723a7,,candidate,existing street pair,Roosevelt Boulevard,Welsh Road
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,7,f02ebb7047b0e7af6d129af2dc5f9da7,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,8,d75088173fb83b1861abb0f8c314cf34,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,9,be5bc18d238dd939e91c9b5ae9710abf,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,10,6a427d173b387bf54a2fa6411d0495fa,,candidate,existing street pair,South 58th Street,Walnut Street
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,11,813c9b8dd8665c9250ac663ae7213997,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,12,d9e9ab65d80304acb66157439b7cd311,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,13,7243712865f58a5ee7a79129225db139,,candidate,existing street pair,Rising Sun Avenue,Adams Avenue
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,14,a013a53a45c1829239ab34b9b4b731a2,,candidate,existing street pair,Castor Avenue,Aramingo Avenue
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,15,1359566e63611bd688b41a2aeb655378,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,16,814c88ac3b9b55b6c0b1ded22055e651,,candidate,existing street pair,Island Avenue,Lindbergh Boulevard
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,2,17,a21dacaeeacdf096f029ad4fcf9146eb,,candidate,existing street pair,Grant Avenue,Academy Road
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,4,18,af0fef02bb20ed3fc188ff20701307a1,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,4,19,d5f73f02e8eb0a94fb915519f750942b,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,4,20,be5268ab637677bf0099023044ce0711,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,4,21,f13c704a8222e5f43d0f5e01a0e71c8a,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,4,22,0653198667e05eee917c61115e5128e6,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,4,23,fbafb1a4a63aa6e152fbdcf03f8279c1,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,4,24,5061fffc5fad2a0c2c91571afc48bc60,,proposed,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,4,25,88ceba6318bbb5d1c5653d7e1d88a6c0,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,6,26,42119036932afc98af3ef1143090defa,,proposed,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,6,27,814c88ac3b9b55b6c0b1ded22055e651,,candidate,existing street pair,Island Avenue,Lindbergh Boulevard
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,6,28,40585934a5773ff5a51f0f9813e5cae8,,historical,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,6,29,af0fef02bb20ed3fc188ff20701307a1,,historical,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,6,30,d5f73f02e8eb0a94fb915519f750942b,,historical,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,6,31,be5268ab637677bf0099023044ce0711,,historical,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,6,32,2f2c58cfc58b1451240c94f7070e8ff2,,historical,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,6,33,ea18b64a383e79e2a60da53f922cfd7f,,historical,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,6,34,c63c8918429fa3d1b576239d8c4154ad,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,6,35,5061fffc5fad2a0c2c91571afc48bc60,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,36,f02ebb7047b0e7af6d129af2dc5f9da7,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,37,43e2d31c01f0ddf9b55447b4acc8a1ae,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,38,17bae6e689c8cfb9a6b95b5d260a1221,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,39,cf1fe9638177af1943757b9aa3bcf92f,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,40,0bccccb0825268d013d26a2338a728cf,,candidate,existing street pair,Roosevelt Boulevard,Grant Avenue
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,41,be5bc18d238dd939e91c9b5ae9710abf,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,42,0debb1145a8da5836d69d844622723a7,,candidate,existing street pair,Roosevelt Boulevard,Welsh Road
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,43,25dfa5097cee286238ed37036177704e,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,44,3da7c95600cf86c2a9a1803922d8ee3c,,candidate,existing street pair,Roosevelt Boulevard,Rhawn Street
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,45,a013a53a45c1829239ab34b9b4b731a2,,candidate,existing street pair,Castor Avenue,Aramingo Avenue
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,46,8f434c64e58792f84c09bd00be66710c,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,47,e727e176a1c17adb7b75a0ad7747c687,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,48,2af5a2ab4138b075a0036696d2d3623a,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,49,6259ad9cf52d4123fb08bbc7a344d9a9,,candidate,existing street pair,Henry Avenue,Walnut Lane
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,50,d93dd2b538355b6752954ad5187466d5,,candidate,existing street pair,Rising Sun Avenue,Levick Street
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,51,6a427d173b387bf54a2fa6411d0495fa,,candidate,existing street pair,South 58th Street,Walnut Street
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,52,8a35fd5cee96f301d10eb90a3fa9ac28,,candidate,existing street pair,Woodhaven Road,Knights Road
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,53,1bd838ed85dc21eb8db576a9da97707a,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,54,ffeec0f2265a69277830ffd7396c1a93,,candidate,existing street pair,Bustleton Avenue,Byberry Road
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,55,f3769da8077495ba09085ad02b96a124,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,56,fa927f7bcb259b02dc29303abac289fc,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,57,56d2b0c09a7c233378444efe4fa9c179,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,58,a21dacaeeacdf096f029ad4fcf9146eb,,candidate,existing street pair,Grant Avenue,Academy Road
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,59,814c88ac3b9b55b6c0b1ded22055e651,,candidate,existing street pair,Island Avenue,Lindbergh Boulevard
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,60,7d6980db7254c5a91e138f4b2ea309e0,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,61,f765105b1d86b527fd52d2756fa1f146,,candidate,existing street pair,Island Avenue,Bartram Avenue
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,62,42119036932afc98af3ef1143090defa,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,63,1bddbec72e6ed87a0852d07940ee1ad2,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,64,8bfe419909ea60a49adecd47eb74ce43,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,65,37b778aad031c06aa0f61a2bc4ded850,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,66,7243712865f58a5ee7a79129225db139,,candidate,existing street pair,Rising Sun Avenue,Adams Avenue
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,67,939a2353a891e0a747b2c9d188a48f3b,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,68,732fe09c19154321d4fc03425587bd9e,,candidate,existing street pair,Belmont Ave,Parkside Ave
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,69,f5be5f3c351ebfd608413b4cc785884d,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,70,40585934a5773ff5a51f0f9813e5cae8,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,71,af0fef02bb20ed3fc188ff20701307a1,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,72,d5f73f02e8eb0a94fb915519f750942b,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,7,73,ade776331bb936277d71348d111d1e23,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,9,74,af0fef02bb20ed3fc188ff20701307a1,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,9,75,a54fae189a0b492f35b526a865638396,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,9,76,ade776331bb936277d71348d111d1e23,,proposed,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,9,77,40585934a5773ff5a51f0f9813e5cae8,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,9,78,d5f73f02e8eb0a94fb915519f750942b,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,9,79,ade776331bb936277d71348d111d1e23,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,11,80,f13c704a8222e5f43d0f5e01a0e71c8a,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,11,81,ea18b64a383e79e2a60da53f922cfd7f,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,11,82,5061fffc5fad2a0c2c91571afc48bc60,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,11,83,3ffb05792b7a3e279ff158252ad3a740,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf,pdf,11,84,f13c704a8222e5f43d0f5e01a0e71c8a,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/PPA-Red-Light-Camera-Report-2022-compressed.pdf,pdf,3,1,6cbfea63d3739b2de5986bfdd3d88c93,,proposed,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/PPA-Red-Light-Camera-Report-2022-compressed.pdf,pdf,3,2,af0fef02bb20ed3fc188ff20701307a1,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/PPA-Red-Light-Camera-Report-2022-compressed.pdf,pdf,3,3,d5f73f02e8eb0a94fb915519f750942b,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/PPA-Red-Light-Camera-Report-2022-compressed.pdf,pdf,3,4,08e07472cb8e13431cb2c5bae1c4f363,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/PPA-Red-Light-Camera-Report-2022-compressed.pdf,pdf,10,5,ade776331bb936277d71348d111d1e23,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/PPA-Red-Light-Camera-Report-2022-compressed.pdf,pdf,10,6,af0fef02bb20ed3fc188ff20701307a1,,candidate,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/PPA-Red-Light-Camera-Report-2022-compressed.pdf,pdf,10,7,40585934a5773ff5a51f0f9813e5cae8,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/PPA-Red-Light-Camera-Report-2022-compressed.pdf,pdf,10,8,c338ec7a6aeb62192a47914f6495f4d5,,unclear,requires review,,
+PA,Philadelphia,https://philapark.org/wp-content/uploads/PPA-Red-Light-Camera-Report-2022-compressed.pdf,pdf,16,9,0bccccb0825268d013d26a2338a728cf,,candidate,existing street pair,Roosevelt Boulevard,Grant Avenue
+VA,Richmond,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,html,1,1,622c7e9aa3d59cd6ff9045191b1deee2,,unclear,existing street pair,Fairfield Avenue,Mechanicsville Turnpike
+VA,Richmond,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,html,1,2,07cb7fad834823da180282789a37c81c,,unclear,existing street pair,Hull Street Road,East Belt Boulevard
+VA,Richmond,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,html,1,3,0e0f435d38f3d3c0928caecd8c617071,,unclear,existing street pair,Midlothian Turnpike,German School Road
+VA,Richmond,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,html,1,4,874a0287da00fe51924742732e6c825c,,unclear,existing street pair,25th Street,Main Street
+VA,Richmond,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,html,1,5,671532c87fdc7ca2e9f62e9d93125367,,unclear,existing street pair,Belvidere Street,Cary Street
+VA,Richmond,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,html,1,6,03fe14a4eabaac1b32707cda4f7f21f3,,unclear,existing street pair,Chamberlayne Avenue,Brookland Park Boulevard
+VA,Richmond,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,html,1,7,e68b6d09074b50d0d08070bff2f852a1,,unclear,existing street pair,Chamberlayne Avenue,Laburnum Avenue
+VA,Richmond,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,html,1,8,038d8aa96577669aaecb0da2a40a0e15,,unclear,existing street pair,Hull Street,Warwick Road
+VA,Richmond,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,html,1,9,91dcbd269706dfdab9140dd01138c45d,,unclear,existing street pair,Hull Street,Cowardin Avenue
+VA,Richmond,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,html,1,10,9546a25681d3b826b148368c894c683a,,unclear,existing street pair,Commerce Road,Maury Street
+CT,New Haven,https://saferoutesforall.org/speed-red-light-cameras/,html,1,1,1c930645ac1d326cbc6afab5035a2b51,,candidate,requires review,,
+CT,New Haven,https://saferoutesforall.org/speed-red-light-cameras/,html,1,2,8a487000ae77bebee59e3373f8e0dca1,,candidate,existing street pair,College Street,George Street
+CT,New Haven,https://saferoutesforall.org/speed-red-light-cameras/,html,1,3,5d5c1ce44ee2211d31ee5fa2af49a5ea,,candidate,existing street pair,Park Street,South Frontage Road
+CT,New Haven,https://saferoutesforall.org/speed-red-light-cameras/,html,1,4,0e72e43829b35eeb9e6593d3a303f957,,candidate,existing street pair,Orange Street,Edwards Street
+CT,New Haven,https://saferoutesforall.org/speed-red-light-cameras/,html,1,5,d4716cf6e60de3205ccdb1c34b80ae25,,candidate,existing street pair,Prospect Street,Highland Street
+CT,New Haven,https://saferoutesforall.org/speed-red-light-cameras/,html,1,6,946262ac7107e2e7945fa9f38f9fbd4f,,candidate,existing street pair,Quinnipiac Avenue,East Grand Avenue
+IL,Skokie,https://skokie.gov/826/Red-Light-Photo-Enforcement-Program,html,1,1,3fe5aea0a1a767ed296dfb6f48ffaf8d,,candidate,existing street pair,McCormick Blvd,Dempster St
+IL,Skokie,https://skokie.gov/826/Red-Light-Photo-Enforcement-Program,html,1,2,00240aa57fb3fe1c1da849d5b8890dd1,,candidate,existing street pair,Oakton St,McCormick Blvd
+IL,Skokie,https://skokie.gov/826/Red-Light-Photo-Enforcement-Program,html,1,3,348695cc8839ad279762840fe4da9dc5,,candidate,existing street pair,McCormick Blvd,Howard St
+MD,Takoma Park,https://takomaparkmd.gov/1999/Red-Light-Camera-Enforcement-Program,html,1,1,3680366c8d537762432ef515b84682ba,,candidate,existing street pair,University Blvd,New Hampshire Avenue
+MD,Takoma Park,https://takomaparkmd.gov/1999/Red-Light-Camera-Enforcement-Program,html,1,2,3a60101551a584aeab453ba4ca38d300,SB,candidate,existing street pair,New Hampshire Avenue,Erskine Street
+MD,Takoma Park,https://takomaparkmd.gov/1999/Red-Light-Camera-Enforcement-Program,html,1,3,cdc2b7fdc6d6bc709e650acf5c066f4b,NB,candidate,existing street pair,New Hampshire Avenue,Glenside Drive
+MD,Takoma Park,https://takomaparkmd.gov/1999/Red-Light-Camera-Enforcement-Program,html,1,4,b3f95c4590eaf98092894c3aa0be1884,NB,candidate,existing street pair,New Hampshire Avenue,Holton Lane
+MD,Takoma Park,https://takomaparkmd.gov/1999/Red-Light-Camera-Enforcement-Program,html,1,5,eb003ba8631db2db78519762c330ac6e,SB,candidate,existing street pair,New Hampshire Avenue,Ethan Allen Avenue
+MD,Takoma Park,https://takomaparkmd.gov/1999/Red-Light-Camera-Enforcement-Program,html,1,6,722ad2913e3cc56ef855b353ca30c7bf,SB,candidate,existing street pair,Piney Branch Road,Philadelphia Avenue
+MD,Takoma Park,https://takomaparkmd.gov/1999/Red-Light-Camera-Enforcement-Program,html,1,7,722ad2913e3cc56ef855b353ca30c7bf,EB,candidate,existing street pair,Piney Branch Road,Philadelphia Avenue
+MD,Anne Arundel County,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-launches-automated-red-light-traffic,html,1,1,aacf6943aaf64b12d200acfed6e3c15f,,proposed,existing street pair,Arundel Mills Boulevard,Arundel Mills Circle
+MD,Anne Arundel County,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-launches-automated-red-light-traffic,html,1,2,c59adc977b20edd417ec295fad42d0ac,,proposed,existing street pair,George Clauss Boulevard,Quarterfield Park Drive
+MD,Anne Arundel County,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-police-department-announces-activation-new,html,1,1,e6e62c122f5a9d071a888383fd8e963f,SB,proposed,requires review,,
+PA,Abington,https://www.abingtonpa.gov/DocumentCenter/View/1163/Red-Light-Photo-Enforcement-Brochure-PDF,pdf,1,1,9494ee964ec1d9406f6c33f9f9e65812,,candidate,existing street pair,Old York Road,Susquehanna Road
+PA,Abington,https://www.abingtonpa.gov/DocumentCenter/View/1163/Red-Light-Photo-Enforcement-Brochure-PDF,pdf,1,2,0bf4a31ad7b224fb5a745b611a560a25,,candidate,existing street pair,Old York Road,Old Welsh Road
+PA,Abington,https://www.abingtonpa.gov/DocumentCenter/View/1163/Red-Light-Photo-Enforcement-Brochure-PDF,pdf,1,3,f03c478a8bca7ba4e2e20bff69be84d2,,candidate,existing street pair,Fitzwatertown Road,Moreland Road
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,1,8cf45791be7eabec83fa7ff13282f1c5,NB,candidate,existing street pair,S Federal Hwy,SE 23rd Ave
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,2,8cf45791be7eabec83fa7ff13282f1c5,SB,candidate,existing street pair,S Federal Hwy,SE 23rd Ave
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,3,1fabb922c042cfcad8acb66f76af6dd6,NB,candidate,requires review,,
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,4,1fabb922c042cfcad8acb66f76af6dd6,EB,candidate,requires review,,
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,5,1fabb922c042cfcad8acb66f76af6dd6,SB,candidate,requires review,,
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,6,1fabb922c042cfcad8acb66f76af6dd6,WB,candidate,requires review,,
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,7,769f08be13a09c9b478cdd632f25a9f2,NB,candidate,requires review,,
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,8,769f08be13a09c9b478cdd632f25a9f2,SB,candidate,requires review,,
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,9,21ccd0c5ffe6951eabc7e055fdedfb76,NB,candidate,existing street pair,S Congress Ave,W Woolbright Rd
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,10,88e22fda09b79275fd58345426d52dcb,SB,candidate,requires review,,
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,11,21ccd0c5ffe6951eabc7e055fdedfb76,EB,candidate,existing street pair,S Congress Ave,W Woolbright Rd
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,12,21ccd0c5ffe6951eabc7e055fdedfb76,WB,candidate,existing street pair,S Congress Ave,W Woolbright Rd
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,13,92d96f4942450e90b781a697b193c2a7,NB,candidate,existing street pair,N Congress Ave,W Boynton Beach Blvd
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,14,623056d6d8b6f50d6036aae0bcbfc7f3,EB,candidate,requires review,,
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,15,86382566a6420288af653483d3b7ace6,SB,candidate,existing street pair,W Boynton Beach Blvd,NW 8th St
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,16,dbe535f547df4bda68169bd906f05010,EB,candidate,requires review,,
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,17,33937050c121ac8f8334e1a6fc5a9d68,EB,candidate,existing street pair,W Woolbright Rd,SW 8th St
+FL,Boynton Beach,https://www.bbpd.org/programs/photo_enforcement.php,html,1,18,86382566a6420288af653483d3b7ace6,WB,candidate,existing street pair,W Boynton Beach Blvd,NW 8th St
+IL,Burbank,https://www.burbankil.gov/186/Red-Light-Public-Safety-Program,html,1,1,960fac20520e095d2814226a54f378cf,SB,candidate,existing street pair,Cicero Avenue,79th Street
+IL,Burbank,https://www.burbankil.gov/186/Red-Light-Public-Safety-Program,html,1,2,8102aa4fb59c03d4f28fd8be15bcaf2f,SB,candidate,existing street pair,Cicero Avenue,87th Street
+IL,Burbank,https://www.burbankil.gov/186/Red-Light-Public-Safety-Program,html,1,3,960fac20520e095d2814226a54f378cf,EB,candidate,existing street pair,Cicero Avenue,79th Street
+IL,Burbank,https://www.burbankil.gov/186/Red-Light-Public-Safety-Program,html,1,4,908bdaafeb1f25cc188bd6e7262dcd56,NB,candidate,existing street pair,79th Street,Harlem Avenue
+IL,Burbank,https://www.burbankil.gov/186/Red-Light-Public-Safety-Program,html,1,5,908bdaafeb1f25cc188bd6e7262dcd56,WB,candidate,existing street pair,79th Street,Harlem Avenue
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,1,f19a163b8420499e267169024a64b8be,,mixed,existing street pair,Alma School Road,Queen Creek Road
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,2,c293f814c1c6c91bedabe30deecfc1d8,,mixed,existing street pair,Alma School Road,Ray Road
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,3,314cd1471d3159dd0581a62a33706316,,mixed,existing street pair,Alma School Road,Warner Road
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,4,607bb6db0bea0ce5016be02145d18b1f,,mixed,existing street pair,Arizona Avenue,Ray Road
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,5,793201bd1a3661b01a9125c4d68a36c3,,mixed,existing street pair,Arizona Avenue,Warner Road
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,6,7f492eb3426f49df05ed3fca1915bfe6,,mixed,existing street pair,Arizona Avenue,Ocotillo Road
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,7,6d0b11b0d0895fc57144d3f2ac5e371f,,mixed,existing street pair,Chandler Boulevard,Dobson Road
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,8,8556a3f234fc6f79f6816cb8184ed8a4,,mixed,existing street pair,Chandler Blvd,Kyrene Road
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,9,2c885194b462a02e8966ec45ab8de481,,mixed,existing street pair,McQueen Road,Queen Creek Road
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,10,4f3827d29be7cbc985019b33fc215909,,mixed,existing street pair,Ray Road,Dobson Road
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,11,a305edb5bbd1d0f68a42bbe500941f08,,mixed,requires review,,
+AZ,Chandler,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,html,1,12,2b5a98f58cbdc0fc3df7a0a706be7d1b,,mixed,existing street pair,Ray Road,Rural Road
+MD,Frederick,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras,html,1,1,2b5b2f84b924ee77d4de1f81de03ef77,,candidate,existing street pair,E Patrick Street,Monocacy Boulevard
+MD,Frederick,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras,html,1,2,5fff6ccc8dcd1a0900cc5ae2a4b42d97,,candidate,requires review,,
+MD,Frederick,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras,html,1,3,5d4f92e87395c84938c46dfa660f2190,EB,candidate,existing street pair,Route 40,Hillcrest Drive
+MD,Frederick,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras,html,1,4,ebba09675b3e55c7c408bf2ba7f85df3,,candidate,requires review,,
+MD,Frederick,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras,html,1,5,ec3390a1c770c163091f003d28a31df0,,candidate,existing street pair,Opossumtown Pike,Thomas Johnson Drive
+MD,Frederick,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras,html,1,6,c089a0e5caf59f868832eb7b1cdf5f9d,,candidate,existing street pair,W South Street,Center Street
+MD,Frederick,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras,html,1,7,51c9f988b1080308d9df4a79cb2f9273,,candidate,existing street pair,W South Street,Ice Street
+MD,Frederick,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras,html,1,8,34f3523810cc69ef55f5edbf8a65adf4,,candidate,existing street pair,W South Street,Jefferson Street
+MD,Frederick,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras,html,1,9,1054ae6ed8f24ae21406cb543bec3911,SB,candidate,requires review,,
+MD,Laurel,https://www.cityoflaurel.org/1517/Automated-Red-Light-Camera-Enforcement-P,html,1,1,24138c30ef7af700159183d573122595,SB,candidate,existing street pair,Van Dusen Road,S. Arbory Lane
+MD,Laurel,https://www.cityoflaurel.org/1517/Automated-Red-Light-Camera-Enforcement-P,html,1,2,0b5848d32b20503663f289ce809c178f,EB,candidate,requires review,,
+MD,Laurel,https://www.cityoflaurel.org/1517/Automated-Red-Light-Camera-Enforcement-P,html,1,3,160fd9450c33276839382fe788bdc172,SB,candidate,requires review,,
+MD,Laurel,https://www.cityoflaurel.org/1517/Automated-Red-Light-Camera-Enforcement-P,html,1,4,d1630d3683b95cf8edaa9f5482c2bf20,,candidate,requires review,,
+MD,Laurel,https://www.cityoflaurel.org/1517/Automated-Red-Light-Camera-Enforcement-P,html,1,5,0b5848d32b20503663f289ce809c178f,NB,candidate,requires review,,
+MD,Laurel,https://www.cityoflaurel.org/1517/Automated-Red-Light-Camera-Enforcement-P,html,1,6,db276b21bd6e0f2922532c529001cd26,EB,candidate,existing street pair,Cherry Lane,Ashford Blvd
+WA,Lake Forest Park,https://www.cityoflfp.gov/DocumentCenter/View/13212/2025-Annual-Report,pdf,15,1,350e52294fe987d87eaf5f833db75f1d,,candidate,requires review,,
+WA,Lake Forest Park,https://www.cityoflfp.gov/DocumentCenter/View/13212/2025-Annual-Report,pdf,15,2,515e7e681a66809063f203ae66d06365,,candidate,requires review,,
+WA,Lake Forest Park,https://www.cityoflfp.gov/DocumentCenter/View/13212/2025-Annual-Report,pdf,15,3,38f08d582be6bf93c57c896493a23bfc,,candidate,requires review,,
+WA,Lake Forest Park,https://www.cityoflfp.gov/DocumentCenter/View/13212/2025-Annual-Report,pdf,15,4,13bbdf14b5ab3df1045557f3ecbb902d,,unclear,requires review,,
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,1,a3c5774a9d7fa62ecb0a5794dea7ef7e,,unclear,existing street pair,Washington Blvd,Beethoven St
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,2,425133a62126ad70ead91e747f752986,,unclear,existing street pair,Washington Pl,Centinela Ave
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,3,afb3738c05ed38f5429b2baebc46fc83,,unclear,existing street pair,Washington Blvd,La Cienega Blvd
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,4,a613a39182cb48f6c459a19942586714,,unclear,existing street pair,Jefferson Blvd,Duquesne Ave
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,5,6943893f931b88ae483474b5d4356b9f,,unclear,existing street pair,Jefferson Blvd,Overland Ave
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,6,5c7491e816168c1e2626973cc386758f,,unclear,existing street pair,Jefferson Blvd,Cota St
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,7,7204435c8a5d639ea0683176b9e80edd,,unclear,existing street pair,Sepulveda Blvd,Slauson Ave
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,8,c28eff14e1afd2318473d17dad202a59,,unclear,existing street pair,Sepulveda Blvd,Green Valley Circle
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,9,d5e831f0ccddba3ab960a112eb96f630,,unclear,requires review,,
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,10,826bd20487aef47d90f4c8c21df47e0e,,unclear,existing street pair,National Blvd,Washington Blvd
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,11,e3541e0b43a2ecc541eea4d57b532d26,,unclear,existing street pair,Overland Ave,Washington Blvd
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,12,64b9b366e57737993a9b41364f3ee8b7,,unclear,existing street pair,Sepulveda Blvd,Washington Blvd
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,13,e3541e0b43a2ecc541eea4d57b532d26,,unclear,existing street pair,Overland Ave,Washington Blvd
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,14,64b9b366e57737993a9b41364f3ee8b7,,unclear,existing street pair,Sepulveda Blvd,Washington Blvd
+CA,Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,html,1,15,826bd20487aef47d90f4c8c21df47e0e,,unclear,existing street pair,National Blvd,Washington Blvd
+WA,Des Moines,https://www.desmoineswa.gov/DocumentCenter/View/1148/2025-Annual-Report-Red-Light-and-School-Safety-Traffic-Cameras-PDF,pdf,1,1,ee2b1170ba658c8a34ca3dcad455627e,SB,candidate,existing street pair,S 216 St,Pacific Hwy S
+WA,Des Moines,https://www.desmoineswa.gov/DocumentCenter/View/1148/2025-Annual-Report-Red-Light-and-School-Safety-Traffic-Cameras-PDF,pdf,1,2,ee2b1170ba658c8a34ca3dcad455627e,EB,candidate,existing street pair,S 216 St,Pacific Hwy S
+WA,Des Moines,https://www.desmoineswa.gov/DocumentCenter/View/1148/2025-Annual-Report-Red-Light-and-School-Safety-Traffic-Cameras-PDF,pdf,1,3,5be2b8c223c93fe2f7abdbc53a0ad89a,NB,candidate,requires review,,
+WA,Des Moines,https://www.desmoineswa.gov/DocumentCenter/View/1148/2025-Annual-Report-Red-Light-and-School-Safety-Traffic-Cameras-PDF,pdf,1,4,5be2b8c223c93fe2f7abdbc53a0ad89a,SB,candidate,requires review,,
+GA,Georgia DOT,https://www.dot.ga.gov/DriveSmart/SafetyOperation/SafetyOperation/Red/2024RLRPES_ANNUALREPORT.pdf,pdf,1,1,5ad09b06951e774935b2271ab27d3942,,candidate,requires review,,
+GA,Georgia DOT,https://www.dot.ga.gov/DriveSmart/SafetyOperation/SafetyOperation/Red/2024RLRPES_ANNUALREPORT.pdf,pdf,1,2,0d2112d14faddc0e40e409328e5ade49,,unclear,requires review,,
+GA,Georgia DOT,https://www.dot.ga.gov/DriveSmart/SafetyOperation/SafetyOperation/Red/2024RLRPES_ANNUALREPORT.pdf,pdf,1,3,9bd57db115bc61bb7f260852561b43d2,,unclear,requires review,,
+GA,Georgia DOT,https://www.dot.ga.gov/DriveSmart/SafetyOperation/SafetyOperation/Red/2024RLRPES_ANNUALREPORT.pdf,pdf,1,4,e9f4f5a88c52cdee1d9707b2080fbb1e,,candidate,requires review,,
+GA,Georgia DOT,https://www.dot.ga.gov/DriveSmart/SafetyOperation/SafetyOperation/Red/2024RLRPES_ANNUALREPORT.pdf,pdf,1,5,30a65729ad11f06095151d0eeed396c8,EB,candidate,requires review,,
+GA,Georgia DOT,https://www.dot.ga.gov/DriveSmart/SafetyOperation/SafetyOperation/Red/2024RLRPES_ANNUALREPORT.pdf,pdf,1,6,b10bed8a79d23d5d450e84429a0dd2b4,,historical,requires review,,
+GA,Georgia DOT,https://www.dot.ga.gov/DriveSmart/SafetyOperation/SafetyOperation/Red/2024RLRPES_ANNUALREPORT.pdf,pdf,1,7,08f9afbca2307ebb907b46e34f48ca04,SB,candidate,requires review,,
+GA,Georgia DOT,https://www.dot.ga.gov/DriveSmart/SafetyOperation/SafetyOperation/Red/2024RLRPES_ANNUALREPORT.pdf,pdf,1,8,4f03a8c91dcb392a72718b9dcfab8390,,candidate,requires review,,
+GA,Georgia DOT,https://www.dot.ga.gov/DriveSmart/SafetyOperation/SafetyOperation/Red/2024RLRPES_ANNUALREPORT.pdf,pdf,1,9,fb9d2b532e1f3aadd09d844959295d77,,unclear,requires review,,
+GA,Georgia DOT,https://www.dot.ga.gov/DriveSmart/SafetyOperation/SafetyOperation/Red/2024RLRPES_ANNUALREPORT.pdf,pdf,1,10,54962122a181578985a6d54547160c01,,unclear,requires review,,
+VA,Falls Church,https://www.fallschurchva.gov/2289/Photo-Enforcement-Program,html,1,1,585259f62c7fcf45002d732a8ae48ed6,,unclear,requires review,,
+VA,Falls Church,https://www.fallschurchva.gov/2289/Photo-Enforcement-Program,html,1,2,f4ca4fda33b175b6890ae9730ae6dc39,,historical,requires review,,
+VA,Falls Church,https://www.fallschurchva.gov/2289/Photo-Enforcement-Program,html,1,3,31de40faff9c54b5781242e5fc13c97e,,historical,requires review,,
+WA,Federal Way,https://www.federalwaywa.gov/automated-photo-enforcement-program,html,1,1,9a51c653bd4ba25972f8512e98674e6c,SB,candidate,existing street pair,S 348th Street,16th Avenue S
+WA,Federal Way,https://www.federalwaywa.gov/automated-photo-enforcement-program,html,1,2,9a51c653bd4ba25972f8512e98674e6c,EB,candidate,existing street pair,S 348th Street,16th Avenue S
+WA,Federal Way,https://www.federalwaywa.gov/automated-photo-enforcement-program,html,1,3,33208d831c04771a16df9465a786dbfb,NB,candidate,existing street pair,S 320th Street,Pacific Highway S
+WA,Federal Way,https://www.federalwaywa.gov/automated-photo-enforcement-program,html,1,4,33208d831c04771a16df9465a786dbfb,SB,candidate,existing street pair,S 320th Street,Pacific Highway S
+WA,Federal Way,https://www.federalwaywa.gov/automated-photo-enforcement-program,html,1,5,33208d831c04771a16df9465a786dbfb,WB,candidate,existing street pair,S 320th Street,Pacific Highway S
+WA,Federal Way,https://www.federalwaywa.gov/automated-photo-enforcement-program,html,1,6,a7a08ca089e92b839163bdd2f6e1b6f9,SB,candidate,existing street pair,Pacific Highway S,S 312th Street
+WA,Fife,https://www.fifewa.gov/314/Safety-Camera-Enforcement,html,1,1,c1451c045f04affd18cb108cebfd75cd,,unclear,requires review,,
+CO,Fort Collins,https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement,html,1,1,75ca80265d0dce2e770246bd56c2c5a7,,candidate,existing street pair,Drake Rd.,S. College Ave.
+CO,Fort Collins,https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement,html,1,2,22866da7a3b2497c027aca3bbbca9b34,,candidate,requires review,,
+CO,Fort Collins,https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement,html,1,3,6b1a6d625cb78dc654a98669f779965d,,candidate,existing street pair,S. Shields St.,W. Harmony Rd.
+CO,Fort Collins,https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement,html,1,4,74d6eb30bb7ae2a8d4b0dada872ec5eb,,candidate,existing street pair,S. Lemay Ave.,E. Drake Rd.
+CO,Fort Collins,https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement,html,1,5,482b6582601651e4d521aeb8b931ddf6,,candidate,existing street pair,S. Shields St.,W. Prospect Rd.
+CO,Fort Collins,https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement,html,1,6,5b187ba58d050bd50841237db6e9d4b2,,candidate,requires review,,
+FL,Lake Wales,https://www.lakewalesfl.gov/m/NewsFlash/Home/Detail/1924,html,1,1,7237e36d32666b6dc8682d6ae0987692,WB,proposed,requires review,,
+FL,Lake Wales,https://www.lakewalesfl.gov/m/NewsFlash/Home/Detail/1924,html,1,2,f63b4be7ecb69ce51732b13c14abd99e,WB,proposed,requires review,,
+FL,Lake Wales,https://www.lakewalesfl.gov/m/NewsFlash/Home/Detail/1924,html,1,3,22c8aead5c1e1c69286ba07957997a2f,WB,proposed,requires review,,
+WA,Lynnwood,https://www.lynnwoodwa.gov/Government/Departments/Public-Works/Streets-Traffic-and-Transportation/Traffic-Cameras-FAQs,html,1,1,e6265bb07d33a096907c0eb026a0f2e6,,unclear,existing street pair,Maple Road,Alderwood Mall Pkwy
+FL,Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,html,1,1,e1fa9b24d9f929e8f6edb326e0c0b5a1,EB,candidate,existing street pair,17th St,Washington Ave
+FL,Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,html,1,2,9022f27c5401db918244f9623cf1cabe,SB,candidate,existing street pair,Indian Creek Dr,Abbott Ave
+FL,Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,html,1,3,235395a6855c4c212343131144148f23,NB,candidate,existing street pair,Alton Rd,Chase Ave
+FL,Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,html,1,4,fec939642aa6540169a301a4cb9cb8ce,SB,candidate,existing street pair,Indian Creek Dr,63rd St
+FL,Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,html,1,5,9c82fec1dfa636587e55b2de26035a97,NB,candidate,requires review,,
+FL,Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,html,1,6,69688a122eec3f6b53bfb5f45737e6a2,NB,candidate,existing street pair,Indian Creek Dr,71st Street
+FL,Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,html,1,7,61228fb37f96cc0daee2a8fc9b9d95c0,WB,candidate,requires review,,
+FL,Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,html,1,8,c182def4c5a658531f805308c41534fb,WB,candidate,existing street pair,17th St,Alton Rd
+FL,Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,html,1,9,810c1e2ce31a9337e1a744c7e59060d0,EB,candidate,existing street pair,Dade Blvd,Washington Ave
+FL,Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,html,1,10,e1fa9b24d9f929e8f6edb326e0c0b5a1,SB,candidate,existing street pair,17th St,Washington Ave
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,1,1fe1022e9afd513cec96b09d543354b4,NB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,2,1dd560c73f94562e220a3e8a78379d9e,NB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,3,1dd560c73f94562e220a3e8a78379d9e,SB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,4,1dd560c73f94562e220a3e8a78379d9e,EB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,5,1dd560c73f94562e220a3e8a78379d9e,WB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,6,05079573a6c7547c6f8d244bacd0adad,NB,historical,existing street pair,NW 211th St,NW 27th Ave
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,7,3c4e6bcdb69c493c012f3bc8eb9e3dcc,NB,historical,existing street pair,NW 199th St,NW 2nd Ave
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,8,598b48413cf1300f9ce75649457e39e1,EB,historical,existing street pair,NW 207th St,NW 27th Ave
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,9,25c178c55841f4840ab6aac46f38983c,EB,historical,existing street pair,NW 199th St,NW 27th Ave
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,10,55efc378e0e69389565213a28e40c797,SB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,11,55efc378e0e69389565213a28e40c797,WB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,12,b1e26f3fe896aa8a0d6dd8a066346491,EB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,13,b1e26f3fe896aa8a0d6dd8a066346491,WB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,14,098dfcb4a3f084d74aa919e258504a83,NB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,15,f889a6721b552c24c52c8da9162f137f,EB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,16,f889a6721b552c24c52c8da9162f137f,WB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,17,ca3d70b90e41ddd10eba89d1c17e0fcf,SB,historical,requires review,,
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,18,3c4e6bcdb69c493c012f3bc8eb9e3dcc,SB,historical,existing street pair,NW 199th St,NW 2nd Ave
+FL,Miami Gardens,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF,pdf,5,19,3c4e6bcdb69c493c012f3bc8eb9e3dcc,EB,historical,existing street pair,NW 199th St,NW 2nd Ave
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,1,b39abfbede5eacb1fffc303efd26d730,EB,candidate,existing street pair,Cypress Pkwy,N Doverplum Ave
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,2,b39abfbede5eacb1fffc303efd26d730,WB,candidate,existing street pair,Cypress Pkwy,N Doverplum Ave
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,3,db1ccc9c6ed9edcfcca3edc156be5fec,NB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,4,db1ccc9c6ed9edcfcca3edc156be5fec,SB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,5,227a04bab16a2dc27e7d7140869ae76b,WB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,6,f708d74ace66111b2330f1504910ad8a,EB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,7,f708d74ace66111b2330f1504910ad8a,WB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,8,aaf34ec7cca19ae40d8cc0cefeb6b0a9,WB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,9,672d4a6692288e2845d12e4208078f9f,NB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,10,672d4a6692288e2845d12e4208078f9f,SB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,11,227a04bab16a2dc27e7d7140869ae76b,WB,unclear,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,12,f708d74ace66111b2330f1504910ad8a,WB,unclear,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,13,e0e4bbacf0777ad8385b98a7394ca2e3,NB,candidate,existing street pair,N Poinciana Blvd,Oren Brown Rd
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,14,e0e4bbacf0777ad8385b98a7394ca2e3,SB,candidate,existing street pair,N Poinciana Blvd,Oren Brown Rd
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,15,e0e4bbacf0777ad8385b98a7394ca2e3,WB,candidate,existing street pair,N Poinciana Blvd,Oren Brown Rd
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,16,a95ad6951121a59b581b41a6b079566e,EB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,17,2c57dc22e73b10c2dee8fe173071202e,NB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,18,2c57dc22e73b10c2dee8fe173071202e,SB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,19,2c57dc22e73b10c2dee8fe173071202e,EB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,20,2c57dc22e73b10c2dee8fe173071202e,WB,candidate,requires review,,
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,21,05b15657ff9d3e3e3e0c64d18fd820eb,NB,candidate,existing street pair,N Narcoossee Rd,Jack Brack Rd
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,22,05b15657ff9d3e3e3e0c64d18fd820eb,SB,candidate,existing street pair,N Narcoossee Rd,Jack Brack Rd
+FL,Osceola County,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,pdf,1,23,05b15657ff9d3e3e3e0c64d18fd820eb,WB,candidate,existing street pair,N Narcoossee Rd,Jack Brack Rd
+FL,Pinecrest,https://www.pinecrest-fl.gov/Government/Police/Red-Light-Camera-Safety-Program,html,1,1,7d36c58364434ffd2b581979bf5588f7,,unclear,requires review,,
+FL,Pinecrest,https://www.pinecrest-fl.gov/Government/Police/Red-Light-Camera-Safety-Program,html,1,2,d3c4b1a93594fb5b94d6a356b14e3f95,,candidate,requires review,,
+FL,Pinecrest,https://www.pinecrest-fl.gov/Government/Police/Red-Light-Camera-Safety-Program,html,1,3,3a5fd03696b3f01b6faa4bd7a34cd0ec,,candidate,requires review,,
+FL,Pinecrest,https://www.pinecrest-fl.gov/Government/Police/Red-Light-Camera-Safety-Program,html,1,4,a792ad7d92be5b558eeefeff776c4e52,,candidate,requires review,,
+FL,Pinecrest,https://www.pinecrest-fl.gov/Government/Police/Red-Light-Camera-Safety-Program,html,1,5,8a755e72160795e7a4b1be05b318996f,,candidate,requires review,,
+FL,Pinecrest,https://www.pinecrest-fl.gov/Government/Police/Red-Light-Camera-Safety-Program,html,1,6,8bbf60066ec43f77928412fda4f71320,,candidate,requires review,,
+FL,City of Sunny Isles Beach,https://www.sibfl.gov/City-Hall/Sunny-News/2024-Announcements/City-of-Sunny-Isles-Beach-to-Begin-Intersection-Safety-Camera-Program,html,1,1,2f7561bc55a55ec6ade1b2484691cab6,,proposed,existing street pair,183rd St,Collins Ave
+FL,City of Sunny Isles Beach,https://www.sibfl.gov/City-Hall/Sunny-News/2024-Announcements/City-of-Sunny-Isles-Beach-to-Begin-Intersection-Safety-Camera-Program,html,1,2,495c0ba2aeb47b517476e89c1bd0e178,SB,unclear,existing street pair,193rd St,Collins Ave
+FL,City of Sunny Isles Beach,https://www.sibfl.gov/City-Hall/Sunny-News/2024-Announcements/City-of-Sunny-Isles-Beach-to-Begin-Intersection-Safety-Camera-Program,html,1,3,68e8d99ff81d79226e30df6ba54187c3,,proposed,existing street pair,Collins Ave,159th St
+FL,Sunny Isles Beach,https://www.sibfl.gov/Public-Safety/Traffic-Pedestrian-Safety/Intersection-Safety-Camera-Program,html,1,1,2f7561bc55a55ec6ade1b2484691cab6,,unclear,existing street pair,183rd St,Collins Ave
+FL,Sunny Isles Beach,https://www.sibfl.gov/Public-Safety/Traffic-Pedestrian-Safety/Intersection-Safety-Camera-Program,html,1,2,495c0ba2aeb47b517476e89c1bd0e178,SB,unclear,existing street pair,193rd St,Collins Ave
+FL,Sunny Isles Beach,https://www.sibfl.gov/Public-Safety/Traffic-Pedestrian-Safety/Intersection-Safety-Camera-Program,html,1,3,68e8d99ff81d79226e30df6ba54187c3,,unclear,existing street pair,Collins Ave,159th St
+FL,Sunny Isles Beach,https://www.sibfl.gov/Public-Safety/Traffic-Pedestrian-Safety/Intersection-Safety-Camera-Program,html,1,4,8fe192ba5e7e7b329456954af38ff2ac,,unclear,existing street pair,Collins Ave,167th St
+FL,Sunny Isles Beach,https://www.sibfl.gov/Public-Safety/Traffic-Pedestrian-Safety/Intersection-Safety-Camera-Program,html,1,5,7f7504b52f600ea532e1ce111bb7ea2f,,unclear,requires review,,
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,1,bd9f643dde3b91485ff79a1ec8781727,EB,candidate,existing street pair,N. Nebraska Avenue,E. Fowler Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,2,52ee5a303bd6afc9f7d701a1666d297e,WB,candidate,existing street pair,E. Busch Boulevard,N. Nebraska Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,3,52ee5a303bd6afc9f7d701a1666d297e,SB,candidate,existing street pair,E. Busch Boulevard,N. Nebraska Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,4,bd9f643dde3b91485ff79a1ec8781727,NB,candidate,existing street pair,N. Nebraska Avenue,E. Fowler Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,5,1ed3f199b10e4708e276b75a60699cf5,WB,candidate,existing street pair,N. Nebraska Avenue,E. Hillsborough Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,6,1ed3f199b10e4708e276b75a60699cf5,NB,candidate,existing street pair,N. Nebraska Avenue,E. Hillsborough Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,7,8502bcb4ba358236c29ddd42077dcc77,EB,candidate,existing street pair,N. 40th Street,E. Hillsborough Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,8,8502bcb4ba358236c29ddd42077dcc77,WB,candidate,existing street pair,N. 40th Street,E. Hillsborough Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,9,8502bcb4ba358236c29ddd42077dcc77,NB,candidate,existing street pair,N. 40th Street,E. Hillsborough Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,10,fa7064a79e45c1ec594b72817f0e7537,EB,candidate,existing street pair,E. Hillsborough Ave,N. 22nd Street
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,11,fa7064a79e45c1ec594b72817f0e7537,WB,candidate,existing street pair,E. Hillsborough Ave,N. 22nd Street
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,12,64f14bdf7d484cff877d6c8964be2283,EB,candidate,existing street pair,W. Waters Avenue,N. Florida Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,13,5377ba012e0884344be640cc64841e60,SB,candidate,existing street pair,N. Florida Avenue,E. Waters Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,14,5377ba012e0884344be640cc64841e60,NB,candidate,existing street pair,N. Florida Avenue,E. Waters Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,15,693a4f129c095088a72c81ac7e294710,SB,candidate,existing street pair,E. Busch Boulevard,N. Florida Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,16,693a4f129c095088a72c81ac7e294710,EB,candidate,existing street pair,E. Busch Boulevard,N. Florida Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,17,693a4f129c095088a72c81ac7e294710,WB,candidate,existing street pair,E. Busch Boulevard,N. Florida Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,18,5b21827f8f4ef98233e8d1c771f9a15f,WB,candidate,existing street pair,W. Waters Avenue,N. Armenia Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,19,5b21827f8f4ef98233e8d1c771f9a15f,SB,candidate,existing street pair,W. Waters Avenue,N. Armenia Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,20,5b21827f8f4ef98233e8d1c771f9a15f,EB,candidate,existing street pair,W. Waters Avenue,N. Armenia Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,21,89644abb3b1184539ae832b5fc7be8c0,NB,candidate,existing street pair,N. Armenia Avenue,W. Hillsborough Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,22,73691fff2896925b7845859f13e90619,SB,candidate,existing street pair,N. Himes Avenue,W. Hillsborough Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,23,18021425a6dbae2ac941b649772791f0,NB,candidate,existing street pair,N. Lois Avenue,W. Hillsborough Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,24,6d2a3802f8900e2ca9126bed47229ae5,EB,candidate,existing street pair,S. 50th Street,E. Adamo Drive
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,25,6d2a3802f8900e2ca9126bed47229ae5,NB,candidate,existing street pair,S. 50th Street,E. Adamo Drive
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,26,6d2a3802f8900e2ca9126bed47229ae5,SB,candidate,existing street pair,S. 50th Street,E. Adamo Drive
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,27,679606f587473937318e1e5eb60b5344,EB,candidate,existing street pair,W. Kennedy Boulevard,N. Ashley Drive
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,28,cd1ca560233134ea4429c03264299744,EB,candidate,existing street pair,S. Dale Mabry Highway,W. Kennedy Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,29,cd1ca560233134ea4429c03264299744,NB,candidate,existing street pair,S. Dale Mabry Highway,W. Kennedy Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,30,0d680c99ac9abeab13419505141ccc9d,SB,candidate,existing street pair,S. Dale Mabry Highway,W. Gandy Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,31,0d680c99ac9abeab13419505141ccc9d,EB,candidate,existing street pair,S. Dale Mabry Highway,W. Gandy Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,32,e1fa02cdc2fc7134688c754d1aa9cdd7,EB,candidate,existing street pair,N Dale Mabry Hwy,W Columbus Dr
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,33,e1fa02cdc2fc7134688c754d1aa9cdd7,WB,candidate,existing street pair,N Dale Mabry Hwy,W Columbus Dr
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,34,f2bade6306a72b9f734e5791cb1ef953,SB,candidate,existing street pair,W. Gandy Boulevard,S. Manhattan Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,35,f2bade6306a72b9f734e5791cb1ef953,EB,candidate,existing street pair,W. Gandy Boulevard,S. Manhattan Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,36,f2bade6306a72b9f734e5791cb1ef953,WB,candidate,existing street pair,W. Gandy Boulevard,S. Manhattan Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,37,df3a1655ccbf8d505fe295a8e8da969e,WB,candidate,existing street pair,S. Westshore Boulevard,W. Gandy Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,38,df3a1655ccbf8d505fe295a8e8da969e,EB,candidate,existing street pair,S. Westshore Boulevard,W. Gandy Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,39,df3a1655ccbf8d505fe295a8e8da969e,NB,candidate,existing street pair,S. Westshore Boulevard,W. Gandy Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,40,52ee5a303bd6afc9f7d701a1666d297e,EB,candidate,existing street pair,E. Busch Boulevard,N. Nebraska Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,41,0d680c99ac9abeab13419505141ccc9d,NB,candidate,existing street pair,S. Dale Mabry Highway,W. Gandy Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,42,cd1ca560233134ea4429c03264299744,SB,candidate,existing street pair,S. Dale Mabry Highway,W. Kennedy Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,43,36cfedec0bce7d369c9cdb0e9d34b75e,EB,candidate,existing street pair,N. 30th Street,E. Fowler Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,44,36cfedec0bce7d369c9cdb0e9d34b75e,WB,candidate,existing street pair,N. 30th Street,E. Fowler Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,45,36cfedec0bce7d369c9cdb0e9d34b75e,NB,candidate,existing street pair,N. 30th Street,E. Fowler Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,46,36cfedec0bce7d369c9cdb0e9d34b75e,SB,candidate,existing street pair,N. 30th Street,E. Fowler Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,47,f716085d2d211340524f3431c71223f3,NB,candidate,existing street pair,W. Kennedy Boulevard,S. Howard Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,48,f716085d2d211340524f3431c71223f3,EB,candidate,existing street pair,W. Kennedy Boulevard,S. Howard Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,49,68a8cff6b5d8d9990e544fac6233a5a3,WB,candidate,existing street pair,E. Hillsborough Avenue,N. Florida Avenue
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,50,fcf80470b0d4656684081f6cfea55e0f,SB,candidate,existing street pair,W. Kennedy Boulevard,N. Westshore Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,51,fcf80470b0d4656684081f6cfea55e0f,EB,candidate,existing street pair,W. Kennedy Boulevard,N. Westshore Boulevard
+FL,Tampa,https://www.tampa.gov/police/info/stop-on-red-tampa,html,1,52,fcf80470b0d4656684081f6cfea55e0f,WB,candidate,existing street pair,W. Kennedy Boulevard,N. Westshore Boulevard
+FL,Hillsborough County,https://www.teamhcso.com/Section/2fb03402-268e-40ba-a212-3a394b59f707/Red-Light-Cameras,html,1,1,d887d2700160630f121a6ac5782053b5,NB,candidate,existing street pair,Bloomingdale Avenue,Bell Shoals Road
+FL,Hillsborough County,https://www.teamhcso.com/Section/2fb03402-268e-40ba-a212-3a394b59f707/Red-Light-Cameras,html,1,2,1ef250845622820aa50904da47aa1bfc,,candidate,existing street pair,Fletcher Avenue,Bruce B. Downs Boulevard
+FL,Hillsborough County,https://www.teamhcso.com/Section/2fb03402-268e-40ba-a212-3a394b59f707/Red-Light-Cameras,html,1,3,0b1c0ca487bf79212feb111a16d3ca02,EB,candidate,requires review,,
+FL,Hillsborough County,https://www.teamhcso.com/Section/2fb03402-268e-40ba-a212-3a394b59f707/Red-Light-Cameras,html,1,4,20c5b6097391b0254e53c8685dbbfe07,,candidate,existing street pair,Waters Avenue,Anderson Road
+FL,Hillsborough County,https://www.teamhcso.com/Section/2fb03402-268e-40ba-a212-3a394b59f707/Red-Light-Cameras,html,1,5,e75ea9c077269394959650513c525aef,,candidate,requires review,,

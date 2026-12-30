@@ -29,7 +29,7 @@ FL,Hillsborough County,mapped,5,0,fl-hcso fl-state-hillsborough-county
 FL,Key Biscayne,mapped,1,0,fl-state-key-biscayne
 FL,Kissimmee,mapped,10,0,fl-state-kissimmee
 FL,Lake Hamilton,mapped,1,0,fl-state-lake-hamilton
-FL,Lakeland,mapped,9,0,fl-lake fl-state-lakeland
+FL,Lakeland,mapped,12,0,fl-lake fl-state-lakeland
 FL,Lake Wales,mapped,3,0,fl-lw
 FL,Maitland,source held,0,0,fl-state-maitland
 FL,Medley,mapped,4,0,fl-state-medley
@@ -42,7 +42,7 @@ FL,Ocoee,mapped,6,0,fl-state-ocoee
 FL,Opa-Locka,mapped,3,0,fl-state-opa-locka
 FL,Orange County,mapped,35,0,fl-oc fl-state-orange-county
 FL,Orange Park,mapped,3,0,fl-state-orange-park
-FL,Orlando,mapped,25,0,fl-state-orlando
+FL,Orlando,mapped,25,4,fl-state-orlando
 FL,Osceola County,mapped,8,0,fl-osc fl-state-osceola-county
 FL,Pensacola,mapped,4,0,fl-state-pensacola
 FL,Pinecrest,mapped,7,1,fl-pc fl-pcpd fl-state-pinecrest
@@ -59,11 +59,15 @@ FL,Winter Park,mapped,6,0,fl-state-winter-park
 HI,Honolulu,mapped,10,0,us-hi
 IA,Council Bluffs,mapped,7,0,gis-bluffs
 IA,Davenport,mapped,5,0,nat-davenport
+IA,Sioux City,mapped,6,0,city-sioux
 IL,Burbank,mapped,3,0,gis-burbank
 IL,Chicago,mapped,155,0,nat-chicago
 IL,Skokie,mapped,3,0,gis-skokie
+IL,Willowbrook,mapped,3,0,city-willowbrook
 LA,New Orleans,mapped,7,0,nat-orleans
+MD,Anne Arundel County,mapped,3,0,dated-aaco-expansion dated-aaco-launch
 MD,Baltimore,mapped,99,0,nat-baltimore
+MD,Cottage City,mapped,1,0,city-cottage
 MD,Frederick,mapped,7,0,gis-frederick
 MD,Howard County,mapped,17,0,city-howard
 MD,Landover Hills,mapped,1,0,gis-landover
@@ -76,19 +80,30 @@ NY,White Plains,mapped,11,0,gis-white
 NY,Yonkers,mapped,17,0,gis-yonkers
 OR,Medford,mapped,5,0,nat-medford
 OR,Portland,mapped,11,0,city-portland
+PA,Abington Township,mapped,3,0,dated-abington
+PA,Bensalem Township,mapped,1,0,dated-bensalem
+PA,Montgomery Township,mapped,1,0,dated-montgomery
 PA,Philadelphia,mapped,25,0,nat-phila
+PA,Warrington Township,mapped,2,0,dated-warrington
 RI,Providence,source held,0,0,us-ri
 TN,Knoxville,mapped,11,0,us-tn
 VA,Arlington,mapped,4,0,gis-ar
 VA,Chesapeake,mapped,6,0,nat-chesapeake
 VA,Fairfax,mapped,4,0,gis-fairfax
+VA,Falls Church,mapped,2,0,city-falls
+VA,Newport News,mapped,3,0,city-newport
+VA,Norfolk,mapped,3,0,city-norfolk
 VA,Richmond,mapped,10,0,city-richmond
 VA,Virginia Beach,mapped,11,0,nat-vb
 WA,Bellevue,mapped,3,0,gis-belle
+WA,Bremerton,mapped,5,0,city-bremerton
+WA,Des Moines,mapped,2,0,city-desmoines
 WA,Edmonds,mapped,1,0,gis-edmonds
 WA,Everett,mapped,5,0,gis-everett
 WA,Federal Way,mapped,3,0,gis-federal
 WA,Fife,mapped,5,0,gis-fife
+WA,Lake Forest Park,mapped,2,0,city-lfp
+WA,Lynnwood,mapped,7,0,city-lynnwood
 WA,Renton,mapped,5,0,gis-rent
 WA,Seattle,mapped,23,0,nat-seattle
 WA,Tacoma,mapped,7,0,nat-tacoma
