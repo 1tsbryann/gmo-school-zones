@@ -212,5 +212,318 @@
     "state": "CT",
     "unit": "listed intersections",
     "url": "https://saferoutesforall.org/speed-red-light-cameras/"
+  },
+  {
+    "bounds": [
+      36.8,
+      -76.36,
+      36.99,
+      -76.14
+    ],
+    "county": "51710",
+    "id": "city-norfolk",
+    "interval": 7,
+    "jurisdiction": "Norfolk",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "minimum": 3,
+      "required": "PhotoSafe Red Light RED Means STOP!",
+      "separator": " and ",
+      "start": "PhotoSafe Intersections",
+      "stop": "The Violation"
+    },
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "VA",
+    "unit": "listed intersections",
+    "url": "https://www.norfolk.gov/2617/PhotoSafe-Red-Light"
+  },
+  {
+    "bounds": [
+      36.9,
+      -76.68,
+      37.27,
+      -76.33
+    ],
+    "county": "51700",
+    "id": "city-newport",
+    "interval": 7,
+    "jurisdiction": "Newport News",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "activationDelay": 30,
+      "minimum": 3,
+      "required": "Photo Red Enforcement Detail",
+      "separator": " at ",
+      "start": "Newport News Intersections Approved by VDOT for Camera Enforcement:",
+      "stop": "The intersections are listed in the order of camera activation."
+    },
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "VA",
+    "unit": "listed intersections",
+    "url": "https://www.nnva.gov/429/PHOTOSafe-Intersections"
+  },
+  {
+    "bounds": [
+      47.766,
+      -122.36,
+      47.87,
+      -122.22
+    ],
+    "county": "53061",
+    "id": "city-lynnwood",
+    "interval": 7,
+    "jurisdiction": "Lynnwood",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "minimum": 9,
+      "required": "Automated Traffic Safety Cameras",
+      "separator": " / ",
+      "start": "Red Light Camera Locations:",
+      "stop": "School Zone Enforcement Locations:"
+    },
+    "place": "5340840",
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "WA",
+    "stateRouteNames": [
+      "Hwy"
+    ],
+    "unit": "listed intersections",
+    "url": "https://www.lynnwoodwa.gov/Government/Departments/Public-Works/Streets-Traffic-and-Transportation/Traffic-Cameras-FAQs"
+  },
+  {
+    "bounds": [
+      42.38,
+      -96.55,
+      42.59,
+      -96.26
+    ],
+    "county": "19193",
+    "id": "city-sioux",
+    "interval": 7,
+    "jurisdiction": "Sioux City",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "minimum": 6,
+      "parenHeading": true,
+      "required": "Red-Light Intersection Traffic Enforcement",
+      "separator": " and ",
+      "speedNotice": "Since July of 2020, the speed cameras have no longer been in use on I-29 in Sioux City.",
+      "start": "Red Light Camera Locations",
+      "stop": "Speed Camera Locations"
+    },
+    "place": "1973335",
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "IA",
+    "unit": "reported red-light approaches",
+    "url": "https://www.sioux-city.org/720/Photo-Enforcement"
+  },
+  {
+    "bounds": [
+      38.927,
+      -76.96,
+      38.952,
+      -76.929
+    ],
+    "county": "24033",
+    "id": "city-cottage",
+    "interval": 7,
+    "jurisdiction": "Cottage City",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "minimum": 2,
+      "required": "Red Light cameras are currently deployed",
+      "separator": " at ",
+      "start": "Red Light cameras are currently deployed in the following locations:",
+      "stop": "All captured violations are verified by a police officer"
+    },
+    "place": "2420050",
+    "placeBoundary": true,
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "MD",
+    "unit": "listed intersections",
+    "url": "https://www.cottagecitymd.gov/184/Speed-and-Red-Light-Violations"
+  },
+  {
+    "bounds": [
+      41.695,
+      -88.01,
+      41.816,
+      -87.9
+    ],
+    "county": "17043",
+    "id": "city-willowbrook",
+    "interval": 7,
+    "jurisdiction": "Willowbrook",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "minimum": 3,
+      "required": "violating red light signals",
+      "separator": " / ",
+      "start": "Cameras are currently being used at three intersections:",
+      "stop": "Additional intersections"
+    },
+    "place": "1781919",
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "IL",
+    "stateRouteNames": [
+      "Route"
+    ],
+    "unit": "listed intersections",
+    "url": "https://www.willowbrookil.org/256/Locations-of-Cameras"
+  },
+  {
+    "bounds": [
+      47.323,
+      -122.362,
+      47.434,
+      -122.28
+    ],
+    "context": "https://www.desmoineswa.gov/258/Traffic-Photo-Enforcement-Program",
+    "county": "53033",
+    "id": "city-desmoines",
+    "interval": 7,
+    "jurisdiction": "Des Moines",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "contextDigest": "1ea2022ec089b0b70b638c29a32c35ed93a10036d0500302af65f3a9ec536061",
+      "contextStart": "Traffic Photo Enforcement Program Q & A",
+      "contextStop": "School Zone Camera Q and A",
+      "documentDigest": "f33ae61b5f47e367ecf170e8be6e206dc41a7ce2e020b8250f673e8ca4e1e828",
+      "minimum": 7,
+      "page": 1,
+      "pdf": "approaches",
+      "pinned": "fd2893710b5326d9e7e8785740c61472c897e789afad373336c9e9aa03a821a2",
+      "required": "Des Moines Police Department – Photo Enforcement 2025 Annual Report",
+      "separator": " @ ",
+      "start": "Red Light Camera Infractions Collisions",
+      "staticUntil": "2027-02-28",
+      "stop": "The city currently operates automated speed enforcement cameras"
+    },
+    "place": "5317635",
+    "placeBoundary": true,
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "WA",
+    "unit": "reported red-light approaches",
+    "url": "https://www.desmoineswa.gov/DocumentCenter/View/1148/2025-Annual-Report-Red-Light-and-School-Safety-Traffic-Cameras-PDF"
+  },
+  {
+    "bounds": [
+      47.722,
+      -122.34,
+      47.79,
+      -122.23
+    ],
+    "context": "https://www.cityoflfp.gov/433/Photo-Enforcement-Program",
+    "county": "53033",
+    "id": "city-lfp",
+    "interval": 7,
+    "jurisdiction": "Lake Forest Park",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "contextDigest": "eb722ab76dcdc08616f775004183a062e55245f57898bde78d2354c91f1a2dd2",
+      "contextStart": "The red light cameras are installed at the following intersections",
+      "contextStop": "School Zone Enforcement",
+      "documentDigest": "fe0c5aaffc4191f3f1fb8b7ed5ea1d2af4c4e58e18726ed92101226a54e3cb8e",
+      "minimum": 3,
+      "page": 15,
+      "pdf": "bullet",
+      "pinned": "3822a0c2c30d788ee1e9082d127321f2be633fea9ce07bbcca4cc5329c419b62",
+      "required": "Traffic Safety Photo Enforcement",
+      "separator": " at ",
+      "start": "The city currently operates three red-light camera locations. These include:",
+      "staticUntil": "2027-02-28",
+      "stop": "Red Light Camera"
+    },
+    "place": "5337270",
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "WA",
+    "unit": "listed intersections",
+    "url": "https://www.cityoflfp.gov/DocumentCenter/View/13212/2025-Annual-Report"
+  },
+  {
+    "bounds": [
+      38.86,
+      -77.2,
+      38.91,
+      -77.12
+    ],
+    "county": "51610",
+    "id": "city-falls",
+    "interval": 7,
+    "jurisdiction": "Falls Church",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "effective": "2026-11-20",
+      "minimum": 2,
+      "pinned": "86b2389ddafe2a5899288ca02293629236ca42fd286bea651e6dfc13dfa6c8eb",
+      "required": "At the conclusion of the warning period on Friday, November 20, 2026, violations will result",
+      "roadPairs": true,
+      "separator": " and ",
+      "start": "two red-light safety cameras to the intersections of",
+      "staticUntil": "2027-02-28",
+      "stop": ". The relocated red-light safety cameras will be activated"
+    },
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "VA",
+    "unit": "listed intersections",
+    "url": "https://www.fallschurchva.gov/2289/Photo-Enforcement-Program"
+  },
+  {
+    "bounds": [
+      47.52,
+      -122.77,
+      47.65,
+      -122.59
+    ],
+    "context": "https://www.bremertonwa.gov/1405/Automated-Traffic-Safety-Program",
+    "county": "53035",
+    "exhibit": "https://www.bremertonwa.gov/ImageRepository/Document?documentId=12824",
+    "id": "city-bremerton",
+    "interval": 7,
+    "jurisdiction": "Bremerton",
+    "license": "Selected municipal enforcement facts only. Independent intersection references from U.S. Census Bureau public-domain TIGER/Line edges. No city maps, images, layouts or narrative.",
+    "parse": {
+      "contextDigest": "99ab39b7b583ffe1f9482539a6b222e046061415607476617c3e5e996bd65c80",
+      "contextStart": "The City of Bremerton Automated Traffic Safety Program",
+      "contextStop": "The 2025-2027 Automated Traffic Safety Project Updates",
+      "documentDigest": "48bb138e4d11315f9008c38580d2fdcf96f78a54fe4df45b1094d14a41193c46",
+      "exhibitDigest": "9bb311cff790ce1aa155be98965aa7346480c85e2f03b008f52d80dbc4a3f175",
+      "firstYear": 2006,
+      "lastYear": 2024,
+      "minimum": 5,
+      "page": 1,
+      "pdf": "series",
+      "pinned": "e40fac9f494d7ccfd3e824cdf376136d4c33114da6d38b3b7a8c0095887fa2be",
+      "required": "BPD Yearly Traffic Accident Statistics",
+      "separator": " *(?:&|/) *",
+      "start": "BPD Yearly Traffic Accident Statistics",
+      "staticUntil": "2027-02-28",
+      "stop": "<end-of-report-page>"
+    },
+    "place": "5307695",
+    "reviewThrough": "2027-03-30",
+    "roadEdition": 2026,
+    "shortLicense": "Municipal facts and public-domain U.S. Census TIGER/Line 2026.",
+    "state": "WA",
+    "unit": "listed intersections",
+    "url": "https://www.bremertonwa.gov/DocumentCenter/View/2603/Yearly-Traffic-Accident-and-Notice-of-Infraction-Statistics-at-Redflex-Camera-Intersections-PDF?bidId="
   }
 ]

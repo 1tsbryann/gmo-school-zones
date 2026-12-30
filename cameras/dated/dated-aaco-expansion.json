@@ -1,0 +1,71 @@
+{
+  "records": [
+    {
+      "edges": [
+        [
+          606927191,
+          640566206
+        ],
+        [
+          606927189,
+          657690278
+        ]
+      ],
+      "expires": "2027-03-29",
+      "heading": 180,
+      "id": "dated-aaco-expansion:8eb867bdc0cdbf88ee591a65",
+      "label": "Ritchie Highway & Ordnance Road",
+      "lat": 39.193814,
+      "lon": -76.613564,
+      "node": 403906697,
+      "precision": "intersection",
+      "roads": [
+        "RITCHIE HWY",
+        "W ORDNANCE RD"
+      ],
+      "source": "dated-aaco-expansion",
+      "spreadMeters": 22.0,
+      "start": "2026-07-16",
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "activation": "2026-07-16",
+      "bounds": [
+        38.68,
+        -76.87,
+        39.3,
+        -76.39
+      ],
+      "corroboration": "https://www.aacounty.org/police-department/automated-traffic-enforcement-red-light-camera-program",
+      "county": "24003",
+      "date": "2026-12-30",
+      "geometrySources": {
+        "EDGES": {
+          "sha256": "9811b2b6faccb963889627136fcd842d046a117aa99abd500930283f07c797ba",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_24003_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "4b0eba407efd3b7509ef1bd01f38fb9e8566932c9e839a06e748bbbaf5f37eec",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_24003_featnames.zip"
+        }
+      },
+      "id": "dated-aaco-expansion",
+      "interval": 14,
+      "jurisdiction": "Anne Arundel County",
+      "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+      "policyDigest": "e25dc9dd5c2b47dcf5e1e4f63534b2c8e7aad3d942d40bc57b1c38bc2890e5e6",
+      "receipt": "6773eda86de08365dab02542498e1cc74f47d95fe746ea749f5831724a256fbb",
+      "reported": 1,
+      "reviewThrough": "2027-03-29",
+      "roadEdition": 2026,
+      "state": "MD",
+      "statusCounts": {
+        "confirmed": 1
+      },
+      "unit": "Police activation notice movements",
+      "url": "https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-police-department-announces-activation-new"
+    }
+  ]
+}

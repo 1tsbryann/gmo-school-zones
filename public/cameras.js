@@ -68,6 +68,15 @@ function render(doc) {
       el('audit-summary').textContent = count(d.inventoryProcessed) + ' of ' + count(d.possibleInventories) +
         ' inventory leads classified. A map can repeat another dataset or combine several camera types. New sources require confirmation of the operator, reuse rights, current status and road locations.'
     }
+    if (d.documents && el('document-scan')) {
+      const docs = d.documents
+      el('document-scan').hidden = false
+      el('document-totals').textContent = count(docs.pdf || 0)+' PDFs and '+count(docs.html || 0)+
+        ' webpages read. The text reader found '+count(docs.rows)+' references to '+count(docs.pairs)+
+        ' distinct street pairs grouped by agency. '+count(docs.match)+' pairs match street names already on file.'
+      el('document-holds').textContent = 'These totals include historical and proposed locations. Only verified records count toward coverage. '+
+        count(docs.limited || 0)+' limited reads, '+count(docs.failed || 0)+' unavailable, '+count(docs.deferred || 0)+' pending.'
+    }
     el('research-health').textContent = count(d.governmentExamined) + ' of ' + count(d.governmentPool) +
       ' eligible .gov domains attempted, including ' + count(d.governmentFailed) + ' unavailable or deferred. ' +
       count(d.governmentAttempts) + ' attempted in this run. ' + (d.governmentRetried ? count(d.governmentRecovered) + ' of ' + count(d.governmentRetried) + ' previous failures recovered. ' : '') + count(d.expiring) + (d.expiring === 1 ? ' source has' : ' sources have') + ' records expiring within 14 days.' + (d.errors.length ? ' Checks held: ' + d.errors.join(', ') + '.' : '')

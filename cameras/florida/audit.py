@@ -13,7 +13,7 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-from feed import RECEIPTS, build, digest, monitor, require, tables, topology
+from feed import RECEIPTS, build, digest, monitor, paired_fl, require, tables, topology
 
 
 def canonical(city):
@@ -156,7 +156,28 @@ def replay(folder, data):
                     f"roster mismatch {snapshot} {row['id']}",
                 )
                 matched += 1
-        print(snapshot, "matched", matched, "of", supported, "other rows held", len(previous) - supported)
+        print(
+            snapshot, "matched", matched, "of", supported, "other rows held", len(previous) - supported
+        )
+
+
+def replay_pair(folder, data):
+    source = next(s for s in data["sources"] if "pairedReceipt" in s)
+    paths = {
+        source["url"]: "police.html",
+        source["priorList"]: "prior.pdf",
+        source["laterList"]: "later.pdf",
+    }
+    rows = [r for r in data["records"] if r["source"] == source["id"]]
+    inputs = paired_fl.check(source, rows, lambda url: (folder / paths[url]).read_bytes())
+    result = paired_fl.replay(
+        source,
+        rows,
+        inputs,
+        (folder / ("tl_2026_" + source["countyFips"] + "_edges.zip")).read_bytes(),
+        (folder / "tl_2026_12_place.zip").read_bytes(),
+    )
+    print("Matched reviewed approaches to police HTML, both PDFs and Census paths", len(result))
 
 
 if __name__ == "__main__":
@@ -164,10 +185,13 @@ if __name__ == "__main__":
     parser.add_argument("--annual", type=Path)
     parser.add_argument("--edges", type=Path)
     parser.add_argument("--replay", type=Path)
+    parser.add_argument("--pair", type=Path)
     args = parser.parse_args()
-    if not (args.annual or args.edges or args.replay):
+    if not (args.annual or args.edges or args.replay or args.pair):
         parser.error("supply --annual, --edges or --replay")
     data = build()
+    if args.pair:
+        replay_pair(args.pair, data)
     if args.annual:
         annual(args.annual, data)
     if args.edges:

@@ -18,10 +18,11 @@ from pathlib import Path
 
 if __package__:
     from . import monitor_fl as monitor
+    from . import paired_fl, topology
     from . import tables_fl as tables
-    from . import topology
 else:
     import monitor_fl as monitor
+    import paired_fl
     import tables_fl as tables
     import topology
 
@@ -64,7 +65,7 @@ RECEIPTS = {
 AGENT = "GMO-Maps public camera ledger (+https://github.com/1tsbryann/gmo-school-zones)"
 
 
-DYNAMIC = {"fl-pcpd", "fl-tampa", "fl-hcso", "fl-sib", "fl-mb", "fl-oc", "fl-osc", "fl-lake"}
+DYNAMIC = {"fl-av", "fl-pcpd", "fl-tampa", "fl-hcso", "fl-sib", "fl-mb", "fl-oc", "fl-osc", "fl-lake"}
 
 
 def group_for(source_id: str) -> str:
@@ -85,6 +86,44 @@ def fetch(url):
         raw = f.read(12_000_001)
     require(0 < len(raw) <= 12_000_000, "source size")
     return raw
+
+
+def vetted_reader(urls):
+    """Allow registered origins, exact static URLs and robots only, with per-host pacing."""
+    import sys
+    from urllib.parse import urlsplit
+
+    if str(ROOT.parent) not in sys.path:
+        sys.path.insert(0, str(ROOT.parent))
+    from discover import civic_fetch, crawl_rules, permitted_by
+
+    policies = {}
+
+    def pinned(url, host):
+        origin = "https://" + host
+        require(
+            urlsplit(url).scheme == "https"
+            and urlsplit(url).netloc == host
+            and (url == origin + "/robots.txt" or url in urls),
+            "outside registered origins",
+        )
+        return url
+
+    def download(url):
+        require(url in urls, "unregistered roster")
+        host = urlsplit(url).netloc
+        if host not in policies:
+            fetcher = civic_fetch(host, check_url=pinned, maximum=12_000_000)
+            _, policy, _ = crawl_rules("https://" + host, host, fetcher, check_url=pinned)
+            fetcher.allowed = lambda target: permitted_by(policy, target)
+            policies[host] = fetcher
+        get = policies[host]
+        require(get.allowed(url), "publisher access rules")
+        content, final = get(url)
+        require(final == url and content, "unexpected publisher response")
+        return content
+
+    return download
 
 
 def verify(data):
@@ -150,7 +189,10 @@ def verify(data):
 
     require(all(counts[k] == s["reviewRows"] for k, s in sources.items()), "unaccounted source rows")
     require(
-        len(ids) == 285 and ids.count("TBD") == 1 and len(set(ids)) == 284 and ids.count("25269026") == 2,
+        len(ids) == 285
+        and ids.count("TBD") == 1
+        and len(set(ids)) == 284
+        and ids.count("25269026") == 2,
         "annual table coverage",
     )
 
@@ -165,8 +207,14 @@ def refresh(data, download=fetch, only=None, prior=None):
         )
         annual_check(urls["state"], download)
     if only in (None, "fl-lake"):
+        source = next(s for s in data["sources"] if s["id"] == "fl-lake")
+        rows = [r for r in data["records"] if r["source"] == source["id"]]
+        roster_urls = {source["url"], source["priorList"], source["laterList"]}
+        read = vetted_reader(roster_urls) if download is fetch else download
+        page = read(source["url"])
+        paired_fl.check(source, rows, lambda url: page if url == source["url"] else read(url))
         require(
-            digest("lake", download(urls["lake"])) == RECEIPTS["lake"],
+            digest("lake", page) == RECEIPTS["lake"],
             "approval list changed, check activation separately",
         )
     today = dt.datetime.now(dt.timezone.utc).date()
@@ -185,7 +233,8 @@ def refresh(data, download=fetch, only=None, prior=None):
             )
             source.update({k: prior["sources"][0][k] for k in ("date", "reported", "reviewRows")})
             rows = prior["records"]
-        incoming = tables.parse(key, download(urls[key]))
+        read = vetted_reader({urls[key]}) if key == "av" and download is fetch else download
+        incoming = tables.parse(key, read(urls[key]))
         monitor.delta(key, source, rows, incoming, today)
         data["records"] = [r for r in data["records"] if r["source"] != source_id] + rows
     verify(data)

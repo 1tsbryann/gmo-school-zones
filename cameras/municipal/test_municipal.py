@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import feed
 import inventory
+import reports
 import roads
 
 SPECS = json.loads((HERE / "sources.json").read_text())
@@ -169,6 +170,24 @@ class RoadControls(unittest.TestCase):
             )
             self.assertEqual(bool(loc), valid)
 
+    def test_same_compass_on_identical_edges_only(self):
+        for label, edge_id, expected in (
+            ("N OAK DR", 1, True),
+            ("N OAK DR", 2, False),
+            ("S OAK DR", 1, False),
+        ):
+            variants = {
+                ("OAK DR N", "WATER ST"): ([(1, 90)], [(3, 0)]),
+                (label, "WATER ST"): ([(edge_id, 90)], [(3, 0)]),
+            }
+            location, _ = roads.resolve(
+                {("OAK", "WATER"): {123: ((-84, 33), variants)}},
+                "Oak",
+                "Water",
+                None,
+            )
+            self.assertEqual(bool(location), expected)
+
     def test_place_excludes_enclaves(self):
         rings = [[(a, a), (a, b), (b, b), (b, a), (a, a)] for a, b in ((0, 10), (2, 3), (15, 18))]
         for x, valid in ((1, True), (2.5, False), (12, False), (17, True)):
@@ -186,10 +205,11 @@ class Feed(unittest.TestCase):
             data = json.loads((HERE / (spec["id"] + ".json")).read_text())
             feed.check(spec, data)
             allrows.extend(data["records"])
-        self.assertEqual(len(allrows), 76)
+        self.assertEqual(len(allrows), 119)
         confirmed = [r for r in allrows if r["status"] == "confirmed"]
-        self.assertEqual(len(confirmed), 60)
-        self.assertEqual(len({r["node"] for r in confirmed}), 59)
+        self.assertEqual(len(confirmed), 95)
+        self.assertEqual(len({r["node"] for r in confirmed}), 93)
+        self.assertEqual(sum(r["heading"] is not None for r in confirmed), 22)
 
     def test_mutations_rejected(self):
         spec = SPECS[0]
@@ -222,6 +242,144 @@ class Feed(unittest.TestCase):
     def test_unreviewed_origin_fails_before_fetch(self):
         with self.assertRaises(ValueError):
             feed.get("https://example.gov.example.org/")
+
+
+class Documents(unittest.TestCase):
+    def test_declared_activation_and_warning_delay(self):
+        page = PAGE.replace(
+            b"Central Ave", b"Central Ave (Cameras Activated November 30, 2026)"
+        ).replace(b"Second Ave", b"Second Ave (Cameras Activated December 2, 2026)")
+        plan = dict(RULES, activationDelay=30)
+        rows, _ = inventory.read_roster(page, plan, DATE)
+        self.assertEqual([r[3] for r in rows], ["confirmed", "pending"])
+        with self.assertRaises(ValueError):
+            inventory.read_roster(PAGE, plan, DATE)
+
+    def test_separate_notice_and_parenthesized_headings(self):
+        notice = "Speed enforcement is no longer active."
+        page = notice.encode() + PAGE.replace(b"Central Ave", b"Central Ave (East Bound)").replace(
+            b"Second Ave", b"Second Ave (South Bound)"
+        )
+        plan = dict(RULES, parenHeading=True, speedNotice=notice)
+        rows, _ = inventory.read_roster(page, plan, DATE)
+        self.assertEqual([r[2] for r in rows], [90, 180])
+        for candidate in (
+            b"Red light cameras suspended. " + page,
+            page.replace(b"East Bound", b"Turn only"),
+        ):
+            with self.assertRaises(ValueError):
+                inventory.read_roster(candidate, plan, DATE)
+
+    def test_prose_incomplete_or_unreviewed(self):
+        policy = dict(pinned=True, effective="2026-01-01", separator=" and ")
+        text = "South Plaza (Route 1) and North Hill and A and B Streets"
+        labels = [r[0] for r in inventory.extract_pairs(text, policy)]
+        self.assertEqual(labels, ["South Plaza and North Hill", "A and B Street"])
+        for value, plan in ((text + " and C", policy), (text, dict(policy, pinned=False))):
+            with self.assertRaises(ValueError):
+                list(inventory.extract_pairs(value, plan))
+
+    def test_wrapped_rows_missing_direction_and_zero_count(self):
+        rows = list(
+            reports.approaches(
+                "AG10 Northbound First Rd @ Pine 2,100 0 Road AG11 EB Lake St @ Oak Ave 0 3", {}
+            )
+        )
+        self.assertEqual(
+            rows,
+            [("First Rd @ Pine Road", "Northbound", "confirmed"), ("Lake St @ Oak Ave", "EB", "held")],
+        )
+        for value in (
+            "AG10 EB High @ Main 3 4 AG10 WB Mill @ Elm 2 0",
+            "AG10 Pine @ Main 2 1",
+            "AG10 NB Pine @ Main",
+            "AG10 NB Pine @ Main 2 3 4 5",
+        ):
+            with self.assertRaises(ValueError):
+                list(reports.approaches(value, {}))
+
+    def test_route_names_must_be_declared_and_consistent(self):
+        policy = dict(separator=" at ")
+        raw = "• SR 123 (Grand St) at Oak St • SR 123 at Hill Ave"
+        rows = list(reports.bullets(raw, policy))
+        self.assertEqual(rows[1][0], "Grand St at Hill Ave")
+        with self.assertRaises(ValueError):
+            list(reports.bullets(raw + " • SR 123 (Other St) at Elm", policy))
+        self.assertEqual(feed.census_label({}, "Hwy 1"), "Hwy 1")
+        self.assertEqual(feed.census_label({"stateRouteNames": ["Hwy"]}, "Hwy 1"), "State Rte 1")
+
+    def test_series_requires_exhibit_and_all_years(self):
+        report = "A & B 2024 2025 2026 70 100 77 X/Y 2025 2026"
+        policy = dict(firstYear=2024, lastYear=2026)
+        with self.assertRaises(ValueError):
+            list(reports.series(report, policy))
+        rows = list(reports.series(report, dict(policy, exhibitDigest="checked")))
+        self.assertEqual(rows, [("A & B", None, "confirmed")])
+
+    def test_pinned_report_and_current_agency_page(self):
+        raw = b"%PDF-" + b"x" * 600 + b"%%EOF"
+        page = b"Agency current program End"
+        policy = dict(
+            documentDigest=inventory.sha(raw),
+            contextStart="Agency",
+            contextStop="End",
+            contextDigest=inventory.fingerprint(" current program "),
+            page=2,
+        )
+        with patch.object(reports, "_run", return_value=b"X" * 101) as tool:
+            for document, html in (
+                (raw[:-5], page),
+                (raw.replace(b"x", b"y"), page),
+                (raw, b"Agency suspended End"),
+                (raw, page + page),
+            ):
+                with self.assertRaises(ValueError):
+                    reports.page_text(document, policy, html)
+            tool.assert_not_called()
+            self.assertEqual(reports.page_text(raw, policy, page), "X" * 101)
+            self.assertEqual(tool.call_args.args[1][4:7], ["2", "-l", "2"])
+
+    def test_document_review_expires_before_download(self):
+        spec = next(s for s in SPECS if "pdf" in s["parse"])
+        with self.assertRaises(ValueError):
+            feed.collect(spec, dt.date(2027, 3, 1), lambda *args: self.fail("overdue source requested"))
+
+    def test_same_movement_consolidated_but_opposing_heading_retained(self):
+        rows = [
+            dict(
+                id=str(i), node=1, status="confirmed", lat=40, lon=-80, heading=h, expires="2027-01-01"
+            )
+            for i, h in enumerate((90, 270, 90, None, None))
+        ]
+        feed.collapse_repeats(rows)
+        self.assertEqual([r.get("sameAs") for r in rows], [None, None, "0", None, "3"])
+        self.assertNotIn("lat", rows[2])
+
+    def test_exact_place_vertex_only(self):
+        def edge(name, eid, x):
+            row = dict(
+                ROADFLG=b"Y",
+                FULLNAME=name,
+                MTFCC=b"S1400",
+                DECKEDROAD=b"N",
+                TLID=eid,
+                TNIDF=100 + eid,
+                TNIDT=3,
+            )
+            geom = struct.pack("<I4dIII4d", 3, 0, 0, 0, 0, 1, 2, 0, -75.001, 40.0, x, 40.0)
+            return row, {f: f for f in row}, geom
+
+        rings = [[(-76.0, 39.0), (-75.0, 39.0), (-75.0, 40.0), (-76.0, 40.0), (-76.0, 39.0)]]
+        for x, policy, expected in (
+            (-75.0, True, True),
+            (-75.0, False, False),
+            (-74.999999, True, False),
+        ):
+            with patch.object(roads, "tiger", return_value=[edge(b"Elm", 1, x), edge(b"Maple", 2, x)]):
+                data = roads.junctions(
+                    "", b"", {"ELM", "MAPLE"}, [39, -76, 41, -74], rings, place_boundary=policy
+                )
+                self.assertEqual(bool(data), expected)
 
 
 if __name__ == "__main__":

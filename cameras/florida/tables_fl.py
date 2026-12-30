@@ -14,7 +14,16 @@ def require(ok, msg):
         raise ValueError(msg)
 
 
-DIRECTIONS = {"North": 0, "East": 90, "South": 180, "West": 270, "NB": 0, "EB": 90, "SB": 180, "WB": 270}
+DIRECTIONS = {
+    "North": 0,
+    "East": 90,
+    "South": 180,
+    "West": 270,
+    "NB": 0,
+    "EB": 90,
+    "SB": 180,
+    "WB": 270,
+}
 
 
 def tidy(part):
@@ -52,7 +61,9 @@ class Observation:
 
     def __post_init__(self):
         for text in (self.street, self.cross):
-            require(2 < len(text) < 94 and re.fullmatch(r"[a-zA-Z0-9 .'/()-]+", text), "invalid road field")
+            require(
+                2 < len(text) < 94 and re.fullmatch(r"[a-zA-Z0-9 .'/()-]+", text), "invalid road field"
+            )
             require(
                 not re.search(
                     r"\b(speed|school(?! (?:Rd|Road)\b)|planned|proposed|warning|pending|pilot|turns?|deactivated|LHT|retired|inactive|disabled|suspended|future|test|closed|removed)\b",
@@ -102,12 +113,58 @@ def corridor(part, aliases):
         )
 
 
+def directional_faq(raw):
+    """Compact civic FAQ lists can share one road pair across multiple bearings."""
+    text = raw.decode()
+    require("automatic camera monitoring a traffic signal" in text and "light is red" in text, "scope")
+    headings = re.split(r"Where are the cameras located\?\s*</button>", text)
+    require(len(headings) == 2, "missing or repeated camera FAQ")
+    body, marker, _ = headings[1].partition("Police Department - Intersection Safety Camera Program")
+    require(marker and len(body) < 30000 and len(elements("ul", body)) == 1, "changed camera section")
+    lines = [tidy(raw_line) for raw_line in elements("li", body)]
+    require(lines and " ".join(lines) == tidy(body), "incomplete FAQ")
+    bearing = r"(?:North|South|West|East)(?:bound)?"
+    for line in lines:
+        match = re.fullmatch(
+            rf"({bearing}(?:, {bearing})?(?: and {bearing})?) (?:on )?(.+?) (?:at|and) (.+)", line
+        )
+        require(match and match[1].endswith("bound"), "changed FAQ direction")
+        directions = [DIRECTIONS[d.removesuffix("bound")] for d in re.split(r", | and ", match[1])]
+        require(len(set(directions)) == len(directions), "repeated direction")
+        # A grouped list can describe both roads. Keep the literal pair in the
+        # receipt and never infer which road a side movement belongs to.
+        require(
+            not re.search(
+                r"\b(?:previous|former|ended|off|not|only|except|restricted|closed|late|new|future|pending|coming|scheduled|temporary|delay|soon|removed)\b",
+                line,
+                re.I,
+            ),
+            "unreviewed direction qualifiers",
+        )
+        grouped = len(directions) > 1 and abs(directions[0] - directions[1]) != 180
+        restricted = (
+            grouped
+            or len(directions) > 2
+            or " at " not in line
+            or any(
+                "/" in part or "(" in part or " at " in part or " and " in part
+                for part in match.group(2, 3)
+            )
+        )
+        for az in directions:
+            yield Observation(match[2], match[3], az, restricted=restricted)
+
+
 def markup(key, raw):
-    if key == "pcpd":
+    if key == "av":
+        yield from directional_faq(raw)
+    elif key == "pcpd":
         part = fragment(raw, "Red Light Camera Safety Program</h1>", "Frequently Asked Questions</h2>")
         yield from corridor(part, {"Pinecrest Parkway (US 1)": "S Dixie Hwy"})
     elif key == "tampa":
-        part = fragment(raw, "The intersections with camera installations are listed below.", "QUESTIONS:")
+        part = fragment(
+            raw, "The intersections with camera installations are listed below.", "QUESTIONS:"
+        )
         text = tidy(part)
         head = "Each intersection is marked clearly with signs."
         require(text.startswith(head), "scope")
@@ -137,7 +194,9 @@ def markup(key, raw):
             for heading in m[3].split(", "):
                 yield Observation(m[1], m[2], DIRECTIONS[heading])
     elif key == "sib":
-        part = fragment(raw, "Where are the red-light cameras located?", "How do red-light cameras work?")
+        part = fragment(
+            raw, "Where are the red-light cameras located?", "How do red-light cameras work?"
+        )
         for li in elements("li", part):
             text = tidy(li)
             if re.fullmatch(r"Eastbound .+? at Signaled Pedestrian Crosswalk \(\d+ block\)", text):
@@ -156,7 +215,9 @@ def markup(key, raw):
 
 
 def pdf_text(raw):
-    require(raw.startswith(b"%PDF-") and b"%%EOF" in raw[-300:] and len(raw) < 12_000_000, "invalid PDF")
+    require(
+        raw.startswith(b"%PDF-") and b"%%EOF" in raw[-300:] and len(raw) < 12_000_000, "invalid PDF"
+    )
     text = subprocess.run(
         ["pdftotext", "-layout", "-", "-"],
         input=raw,
@@ -184,7 +245,8 @@ def pdf_rows(key, text):
             if not line.strip():
                 continue
             m = re.fullmatch(
-                r"\s*(OC\d{2,4}) +(\S+) +(\S+) +([NESW]B) +(.+?) {2,}(.+?) +([.0-9]+) +(-[.0-9]+) *", line
+                r"\s*(OC\d{2,4}) +(\S+) +(\S+) +([NESW]B) +(.+?) {2,}(.+?) +([.0-9]+) +(-[.0-9]+) *",
+                line,
             )
             require(m, "unexpected camera row")
             begin = numeric_date(m[2])
@@ -202,7 +264,14 @@ def pdf_rows(key, text):
 
             street, cross = map(strip, (m[5], m[6]))
             yield Observation(
-                street, cross, DIRECTIONS[m[4]], m[1], (x, y), end, begin, (street, cross) != (m[5], m[6])
+                street,
+                cross,
+                DIRECTIONS[m[4]],
+                m[1],
+                (x, y),
+                end,
+                begin,
+                (street, cross) != (m[5], m[6]),
             )
     elif key == "osc":
         require(text.startswith("Osceola County - Red Light Camera Intersections"), "county heading")
@@ -226,5 +295,7 @@ def pdf_rows(key, text):
 def parse(key, raw):
     records = list(pdf_rows(key, pdf_text(raw)) if key in ("oc", "osc") else markup(key, raw))
     ids = [r.key or r.fingerprint() for r in records]
-    require(0 < len(ids) <= 400 and len(set(ids)) == len(ids), "empty, oversized or duplicate inventory")
+    require(
+        0 < len(ids) <= 400 and len(set(ids)) == len(ids), "empty, oversized or duplicate inventory"
+    )
     return records

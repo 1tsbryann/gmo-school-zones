@@ -10,6 +10,7 @@ import tempfile
 import time
 from pathlib import Path
 
+import documents
 import geography
 import leadcheck
 from discover import discover
@@ -35,7 +36,8 @@ def guard(previous, candidate, today):
             and aa["jurisdiction"] == bb["jurisdiction"]
             and aa["url"] == bb["url"]
             and aa["license"] == bb["license"]
-            and bb["date"] >= aa["date"],
+            and bb["date"] >= aa["date"]
+            and bb.get("rosterMonth", "") >= aa.get("rosterMonth", ""),
             "source drift",
         )
 
@@ -141,7 +143,7 @@ def unexpected(old, new, today):
 def gather(previous, today, online, force=False):
     result = dict(sources=[], records=[], checks={})
     groups = []
-    for group in ("florida", "municipal", "layers", "national", "junctions"):
+    for group in ("florida", "municipal", "dated", "layers", "national", "junctions"):
         groups.extend(split(group, run(group, today)))
     # Keep enough time to finish discovery and stage a release even if multiple upstreams stall.
     deadline = time.monotonic() + 1200
@@ -216,6 +218,9 @@ def gather(previous, today, online, force=False):
             last.get("screening", {}),
             today,
             records=result["records"],
+        )
+        result["discovery"]["documents"] = documents.collect(
+            result["discovery"], last.get("documents", {}), result["sources"], today
         )
     result["discovery"] = dict(
         result["discovery"], crosswalks=crosswalks(last.get("crosswalks", {}), today, online)

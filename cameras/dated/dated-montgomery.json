@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "approval": "2023-10-19",
+      "edges": [
+        [
+          135076800,
+          135132169
+        ],
+        [
+          135076811,
+          135076815
+        ]
+      ],
+      "enforcement": "2026-02-19",
+      "expires": "2027-03-29",
+      "heading": null,
+      "id": "dated-montgomery:fa3f24163fb3b9f332e08f2b",
+      "label": "Horsham Road & Stump Road",
+      "lat": 40.235359,
+      "lon": -75.224758,
+      "node": 52387608,
+      "page": 2,
+      "precision": "intersection",
+      "roads": [
+        "HORSHAM RD",
+        "STUMP RD"
+      ],
+      "row": 50,
+      "source": "dated-montgomery",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "approval": "2023-10-19",
+      "enforcement": "2025-05-13",
+      "heading": null,
+      "id": "dated-montgomery:0cec4a62d185289cf033f644",
+      "label": "Horsham Road & US 202 Pakway",
+      "page": 2,
+      "reason": "no shared eligible road node in jurisdiction",
+      "row": 51,
+      "source": "dated-montgomery",
+      "status": "candidate"
+    }
+  ],
+  "sources": [
+    {
+      "bounds": [
+        39.75,
+        -76.0,
+        40.7,
+        -74.6
+      ],
+      "corroboration": "https://content.govdelivery.com/accounts/PAMONTTWP/bulletins/406a0fa",
+      "county": "42091",
+      "date": "2026-12-30",
+      "documentSha256": "4aa997ad8f20bbaeed1ed08f17e2a2082338d9f3dbe600112d8b0772d7b93f8e",
+      "geometrySources": {
+        "COUSUB": {
+          "sha256": "e16e672a187684607883cb8d358ee4adc992bfabb93ce68637becb53fd7e878d",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/COUSUB/tl_2026_42_cousub.zip"
+        },
+        "EDGES": {
+          "sha256": "6e70d9302104533a23d1a7cf3ae79a7216cf15b3c619b857988fed4bb5d7f1d3",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_42091_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "a67096128494c8d18f6e2a9bc64b9303b26b3ab81d5c109b566eb3adf14ab375",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_42091_featnames.zip"
+        }
+      },
+      "id": "dated-montgomery",
+      "interval": 14,
+      "jurisdiction": "Montgomery Township",
+      "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+      "policyDigest": "d99f7fe4ac6904566323c12fe1741a436f3cdd2cb9af682a8859e04f138483ca",
+      "publisherRows": 51,
+      "receipt": "01e67cf889fc8630ceda1cfa32e12d5e91deb0cc15be644dedc3a3fde76e989a",
+      "reported": 2,
+      "reviewThrough": "2027-03-29",
+      "roadEdition": 2026,
+      "rosterMonth": "2026-03-01",
+      "state": "PA",
+      "statusCounts": {
+        "candidate": 1,
+        "confirmed": 1
+      },
+      "subdivision": "4209150640",
+      "unit": "PennDOT intersection entries",
+      "url": "https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf"
+    }
+  ]
+}

@@ -280,14 +280,14 @@ def issue(exc):
     return "RequestFailed"
 
 
-def civic_fetch(domain):
+def civic_fetch(domain, *, check_url=safe_url, maximum=3_000_000):
     opener = req.build_opener(LocalOnly())
     last = 0
 
     def fetch(url):
         nonlocal last
         for _ in range(3):
-            safe_url(url, domain)
+            check_url(url, domain)
             host = up.urlsplit(url).hostname
             addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
             if not addresses or not all(
@@ -300,7 +300,7 @@ def civic_fetch(domain):
             robots = up.urlsplit(url).path == "/robots.txt"
             try:
                 # Empty robots responses can be legitimate. Never parse a truncated policy.
-                cap = 512_000 if robots else 3_000_000
+                cap = 512_000 if robots else maximum
                 request = req.Request(url, headers={"User-Agent": AGENT, "Accept-Encoding": "identity"})
                 with opener.open(request, timeout=8) as response:
                     if response.status not in ((200, 204) if robots else (200,)):
@@ -323,7 +323,7 @@ def civic_fetch(domain):
                     raise
                 dest = up.urljoin(url, e.headers["Location"])
                 try:
-                    safe_url(dest, domain)
+                    check_url(dest, domain)
                 except ValueError:
                     if up.urlsplit(dest).netloc in (domain, "www." + domain):
                         raise CivicIssue("UnsupportedRedirect") from None
@@ -414,9 +414,58 @@ def references(content, base, allowed, hints):
     return parser.table, urls
 
 
-def survey(domain, previous, today, fetch=None):
+def permitted_by(robot, url):
     from fnmatch import fnmatchcase
 
+    path = up.unquote(up.urlsplit(url).path)
+    return robot.can_fetch(AGENT, url) and not any(
+        fnmatchcase(path, pattern) for pattern in robot.block_patterns
+    )
+
+
+def crawl_rules(origin, domain, fetch, check_url=safe_url):
+    """Share robots policy, wildcard exclusions and pacing across all civic readers."""
+    robots = RobotFileParser()
+    try:
+        txt, actual = fetch(origin + "/robots.txt")
+        check_url(actual, domain)
+        if (
+            up.urlsplit(actual).path != "/robots.txt"
+            or len(txt) > 512000
+            or re.search(rb"<(?:!doctype|html|head|body)\b", txt, re.I)
+        ):
+            raise CivicIssue("InvalidRobots")
+        origin = "https://" + up.urlsplit(actual).netloc
+        robots.parse(txt.decode("utf-8-sig", errors="replace").splitlines())
+    except HTTPError as exc:
+        if exc.code != 404:
+            raise
+        # A canonical host can return a 404 after a robots redirect.
+        if exc.url:
+            actual = check_url(exc.url, domain)
+            origin = "https://" + up.urlsplit(actual).netloc
+        robots.parse([])
+    # Python 3.12 interprets "*" and "$" literally in robots paths.
+    # Add a conservative veto for applicable wildcard exclusions.
+    entry = next((e for e in robots.entries if e.applies_to(AGENT)), robots.default_entry)
+    patterns = []
+    for rule in entry.rulelines if entry else ():
+        path = up.unquote(rule.path)
+        if not rule.allowance and ("*" in path or path.endswith("$")):
+            patterns.append((path[:-1] if path.endswith("$") else path + "*").replace("?", "[?]"))
+    robots.block_patterns = patterns
+    pace = robots.request_rate(AGENT)
+    if pace and not pace.requests:
+        raise CivicIssue("CrawlDelay")
+    delay = max(1.1, robots.crawl_delay(AGENT) or 0, pace.seconds / pace.requests if pace else 0)
+    if delay > 20:
+        raise CivicIssue("CrawlDelay")
+    if hasattr(fetch, "delay"):
+        fetch.delay = max(fetch.delay, delay + 0.1 if delay > 1.1 else 1.1)
+    return origin, robots, delay
+
+
+def survey(domain, previous, today, fetch=None):
     from leadcheck import page_signals
 
     fetch = fetch or civic_fetch(domain)
@@ -424,47 +473,9 @@ def survey(domain, previous, today, fetch=None):
     alias = "https://" + domain
     issues = set()
     stage = "robots"
-    wildcard_denials = {}
 
     def policy(origin):
-        robots = RobotFileParser()
-        try:
-            txt, actual = fetch(origin + "/robots.txt")
-            safe_url(actual, domain)
-            if (
-                up.urlsplit(actual).path != "/robots.txt"
-                or len(txt) > 512000
-                or re.search(rb"<(?:!doctype|html|head|body)\b", txt, re.I)
-            ):
-                raise CivicIssue("InvalidRobots")
-            origin = "https://" + up.urlsplit(actual).netloc
-            robots.parse(txt.decode("utf-8-sig", errors="replace").splitlines())
-        except HTTPError as exc:
-            if exc.code != 404:
-                raise
-            # A canonical host can return a 404 after a robots redirect.
-            if exc.url:
-                actual = safe_url(exc.url, domain)
-                origin = "https://" + up.urlsplit(actual).netloc
-            robots.parse([])
-        # Python 3.12 interprets "*" and "$" literally in robots paths.
-        # Add a conservative veto for applicable wildcard exclusions.
-        entry = next((e for e in robots.entries if e.applies_to(AGENT)), robots.default_entry)
-        patterns = []
-        for rule in entry.rulelines if entry else ():
-            path = up.unquote(rule.path)
-            if not rule.allowance and ("*" in path or path.endswith("$")):
-                patterns.append((path[:-1] if path.endswith("$") else path + "*").replace("?", "[?]"))
-        wildcard_denials[robots] = patterns
-        pace = robots.request_rate(AGENT)
-        if pace and not pace.requests:
-            raise CivicIssue("CrawlDelay")
-        delay = max(1.1, robots.crawl_delay(AGENT) or 0, pace.seconds / pace.requests if pace else 0)
-        if delay > 20:
-            raise CivicIssue("CrawlDelay")
-        if hasattr(fetch, "delay"):
-            fetch.delay = max(fetch.delay, delay + 0.1 if delay > 1.1 else 1.1)
-        return origin, robots, delay
+        return crawl_rules(origin, domain, fetch)
 
     try:
         try:
@@ -484,10 +495,7 @@ def survey(domain, previous, today, fetch=None):
             origin, robot, delay = policy(alias)
 
         def permitted(url):
-            path = up.unquote(up.urlsplit(url).path)
-            return robot.can_fetch(AGENT, url) and not any(
-                fnmatchcase(path, pattern) for pattern in wildcard_denials[robot]
-            )
+            return permitted_by(robot, url)
 
         def allowed(url):
             try:
@@ -652,7 +660,9 @@ def survey(domain, previous, today, fetch=None):
             (
                 u
                 for u in links | prior_links
-                if hints.get(u, rank(u)) == "inventory" and not u.lower().endswith(".pdf") and allowed(u)
+                if hints.get(u, rank(u)) == "inventory"
+                and not u.lower().endswith(".pdf")
+                and allowed(u)
             ),
             key=lambda u: (visits.get(u, 0), u),
         )

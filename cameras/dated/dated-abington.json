@@ -1,0 +1,143 @@
+{
+  "records": [
+    {
+      "approval": "2013-09-27",
+      "edges": [
+        [
+          135093317,
+          135093652
+        ],
+        [
+          135093651,
+          635237220
+        ]
+      ],
+      "enforcement": "2014-10-01",
+      "expires": "2027-03-29",
+      "heading": null,
+      "id": "dated-abington:c6c03f902e0d940b588d00f3",
+      "label": "Old York Road & Susquehanna Road",
+      "lat": 40.114614,
+      "lon": -75.121872,
+      "node": 52398545,
+      "page": 2,
+      "precision": "intersection",
+      "roads": [
+        "OLD YORK RD",
+        "SUSQUEHANNA RD"
+      ],
+      "row": 43,
+      "source": "dated-abington",
+      "spreadMeters": 7.6,
+      "status": "confirmed"
+    },
+    {
+      "approval": "2013-09-27",
+      "edges": [
+        [
+          135093185,
+          135093190
+        ],
+        [
+          135093183,
+          635237729
+        ]
+      ],
+      "enforcement": "2014-10-01",
+      "expires": "2027-03-29",
+      "heading": null,
+      "id": "dated-abington:0907b93e7c7b13cab3660f6d",
+      "label": "Old York Road & Old Welsh Road",
+      "lat": 40.134769,
+      "lon": -75.115026,
+      "node": 52398469,
+      "page": 2,
+      "precision": "intersection",
+      "roads": [
+        "OLD YORK RD",
+        "OLD WELSH RD"
+      ],
+      "row": 44,
+      "source": "dated-abington",
+      "spreadMeters": 7.5,
+      "status": "confirmed"
+    },
+    {
+      "approval": "2013-09-27",
+      "edges": [
+        [
+          135100603,
+          135105356
+        ],
+        [
+          135079886,
+          135079911
+        ]
+      ],
+      "enforcement": "2014-10-01",
+      "expires": "2027-03-29",
+      "heading": null,
+      "id": "dated-abington:20dacadd6cfa5dfb0a046593",
+      "label": "Fitzwatertown Road & Moreland Road",
+      "lat": 40.148803,
+      "lon": -75.129541,
+      "node": 52389724,
+      "page": 2,
+      "precision": "intersection",
+      "roads": [
+        "FITZWATERTOWN RD",
+        "W MORELAND RD"
+      ],
+      "row": 45,
+      "source": "dated-abington",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "bounds": [
+        39.75,
+        -76.0,
+        40.7,
+        -74.6
+      ],
+      "corroboration": "https://www.abingtonpa.gov/DocumentCenter/View/1163/Red-Light-Photo-Enforcement-Brochure-PDF",
+      "county": "42091",
+      "date": "2026-12-30",
+      "documentSha256": "4aa997ad8f20bbaeed1ed08f17e2a2082338d9f3dbe600112d8b0772d7b93f8e",
+      "geometrySources": {
+        "COUSUB": {
+          "sha256": "e16e672a187684607883cb8d358ee4adc992bfabb93ce68637becb53fd7e878d",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/COUSUB/tl_2026_42_cousub.zip"
+        },
+        "EDGES": {
+          "sha256": "6e70d9302104533a23d1a7cf3ae79a7216cf15b3c619b857988fed4bb5d7f1d3",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_42091_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "a67096128494c8d18f6e2a9bc64b9303b26b3ab81d5c109b566eb3adf14ab375",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_42091_featnames.zip"
+        }
+      },
+      "id": "dated-abington",
+      "interval": 14,
+      "jurisdiction": "Abington Township",
+      "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+      "policyDigest": "1f1081dbda47eeb90df809011f9ebeed082583e5c8f40583efd7d9e7f9b7e666",
+      "publisherRows": 51,
+      "receipt": "c7baefc20564038e704656005b999d25aaa4a2008022f91bbb3a3856a66b371b",
+      "reported": 3,
+      "reviewThrough": "2027-03-29",
+      "roadEdition": 2026,
+      "rosterMonth": "2026-03-01",
+      "state": "PA",
+      "statusCounts": {
+        "confirmed": 3
+      },
+      "subdivision": "4209100156",
+      "unit": "PennDOT intersection entries",
+      "url": "https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf"
+    }
+  ]
+}

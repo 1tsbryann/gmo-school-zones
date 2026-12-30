@@ -286,6 +286,7 @@ class EvidenceTests(unittest.TestCase):
             ),
             patch.object(harvest, "run", side_effect=lambda *args: old if len(args) == 2 else new),
             patch.object(harvest, "discover", return_value={}),
+            patch.object(harvest.documents, "collect", return_value={}),
             patch.object(harvest, "crosswalks", return_value={}),
             patch.object(g, "collect", return_value={}),
         ):

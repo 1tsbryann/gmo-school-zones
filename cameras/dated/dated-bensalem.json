@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "approval": "2023-10-19",
+      "edges": [
+        [
+          134774803,
+          134774810
+        ],
+        [
+          134774808,
+          134774811
+        ]
+      ],
+      "enforcement": "2024-06-01",
+      "expires": "2027-03-29",
+      "heading": null,
+      "id": "dated-bensalem:50ca52677919812c81af3106",
+      "label": "Street Road & Knights Road",
+      "lat": 40.104902,
+      "lon": -74.950713,
+      "node": 54890110,
+      "page": 2,
+      "precision": "intersection",
+      "roads": [
+        "E ST RD",
+        "KNIGHTS RD"
+      ],
+      "row": 48,
+      "source": "dated-bensalem",
+      "spreadMeters": 0.0,
+      "status": "confirmed"
+    },
+    {
+      "approval": "2023-10-19",
+      "enforcement": "2024-06-01",
+      "heading": null,
+      "id": "dated-bensalem:55a9822989ddb1f7e4730961",
+      "label": "Linclon Highway & Old Lincoln Highway",
+      "page": 2,
+      "reason": "no shared eligible road node in jurisdiction",
+      "row": 49,
+      "source": "dated-bensalem",
+      "status": "candidate"
+    }
+  ],
+  "sources": [
+    {
+      "bounds": [
+        39.75,
+        -76.0,
+        40.7,
+        -74.6
+      ],
+      "corroboration": "https://crimewatch.net/us/pa/bucks/bensalem-pd/15488/post/video-bensalem-township-launches%C2%A0automated-red-light-enforcement",
+      "county": "42017",
+      "date": "2026-12-30",
+      "documentSha256": "4aa997ad8f20bbaeed1ed08f17e2a2082338d9f3dbe600112d8b0772d7b93f8e",
+      "geometrySources": {
+        "COUSUB": {
+          "sha256": "e16e672a187684607883cb8d358ee4adc992bfabb93ce68637becb53fd7e878d",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/COUSUB/tl_2026_42_cousub.zip"
+        },
+        "EDGES": {
+          "sha256": "336ce241287571f04f158e57ab1597219cad328dba14ed70045bda2f9a877cf1",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_42017_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "d889528e09910e4c6e1fe1aa1fda23b34a93c3caa25ffa65a71456511421293f",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_42017_featnames.zip"
+        }
+      },
+      "id": "dated-bensalem",
+      "interval": 14,
+      "jurisdiction": "Bensalem Township",
+      "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+      "policyDigest": "7c550d356ba13aa4914825b2659e94808b489cec75ba5afc019578a74c36d3b2",
+      "publisherRows": 51,
+      "receipt": "c2f83336312466da435c5f56175787a77f15c329f73a0e7ecc57f213cb82d338",
+      "reported": 2,
+      "reviewThrough": "2027-03-29",
+      "roadEdition": 2026,
+      "rosterMonth": "2026-03-01",
+      "state": "PA",
+      "statusCounts": {
+        "candidate": 1,
+        "confirmed": 1
+      },
+      "subdivision": "4201705616",
+      "unit": "PennDOT intersection entries",
+      "url": "https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf"
+    }
+  ]
+}

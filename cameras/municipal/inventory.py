@@ -1,4 +1,4 @@
-"""Extract specifically reviewed enforcement sections from municipal HTML."""
+"""Extract specifically reviewed enforcement sections from municipal HTML and police reports."""
 
 import datetime as dt
 import hashlib
@@ -124,7 +124,7 @@ def extract_table(section, policy):
         yield name, course, policy["statuses"][state[0]] if state else "confirmed"
 
 
-def extract_list(section, policy):
+def extract_list(section, policy, today):
     require(
         section.count("<ul>") == section.count("</ul>") == policy.get("lists", 1), "list count changed"
     )
@@ -132,6 +132,19 @@ def extract_list(section, policy):
     require(len(entries) == section.count("<li>") == section.count("</li>"), "incomplete list")
     for item in entries:
         heading = None
+        status = "confirmed"
+        if policy.get("activationDelay"):
+            m = re.fullmatch(r"(.+) \(Cameras Activated ([A-Za-z]+ [0-9]{1,2}, [0-9]{4})\)", item)
+            require(m, "activation date required")
+            item, date = m.groups()
+            start = dt.datetime.strptime(date, "%B %d, %Y").date()
+            if (today - start).days < policy["activationDelay"]:
+                status = "pending"
+        if policy.get("parenHeading"):
+            m = re.fullmatch(r"(.+) \(((?:North|South|East|West) Bound)\)", item, re.I)
+            require(m, "signed approach required")
+            item, heading = m.groups()
+            heading = heading.replace(" ", "")
         if policy.get("tail"):
             m = re.fullmatch(r"(.+) (" + COMPASS + ")", item, re.I)
             require(m, "missing approach")
@@ -140,11 +153,31 @@ def extract_list(section, policy):
             m = re.fullmatch("(" + COMPASS + r") (.+)", item, re.I)
             if m:
                 heading, item = m.groups()
-        yield item, heading, "confirmed"
+        yield item, heading, status
 
 
-def read_roster(raw, policy, today):
-    page = AgencyPage.parse(raw)
+def extract_pairs(section, policy):
+    """Agency prose with an explicit, even sequence of consecutive road pairs."""
+    require(policy.get("pinned") and policy.get("effective"), "review required for narrative")
+    roads = section.strip().split(policy["separator"])
+    require(len(roads) % 2 == 0 and all(roads), "incomplete intersection")
+    cleaned = []
+    for name in roads:
+        name = re.sub(r" \(Route [0-9]+\)$", "", name)
+        name = re.sub(r"\b(Streets|Avenues|Roads|Boulevards)$", lambda m: m[0][:-1], name)
+        cleaned.append(name)
+    for left, right in zip(cleaned[::2], cleaned[1::2]):
+        yield left + policy["separator"] + right, None, "confirmed"
+
+
+def read_roster(raw, policy, today, context_raw=None):
+    if policy.get("pdf"):
+        from reports import READERS, page_text
+
+        require(context_raw, "current agency page required")
+        page = page_text(raw, policy, context_raw) + " <end-of-report-page>"
+    else:
+        page = AgencyPage.parse(raw)
     require(policy["required"].casefold() in page.casefold(), "missing red light authority")
     start, end = policy["start"], policy["stop"]
     matches = [m.end() for m in re.finditer(re.escape(start), page)]
@@ -157,6 +190,10 @@ def read_roster(raw, policy, today):
     context = page[max(0, matches[0] - 320) : matches[0]] + re.sub(
         r"<(?:table|li)> .*? </(?:table|li)>", "", section
     )
+    if policy.get("speedNotice"):
+        notice = policy["speedNotice"]
+        require(context.count(notice) == 1, "review speed-only notice")
+        context = context.replace(notice, "")
     require(
         not re.search(
             r"\b(?:deactivated|retired|no longer|removed|suspended|stopped|inactive|terminated|paused|discontinued|disabled|pending|planned|proposed)\b",
@@ -183,9 +220,16 @@ def read_roster(raw, policy, today):
             policy["effective"] <= today.isoformat() <= policy["staticUntil"],
             "dated source requires review",
         )
-    read = extract_table if "headers" in policy else extract_list
+    if policy.get("pdf"):
+        entries = READERS[policy["pdf"]](section, policy)
+    elif policy.get("roadPairs"):
+        entries = extract_pairs(section, policy)
+    elif "headers" in policy:
+        entries = extract_table(section, policy)
+    else:
+        entries = extract_list(section, policy, today)
     rows = []
-    for label, code, status in read(section, policy):
+    for label, code, status in entries:
         require(
             3 <= len(label) <= 135 and label.isprintable() and not re.search("[<>‹›]", label),
             "invalid location text",

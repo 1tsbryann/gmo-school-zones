@@ -1,0 +1,152 @@
+[
+  {
+    "bounds": [
+      39.75,
+      -76.0,
+      40.7,
+      -74.6
+    ],
+    "corroboration": "https://www.abingtonpa.gov/DocumentCenter/View/1163/Red-Light-Photo-Enforcement-Brochure-PDF",
+    "county": "42091",
+    "id": "dated-abington",
+    "interval": 14,
+    "jurisdiction": "Abington Township",
+    "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+    "parse": {
+      "agency": "Abington",
+      "agencyHeader": "PennDOT",
+      "kind": "enforcement-table",
+      "minimum": 2
+    },
+    "reviewThrough": "2027-03-29",
+    "roadEdition": 2026,
+    "state": "PA",
+    "subdivision": "4209100156",
+    "unit": "PennDOT intersection entries",
+    "url": "https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf"
+  },
+  {
+    "bounds": [
+      39.75,
+      -76.0,
+      40.7,
+      -74.6
+    ],
+    "corroboration": "https://crimewatch.net/us/pa/bucks/bensalem-pd/15488/post/video-bensalem-township-launches%C2%A0automated-red-light-enforcement",
+    "county": "42017",
+    "id": "dated-bensalem",
+    "interval": 14,
+    "jurisdiction": "Bensalem Township",
+    "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+    "parse": {
+      "agency": "Bensalem",
+      "agencyHeader": "PennDOT",
+      "kind": "enforcement-table",
+      "minimum": 2
+    },
+    "reviewThrough": "2027-03-29",
+    "roadEdition": 2026,
+    "state": "PA",
+    "subdivision": "4201705616",
+    "unit": "PennDOT intersection entries",
+    "url": "https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf"
+  },
+  {
+    "bounds": [
+      39.75,
+      -76.0,
+      40.7,
+      -74.6
+    ],
+    "corroboration": "https://content.govdelivery.com/accounts/PAMONTTWP/bulletins/406a0fa",
+    "county": "42091",
+    "id": "dated-montgomery",
+    "interval": 14,
+    "jurisdiction": "Montgomery Township",
+    "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+    "parse": {
+      "agency": "Montgomery",
+      "agencyHeader": "PennDOT",
+      "kind": "enforcement-table",
+      "minimum": 2
+    },
+    "reviewThrough": "2027-03-29",
+    "roadEdition": 2026,
+    "state": "PA",
+    "subdivision": "4209150640",
+    "unit": "PennDOT intersection entries",
+    "url": "https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf"
+  },
+  {
+    "bounds": [
+      39.75,
+      -76.0,
+      40.7,
+      -74.6
+    ],
+    "corroboration": "https://crimewatch.net/us/pa/bucks/warrington-twp-pd/34642/content/automated-red-light-photo-enforcement-arle",
+    "county": "42017",
+    "id": "dated-warrington",
+    "interval": 14,
+    "jurisdiction": "Warrington Township",
+    "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+    "parse": {
+      "agency": "Warrington",
+      "agencyHeader": "PennDOT",
+      "kind": "enforcement-table",
+      "minimum": 2
+    },
+    "reviewThrough": "2027-03-29",
+    "roadEdition": 2026,
+    "state": "PA",
+    "subdivision": "4201781048",
+    "unit": "PennDOT intersection entries",
+    "url": "https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf"
+  },
+  {
+    "bounds": [
+      38.68,
+      -76.87,
+      39.3,
+      -76.39
+    ],
+    "corroboration": "https://www.aacounty.org/police-department/automated-traffic-enforcement-red-light-camera-program",
+    "county": "24003",
+    "id": "dated-aaco-launch",
+    "interval": 14,
+    "jurisdiction": "Anne Arundel County",
+    "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+    "parse": {
+      "kind": "launch-notice",
+      "receipt": "3a1bbab9ac6b05cca0029149a25da640be837e232cf958a8be18a79ca6584481"
+    },
+    "reviewThrough": "2027-03-29",
+    "roadEdition": 2026,
+    "state": "MD",
+    "unit": "Police activation notice movements",
+    "url": "https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-launches-automated-red-light-traffic"
+  },
+  {
+    "bounds": [
+      38.68,
+      -76.87,
+      39.3,
+      -76.39
+    ],
+    "corroboration": "https://www.aacounty.org/police-department/automated-traffic-enforcement-red-light-camera-program",
+    "county": "24003",
+    "id": "dated-aaco-expansion",
+    "interval": 14,
+    "jurisdiction": "Anne Arundel County",
+    "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+    "parse": {
+      "kind": "launch-notice",
+      "receipt": "6773eda86de08365dab02542498e1cc74f47d95fe746ea749f5831724a256fbb"
+    },
+    "reviewThrough": "2027-03-29",
+    "roadEdition": 2026,
+    "state": "MD",
+    "unit": "Police activation notice movements",
+    "url": "https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-police-department-announces-activation-new"
+  }
+]

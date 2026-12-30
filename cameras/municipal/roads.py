@@ -218,9 +218,12 @@ def alternative_names(base, raw, wanted):
     return extra
 
 
-def junctions(base, raw, wanted, bounds, rings, extra=None):
+def junctions(base, raw, wanted, bounds, rings, extra=None, place_boundary=False):
     """Index only streets in the inventory. One pass over the county."""
     extra = extra or {}
+    # A jurisdiction boundary often runs down the road centerline. Accept only
+    # exact federal polygon vertices, never an arbitrary buffer outside town.
+    shared = {point for ring in rings for point in ring} if place_boundary else set()
     a, b, c, d = bounds
     graph = {}
     memo = {}
@@ -266,7 +269,7 @@ def junctions(base, raw, wanted, bounds, rings, extra=None):
                     for right in matches(second):
                         if left == right:
                             continue
-                        if rings and not inside(*point, rings):
+                        if rings and point not in shared and not inside(*point, rings):
                             continue
                         pair = index[left, right]
                         _, names = pair.setdefault(node, (point, {}))
@@ -285,7 +288,24 @@ def resolve(index, label1, label2, heading):
         words = name.split()
         return tuple(words[1:] if words[0] in CARDINAL else words)
 
-    pairs = {(core(a), core(b)) for _, pairs in locations.values() for a, b in pairs}
+    def equivalent(name, side, labels, variants):
+        # TIGER can attach both forms of the same compass qualifier to
+        # precisely the same edges. Do not equate different carriageways.
+        words = name.split()
+        if len(words) >= 3 and words[-1] in CARDINAL and words[0] not in CARDINAL:
+            rotated = " ".join([words[-1], *words[:-1]])
+            current_edges = {e for e, _ in labels[side]}
+            if any(
+                other[side] == rotated and current_edges == {e for e, _ in edges[side]}
+                for other, edges in variants.items()
+            ):
+                return core(rotated)
+        return core(name)
+
+    pairs = set()
+    for _, variants in locations.values():
+        for (a, b), sides in variants.items():
+            pairs.add((equivalent(a, 0, sides, variants), equivalent(b, 1, sides, variants)))
     if len(pairs) != 1 or any(a == b for a, b in pairs):
         return None, "ambiguous street expansion"
     # Do not bridge two separate intersections on distant blocks.

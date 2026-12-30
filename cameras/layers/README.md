@@ -60,3 +60,5 @@ python3.12 cameras/layers/feed.py --only gis-belle --refresh --out /tmp/agency-c
 ```
 
 For a new jurisdiction, verify publication terms and actual enforcement, then register the approved URL, parser, markers, Census place and five-digit county FIPS. Rebuild the local geographic indexes with `python3.12 cameras/layers/build_roads.py --cache /tmp/census-input`. Review the new geometry hashes and affected sources before updating their snapshots. Use the single-source command above to collect a fresh live snapshot and inspect all additions, unresolved roads, disappearances and unusual changes. Keep raw publications outside the repository. Run both the layer tests and the release-wide checks before publication.
+
+[Separate police notices](../dated/) now supply three Anne Arundel County movements. The GIS layer itself remains excluded.

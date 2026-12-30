@@ -1,0 +1,112 @@
+{
+  "records": [
+    {
+      "approval": "2023-01-03",
+      "edges": [
+        [
+          134786350,
+          647090117
+        ],
+        [
+          134786348,
+          134786359
+        ]
+      ],
+      "enforcement": "2024-03-22",
+      "expires": "2027-03-29",
+      "heading": null,
+      "id": "dated-warrington:4f860c94d4fddb0cce725b10",
+      "label": "Easton Road & Street Road",
+      "lat": 40.229486,
+      "lon": -75.138648,
+      "node": 54916516,
+      "page": 2,
+      "precision": "intersection",
+      "roads": [
+        "EASTON RD",
+        "W ST RD"
+      ],
+      "row": 46,
+      "source": "dated-warrington",
+      "spreadMeters": 15.3,
+      "status": "confirmed"
+    },
+    {
+      "approval": "2023-01-03",
+      "edges": [
+        [
+          134704278,
+          637447452
+        ],
+        [
+          134704277,
+          134772532
+        ]
+      ],
+      "enforcement": "2024-03-22",
+      "expires": "2027-03-29",
+      "heading": null,
+      "id": "dated-warrington:86e18b4877f181f47b484b4f",
+      "label": "Easton Road & Bristol Road",
+      "lat": 40.251443,
+      "lon": -75.133241,
+      "node": 54882846,
+      "page": 2,
+      "precision": "intersection",
+      "roads": [
+        "EASTON RD",
+        "BRISTOL RD"
+      ],
+      "row": 47,
+      "source": "dated-warrington",
+      "spreadMeters": 15.4,
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "bounds": [
+        39.75,
+        -76.0,
+        40.7,
+        -74.6
+      ],
+      "corroboration": "https://crimewatch.net/us/pa/bucks/warrington-twp-pd/34642/content/automated-red-light-photo-enforcement-arle",
+      "county": "42017",
+      "date": "2026-12-30",
+      "documentSha256": "4aa997ad8f20bbaeed1ed08f17e2a2082338d9f3dbe600112d8b0772d7b93f8e",
+      "geometrySources": {
+        "COUSUB": {
+          "sha256": "e16e672a187684607883cb8d358ee4adc992bfabb93ce68637becb53fd7e878d",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/COUSUB/tl_2026_42_cousub.zip"
+        },
+        "EDGES": {
+          "sha256": "336ce241287571f04f158e57ab1597219cad328dba14ed70045bda2f9a877cf1",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_42017_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "d889528e09910e4c6e1fe1aa1fda23b34a93c3caa25ffa65a71456511421293f",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_42017_featnames.zip"
+        }
+      },
+      "id": "dated-warrington",
+      "interval": 14,
+      "jurisdiction": "Warrington Township",
+      "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+      "policyDigest": "101a420951dc31add493ec3439b721a949ab1f213ca3c5e4f075cd13f94d13c7",
+      "publisherRows": 51,
+      "receipt": "bc70b76e600ed3fd8f886a83dd669ee6cc50d2aa8e498cd0f0e69ddba86ba5d7",
+      "reported": 2,
+      "reviewThrough": "2027-03-29",
+      "roadEdition": 2026,
+      "rosterMonth": "2026-03-01",
+      "state": "PA",
+      "statusCounts": {
+        "confirmed": 2
+      },
+      "subdivision": "4201781048",
+      "unit": "PennDOT intersection entries",
+      "url": "https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf"
+    }
+  ]
+}

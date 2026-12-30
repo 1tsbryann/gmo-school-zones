@@ -12,6 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(1, str(HERE.parent))
 from inventory import fingerprint, read_roster, require, sha
 from roads import alternative_names, boundary, junctions, resolve, street
 
@@ -32,7 +33,13 @@ def get(url, limit=3_000_000):
         and parts.hostname
         and (
             parts.hostname.endswith(".gov")
-            or parts.hostname in {"www.denvergov.org", "saferoutesforall.org"}
+            or parts.hostname
+            in {
+                "www.denvergov.org",
+                "saferoutesforall.org",
+                "www.sioux-city.org",
+                "www.willowbrookil.org",
+            }
         )
         and not parts.username
         and not parts.port,
@@ -54,6 +61,14 @@ def census(year, area, product):
     return base, f"https://www2.census.gov/geo/tiger/TIGER{year}/{product}/{base}.zip"
 
 
+def census_label(source, label):
+    # Only reviewed roster conventions may abbreviate a state route.
+    match = re.fullmatch(r"(Hwy|Route|SR) ([0-9]+)", label)
+    if match and match[1] in source.get("stateRouteNames", []):
+        return "State Rte " + match[2]
+    return label
+
+
 def coordinates(source, rows, fetch):
     county = source["county"]
     edition = source["roadEdition"]
@@ -69,9 +84,16 @@ def coordinates(source, rows, fetch):
     if source.get("place"):
         require(source["place"].startswith(county[:2]), "inconsistent municipality")
         rings = boundary(*load("PLACE", county[:2], 32_000_000), source["place"])
-    names = {street(term) for row in rows for term in row[:2]}
+    names = {street(census_label(source, term)) for row in rows for term in row[:2]}
     extra = alternative_names(*load("FEATNAMES", county, 24_000_000), names)
-    network = junctions(*load("EDGES", county, 65_000_000), names, source["bounds"], rings, extra)
+    network = junctions(
+        *load("EDGES", county, 65_000_000),
+        names,
+        source["bounds"],
+        rings,
+        extra,
+        source.get("placeBoundary", False),
+    )
     source["geometrySources"] = checks
     return network
 
@@ -89,7 +111,7 @@ def record(source, row, network, until):
         status=status,
     )
     if status == "confirmed":
-        geometry, why = resolve(network, a, b, heading)
+        geometry, why = resolve(network, census_label(source, a), census_label(source, b), heading)
         if not geometry:
             result.update(status="candidate", reason=why)
         else:
@@ -97,6 +119,21 @@ def record(source, row, network, until):
     elif status == "held":
         result["reason"] = "movement, restriction or name needs review"
     return result
+
+
+def collapse_repeats(records):
+    """A second name for exactly the same node and movement is evidence, not a second alert."""
+    canonical = {}
+    for r in records:
+        if r["status"] != "confirmed":
+            continue
+        first = canonical.setdefault((r["node"], r["heading"]), r["id"])
+        if r["id"] != first:
+            for key in ("lat", "lon", "expires"):
+                del r[key]
+            r.update(
+                status="held", sameAs=first, reason="same reported movement at identical road node"
+            )
 
 
 def collect(spec, today=TODAY, fetch=get):
@@ -108,12 +145,26 @@ def collect(spec, today=TODAY, fetch=get):
     if "staticUntil" in policy:
         until = min(until, dt.date.fromisoformat(policy["staticUntil"]))
     require(today <= until, "manual review overdue")
-    rows, info = read_roster(fetch(spec["url"]), policy, today)
+    if policy.get("pdf"):
+        require(policy.get("pinned") and policy.get("staticUntil"), "fixed report missing review")
+        raw = fetch(spec["url"], 12_000_000)
+        context = fetch(spec["context"])
+        if policy.get("pdf") == "series":
+            exhibit = spec["exhibit"]
+            require(
+                urllib.parse.urlsplit(exhibit).path.encode() in context
+                and sha(fetch(exhibit)) == policy["exhibitDigest"],
+                "current municipal location exhibit changed",
+            )
+        rows, info = read_roster(raw, policy, today, context)
+    else:
+        rows, info = read_roster(fetch(spec["url"]), policy, today)
     if "inventoryDate" in info:
         until = min(until, dt.date.fromisoformat(info["inventoryDate"]) + dt.timedelta(days=120))
     source.update(info, date=today.isoformat(), reported=len(rows), policyDigest=fingerprint(spec))
     network = coordinates(source, rows, fetch)
     records = sorted((record(source, row, network, until) for row in rows), key=lambda r: r["id"])
+    collapse_repeats(records)
     source["statusCounts"] = dict(Counter(r["status"] for r in records))
     data = dict(sources=[source], records=records)
     check(spec, data)
@@ -128,6 +179,8 @@ def check(spec, data):
         "stale publisher metadata",
     )
     rows = data["records"]
+    if spec["parse"].get("pinned"):
+        require(src["receipt"] == spec["parse"]["pinned"], "pinned receipt drift")
     require(
         len(rows) == src["reported"] == len({r["id"] for r in rows}) and rows, "row count or duplicate"
     )
@@ -140,7 +193,14 @@ def check(spec, data):
     if "inventoryDate" in src:
         until = min(until, dt.date.fromisoformat(src["inventoryDate"]) + dt.timedelta(days=120))
     require(seen <= until, "impossible review window")
+    active = {(r["node"], r["heading"]): r["id"] for r in rows if r["status"] == "confirmed"}
+    require(len(active) == src["statusCounts"].get("confirmed", 0), "duplicate road movement")
     for row in rows:
+        if "sameAs" in row:
+            require(
+                row["status"] == "held" and active.get((row["node"], row["heading"])) == row["sameAs"],
+                "invalid alternate movement",
+            )
         require(
             row["status"]
             in {"candidate", "held", "confirmed", "inactive", "planned", "removed", "pending"},

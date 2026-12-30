@@ -3,6 +3,8 @@
 import collections
 import csv
 
+import documents
+
 from discover import normal, rank
 from redline import date, day, reconcile
 
@@ -334,6 +336,7 @@ def write(folder, data, report):
         rows,
     )
     return dict(
+        documents=documents.write(folder, data, table),
         **gov_summary(folder, civic),
         **screening_summary(folder, d, leads),
         expiring=expiring,

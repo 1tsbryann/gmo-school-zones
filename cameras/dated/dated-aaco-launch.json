@@ -1,0 +1,97 @@
+{
+  "records": [
+    {
+      "edges": [
+        [
+          606919860,
+          613734722
+        ],
+        [
+          606950891
+        ]
+      ],
+      "expires": "2027-03-29",
+      "heading": 270,
+      "id": "dated-aaco-launch:b46638e2441099b1422afe23",
+      "label": "Arundel Mills Boulevard & Arundel Mills Circle",
+      "lat": 39.152835,
+      "lon": -76.730617,
+      "node": 403902896,
+      "precision": "intersection",
+      "roads": [
+        "ARUNDEL MILLS BLVD",
+        "ARUNDEL MILLS CIR"
+      ],
+      "source": "dated-aaco-launch",
+      "spreadMeters": 17.1,
+      "start": "2025-05-07",
+      "status": "confirmed"
+    },
+    {
+      "edges": [
+        [
+          643085694,
+          643085722
+        ],
+        [
+          625178521
+        ]
+      ],
+      "expires": "2027-03-29",
+      "heading": 0,
+      "id": "dated-aaco-launch:73b66d2f6c1c46237d2f36e0",
+      "label": "George Clauss Boulevard & Quarterfield Park Drive",
+      "lat": 39.144653,
+      "lon": -76.648001,
+      "node": 415738922,
+      "precision": "intersection",
+      "roads": [
+        "GEORGE CLAUSS BLVD",
+        "QUARTERFIELD PARK DR"
+      ],
+      "source": "dated-aaco-launch",
+      "spreadMeters": 0.0,
+      "start": "2025-05-07",
+      "status": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "activation": "2025-05-07",
+      "bounds": [
+        38.68,
+        -76.87,
+        39.3,
+        -76.39
+      ],
+      "corroboration": "https://www.aacounty.org/police-department/automated-traffic-enforcement-red-light-camera-program",
+      "county": "24003",
+      "date": "2026-12-30",
+      "geometrySources": {
+        "EDGES": {
+          "sha256": "9811b2b6faccb963889627136fcd842d046a117aa99abd500930283f07c797ba",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_24003_edges.zip"
+        },
+        "FEATNAMES": {
+          "sha256": "4b0eba407efd3b7509ef1bd01f38fb9e8566932c9e839a06e748bbbaf5f37eec",
+          "url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_24003_featnames.zip"
+        }
+      },
+      "id": "dated-aaco-launch",
+      "interval": 14,
+      "jurisdiction": "Anne Arundel County",
+      "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
+      "policyDigest": "15fd88b1e7d9ed9d3e5e40a2c881129ff2ef127a67a03a0e3d91abea3307762b",
+      "receipt": "3a1bbab9ac6b05cca0029149a25da640be837e232cf958a8be18a79ca6584481",
+      "reported": 2,
+      "reviewThrough": "2027-03-29",
+      "roadEdition": 2026,
+      "state": "MD",
+      "statusCounts": {
+        "confirmed": 2
+      },
+      "unit": "Police activation notice movements",
+      "url": "https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-launches-automated-red-light-traffic"
+    }
+  ]
+}

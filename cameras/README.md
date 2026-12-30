@@ -34,6 +34,22 @@ Use [screening.csv](https://raw.githubusercontent.com/1tsbryann/gmo-school-zones
 * [Municipal page checks](leadcheck.py) separate payment pages, possible rosters, closure language, registered sources and unresolved pages. Only signal flags are stored. The agency website scan reads a limited number of documents per visit. A missing page, denied request or failed catalog check cannot withdraw an approved installation.
 * A new publisher still needs independent confirmation of authority, actual operation, scope, reuse rights, dates, direction and location. The [San José pilot](national/#san-josé-pilot) illustrates this process. A mixed service with 37 entries supplied only four eligible observations. Once registered, the routine collector checks for changes without promoting unreviewed rows. A pilot without renewed evidence expires even if its GIS layer remains online.
 
+### Document extraction
+
+[Document checks](https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/redlight-v1/documents.csv) track formats, access failures, limited reads, fingerprints and retry dates. [Document locations](https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/redlight-v1/document-locations.csv) index street-pair leads by publisher, page, row and context. Counts describe document references. Several directions, documents or reports can describe one intersection. Matching existing street names does not verify enforcement or direction. A difference can be an alias, OCR error or incomplete name.
+
+The daily job processes [registered sources](#interpreting-coverage), [agency links](document-sources.csv), and eligible links discovered on government websites. It checks up to 72 due starting URLs, prioritizes South Florida and reserves national capacity. It can follow one level of same-host inventory links, including document IDs without a PDF extension. The document reader enforces public HTTPS, local paths, sizes, time budgets, crawl rules and backoff. It reviews up to six documents per host. Links blocked by access policy are left alone. A failed or incomplete document cannot remove independently supported coverage.
+
+The reader handles ordinary text, lists, tables, headings, directions and bounded PDF layout extraction with Poppler. Near-empty PDF pages can be rasterized for local English OCR with Tesseract. OCR always requires verification. Limits are 20 MiB per PDF, 4 MiB per HTML document, 64 pages, up to two scanned pages and 600 rows per document. Image maps, rotated tables, large agendas, scripts and inconsistent formats can still hide locations. A read with zero rows does not establish absence. Reads with results are normally due in seven days. Other successful reads are due in 21 days. Research is capped separately from phone data.
+
+Only previously verified street names are displayed alongside text matches. For unknown material the public ledger retains an agency-scoped pair ID and document reference. To inspect named pairs from a permitted local copy, run the following from a checkout with the corresponding extractor. The command verifies the signed edition, file hash and extracted rows. Keep unreviewed material private.
+
+```sh
+python3.12 cameras/documents.py path/to/redlight-v1 'https://agency.gov/roster.pdf' path/to/roster.pdf
+```
+
+Approved [Florida](florida/), [municipal](municipal/), and [dated document](dated/) adapters check defined enforcement sections, dates, jurisdiction and road evidence before publication. A changed format or an unapproved source cannot automatically add alerts. New data in supported live formats can be delivered through the signed channel without an app change. A dated activation notice or a frozen report needs renewed evidence when changed or expired.
+
 ### Government website diagnostics
 
 [government.csv](https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/redlight-v1/government.csv) has one line per attempted domain retained in the current registry. The count describes discovery coverage across a broad government directory. An agency may have multiple names or domains, no working website or no enforcement program. A site check that succeeds only on a homepage is labeled separately. The last successful date survives later failures.
