@@ -1,13 +1,13 @@
 catalog,possible_use,format,state,agency,link,last_seen,change,review
 government,inventory,page,FL,City of Port Richey,https://www.portricheypd.gov/red-light-camera-enforcement,2026-12-30,found,"check authority, type, operating status, rights and geometry"
-government,inventory,page,FL,Village of Pinecrest,https://www.pinecrest-fl.gov/Government/Police/Red-Light-Camera-Safety-Program,2026-12-30,found,"check authority, type, operating status, rights and geometry"
+government,inventory,page,FL,Village of Pinecrest,https://www.pinecrest-fl.gov/Government/Police/Red-Light-Camera-Safety-Program,2026-12-30,found,known URL
 government,report,link,FL,Bal Harbour Village,https://balharbourfl.gov/departments/bh-police-department/red-light-camera-violation/,2026-12-30,found,known URL
-government,report,link,FL,City of High Springs,https://www.highsprings.gov/police/page/photo-enforced-speeding-citations,2026-12-30,found,"check authority, type, operating status, rights and geometry"
+government,mixed,link,FL,Charlotte County BCC,https://www.charlottecountyfl.gov/projects/veterans-boulevard-at-atwater-intersection-safety-improvements.stml,2026-12-30,found,"check authority, type, operating status, rights and geometry"
 government,report,link,FL,City of Miami Beach,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,2026-12-30,found,known URL
 government,report,link,FL,City of Port Richey,https://www.cityofportrichey.gov/360/Red-Light-Tickets,2026-12-30,found,"check authority, type, operating status, rights and geometry"
 government,mixed,link,FL,City of Sunny Isles Beach,https://www.sibfl.gov/City-Hall/Sunny-News/2024-Announcements/City-of-Sunny-Isles-Beach-to-Begin-Intersection-Safety-Camera-Program,2026-12-30,found,"check authority, type, operating status, rights and geometry"
-government,report,link,FL,City of Sunny Isles Beach,https://www.sibfl.gov/City-Hall/Sunny-News/2026-Announcements/Photo-Enforced-Parking-Citations,2026-12-30,found,"check authority, type, operating status, rights and geometry"
 government,mixed,link,FL,City of Sunny Isles Beach,https://www.sibfl.gov/Public-Safety/Traffic-Pedestrian-Safety/Intersection-Safety-Camera-Program,2026-12-30,found,known URL
+government,report,link,FL,City of Temple Terrace,https://www.templeterrace.gov/247/Red-Light-Camera-Violation,2026-12-30,found,"check authority, type, operating status, rights and geometry"
 arcgis,inventory,Web Map,,,https://www.arcgis.com/home/item.html?id=033f454bbfce46859415b8452aefbab5,2026-12-30,new or modified,"check authority, type, operating status, rights and geometry"
 arcgis,inventory,Web Map,,,https://www.arcgis.com/home/item.html?id=0659a64f063240e0a8605224ebf3aefb,2026-12-30,new or modified,"check authority, type, operating status, rights and geometry"
 arcgis,inventory,Feature Service,,,https://www.arcgis.com/home/item.html?id=09cb8fd540f146aca441f1a174a16c78,2026-12-30,new or modified,"check authority, type, operating status, rights and geometry"
@@ -228,7 +228,6 @@ arcgis,report,Feature Service,,,https://www.arcgis.com/home/item.html?id=f84e007
 arcgis,mixed,Web Map,,,https://www.arcgis.com/home/item.html?id=fa07fb31a95341f193f802321fcad4f6,2026-12-30,new or modified,"check authority, type, operating status, rights and geometry"
 arcgis,mixed,Feature Service,,,https://www.arcgis.com/home/item.html?id=fc8daba93f2d41d18ed2a011bac178e4,2026-12-30,new or modified,"check authority, type, operating status, rights and geometry"
 arcgis,report,Web Map,,,https://www.arcgis.com/home/item.html?id=ff56f80944b446b687d80a70f16e85ba,2026-12-30,new or modified,"check authority, type, operating status, rights and geometry"
-government,mixed,link,TX,"City of Arlington, Texas",https://www.arlingtontx.gov/News-Articles/2023/October/Arlington-PD-Releases-Dash-Camera-Body-Camera-Footage-from-Shooting-Incident-at-Dealership,2026-12-30,found,"check authority, type, operating status, rights and geometry"
 socrata,report,href,,,https://cos-data.seattle.gov/d/3vi5-ik2f,2026-12-30,new or modified,"check authority, type, operating status, rights and geometry"
 socrata,mixed,dataset,,,https://data.calgary.ca/d/dv2f-necx,2026-12-30,new or modified,"check authority, type, operating status, rights and geometry"
 socrata,mixed,map,,,https://data.calgary.ca/d/x4rd-nsvz,2026-12-30,new or modified,"check authority, type, operating status, rights and geometry"

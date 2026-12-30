@@ -15,6 +15,7 @@ FL,Bal Harbour Village,mapped,2,1,fl-bh fl-state-bal-harbour-village
 FL,Bartow,mapped,4,0,fl-state-bartow
 FL,Belle Isle,mapped,4,0,fl-state-belle-isle
 FL,Boynton Beach,mapped,8,0,fl-bb fl-state-boynton-beach
+FL,Charlotte County BCC,unverified web lead,0,1,
 FL,Clearwater,mapped,2,0,fl-state-clearwater
 FL,Coral Gables,mapped,6,0,fl-cg fl-state-coral-gables
 FL,Crestview,mapped,2,0,fl-state-crestview
@@ -23,7 +24,6 @@ FL,Florida City,mapped,6,0,fl-state-florida-city
 FL,Green Cove Springs,mapped,3,0,fl-state-green-cove-springs
 FL,Gulf Breeze,mapped,3,0,fl-state-gulf-breeze
 FL,Haines City,mapped,6,0,fl-state-haines-city
-FL,City of High Springs,unverified web lead,0,1,
 FL,Hillsborough County,mapped,5,0,fl-hcso fl-state-hillsborough-county
 FL,Key Biscayne,mapped,1,0,fl-state-key-biscayne
 FL,Kissimmee,mapped,10,0,fl-state-kissimmee
@@ -44,13 +44,14 @@ FL,Orange Park,mapped,3,0,fl-state-orange-park
 FL,Orlando,mapped,25,0,fl-state-orlando
 FL,Osceola County,mapped,8,0,fl-osc fl-state-osceola-county
 FL,Pensacola,mapped,4,0,fl-state-pensacola
-FL,Pinecrest,mapped,7,1,fl-pc fl-state-pinecrest
+FL,Pinecrest,mapped,7,1,fl-pc fl-pcpd fl-state-pinecrest
 FL,Port Richey,mapped,2,2,fl-state-port-richey
 FL,Sarasota,mapped,13,0,fl-state-sarasota
 FL,South Miami,source held,0,0,fl-state-south-miami
-FL,Sunny Isles Beach,mapped,5,3,fl-sib fl-state-sunny-isles-beach
+FL,Sunny Isles Beach,mapped,5,2,fl-sib fl-state-sunny-isles-beach
 FL,Sunrise,mapped,10,0,fl-state-sunrise fl-sun
 FL,Tampa,mapped,22,0,fl-state-tampa fl-tampa
+FL,City of Temple Terrace,unverified web lead,0,1,
 FL,West Miami,mapped,7,0,fl-state-west-miami
 FL,West Park,source held,0,0,fl-state-west-park
 FL,Winter Park,mapped,6,0,fl-state-winter-park
@@ -77,7 +78,6 @@ OR,Portland,mapped,11,0,city-portland
 PA,Philadelphia,mapped,25,0,nat-phila
 RI,Providence,source held,0,0,us-ri
 TN,Knoxville,mapped,11,0,us-tn
-TX,"City of Arlington, Texas",unverified web lead,0,1,
 VA,Arlington,mapped,4,0,gis-ar
 VA,Chesapeake,mapped,6,0,nat-chesapeake
 VA,Fairfax,mapped,4,0,gis-fairfax
