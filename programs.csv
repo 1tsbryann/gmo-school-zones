@@ -1,8 +1,8 @@
 state,agency,evidence,estimated_sites,public_web_leads,source_ids
 AL,Phenix City,mapped,4,0,nat-phenix
 AZ,Chandler,mapped,11,0,city-chandler
-AZ,Mesa,mapped,16,0,us-az
-CA,Culver City,mapped,11,0,gis-culver
+AZ,Mesa,mapped,16,1,us-az
+CA,Culver City,mapped,11,1,gis-culver
 CA,San Francisco,mapped,16,0,nat-sf
 CA,San José,mapped,4,0,nat-sj
 CO,Boulder,mapped,10,0,nat-boulder
@@ -27,7 +27,7 @@ FL,Gulf Breeze,mapped,3,0,fl-state-gulf-breeze
 FL,Haines City,mapped,6,0,fl-state-haines-city
 FL,Hillsborough County,mapped,5,0,fl-hcso fl-state-hillsborough-county
 FL,Key Biscayne,mapped,1,0,fl-state-key-biscayne
-FL,Kissimmee,mapped,10,0,fl-state-kissimmee
+FL,Kissimmee,mapped,10,2,fl-state-kissimmee
 FL,Lake Hamilton,mapped,1,0,fl-state-lake-hamilton
 FL,Lakeland,mapped,12,0,fl-lake fl-state-lakeland
 FL,Lake Wales,mapped,3,0,fl-lw
@@ -64,11 +64,11 @@ IL,Burbank,mapped,3,0,gis-burbank
 IL,Chicago,mapped,155,0,nat-chicago
 IL,Skokie,mapped,3,0,gis-skokie
 IL,Willowbrook,mapped,3,0,city-willowbrook
-LA,New Orleans,mapped,7,0,nat-orleans
+LA,New Orleans,mapped,7,6,nat-orleans
 MD,Anne Arundel County,mapped,3,0,dated-aaco-expansion dated-aaco-launch
 MD,Baltimore,mapped,99,0,nat-baltimore
-MD,Cottage City,mapped,1,0,city-cottage
-MD,Frederick,mapped,7,0,gis-frederick
+MD,Cottage City,mapped,1,1,city-cottage
+MD,Frederick,mapped,7,1,gis-frederick
 MD,Howard County,mapped,17,0,city-howard
 MD,Landover Hills,mapped,1,0,gis-landover
 MD,Laurel,mapped,4,0,nat-laurel
@@ -90,19 +90,19 @@ TN,Knoxville,mapped,11,0,us-tn
 VA,Arlington,mapped,4,0,gis-ar
 VA,Chesapeake,mapped,6,0,nat-chesapeake
 VA,Fairfax,mapped,4,0,gis-fairfax
-VA,Falls Church,mapped,2,0,city-falls
-VA,Newport News,mapped,3,0,city-newport
+VA,Falls Church,mapped,2,1,city-falls
+VA,Newport News,mapped,3,1,city-newport
 VA,Norfolk,mapped,3,0,city-norfolk
 VA,Richmond,mapped,10,0,city-richmond
 VA,Virginia Beach,mapped,11,0,nat-vb
 WA,Bellevue,mapped,3,0,gis-belle
 WA,Bremerton,mapped,5,0,city-bremerton
-WA,Des Moines,mapped,2,0,city-desmoines
+WA,Des Moines,mapped,2,1,city-desmoines
 WA,Edmonds,mapped,1,0,gis-edmonds
 WA,Everett,mapped,5,0,gis-everett
 WA,Federal Way,mapped,3,0,gis-federal
 WA,Fife,mapped,5,0,gis-fife
-WA,Lake Forest Park,mapped,2,0,city-lfp
+WA,Lake Forest Park,mapped,2,1,city-lfp
 WA,Lynnwood,mapped,7,0,city-lynnwood
 WA,Renton,mapped,5,0,gis-rent
 WA,Seattle,mapped,23,0,nat-seattle

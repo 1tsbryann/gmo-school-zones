@@ -81,8 +81,8 @@ IL,Chicago,nat-chicago,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-0
 IL,Skokie,gis-skokie,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://skokie.gov/826/Red-Light-Photo-Enforcement-Program
 IL,Willowbrook,city-willowbrook,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.willowbrookil.org/256/Locations-of-Cameras
 LA,New Orleans,nat-orleans,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,10,https://services.arcgis.com/VhMjCzR3cIjEkh7L/arcgis/rest/services/Traffic_Safety_Cameras_for_Orleans_Parish/FeatureServer/0
-MD,Anne Arundel County,dated-aaco-expansion,inventory parser,2026-12-30,,2026-12-31,ValueError,2027-03-29,0,1,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-police-department-announces-activation-new
-MD,Anne Arundel County,dated-aaco-launch,inventory parser,2026-12-30,,2026-12-31,ValueError,2027-03-29,0,2,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-launches-automated-red-light-traffic
+MD,Anne Arundel County,dated-aaco-expansion,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,1,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-police-department-announces-activation-new
+MD,Anne Arundel County,dated-aaco-launch,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,2,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-launches-automated-red-light-traffic
 MD,Baltimore,nat-baltimore,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,180,https://services3.arcgis.com/ZTvQ9NuONePFYofE/ArcGIS/rest/services/Baltimore_ATVES_Red_Light_Camera/FeatureServer/0
 MD,Cottage City,city-cottage,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.cottagecitymd.gov/184/Speed-and-Red-Light-Violations
 MD,Frederick,gis-frederick,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,7,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras
