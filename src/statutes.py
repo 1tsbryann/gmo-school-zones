@@ -100,7 +100,23 @@ def arlington(raw):
     return {"static": dict(paths=[], fields=dict(terms=sha(canonical(description))))}
 
 
+# Pin adopted public documents as a whole. A replacement must invalidate
+# dependent claims even if its title or numeric limit is unchanged.
+PDF_LAYOUT = sha(b"approved agency document / exact reviewed digest v1")
+
+
+def document(raw):
+    check(raw.startswith(b"%PDF-") and b"%%EOF" in raw[-1024:], "incomplete public document")
+    return {"document": dict(paths=[], fields=dict(digest=sha(raw)))}
+
+
 def query(spec, download):
+    if spec["adapter"] == "reviewed-document":
+        observed = document(download(spec["endpoint"], limit=16 * MIB))
+        digest = observed["document"]["fields"]["digest"]
+        # Return changed evidence to the withdrawal path. An ordinary network
+        # outage instead preserves the last known receipt without renewing it.
+        return observed, PDF_LAYOUT if digest == spec["approved_digest"] else digest
     if spec["adapter"] == "arlington-policy":
         check(spec["endpoint"] == ARLINGTON_URL, "unexpected publisher")
         records = arlington(download(ARLINGTON_URL, limit=2 * MIB))

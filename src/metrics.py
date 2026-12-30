@@ -231,6 +231,8 @@ def dashboard(state, publication, checked, run_id):
                 success=info.get("success"),
                 interval=7,
                 seen=len(info.get("sites", [])),
+                retryDay=info.get("retry_day"),
+                backup=info.get("backup"),
                 rows=None,
                 error=info.get("error"),
             )

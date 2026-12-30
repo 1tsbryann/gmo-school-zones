@@ -3924,5 +3924,428 @@
       "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "where": "1=1"
+  },
+  "md-ordinance": {
+    "label": "Miami-Dade · county code 30-5 adopted text",
+    "endpoint": "https://www.miamidade.gov/govaction/legistarfiles/MinMatters/Y2021/210995min.pdf",
+    "adapter": "reviewed-document",
+    "every": 7,
+    "minimum": 1,
+    "maximum": 1,
+    "layout": "ee7b99884a6ad0856d22c5f3b8fd58e0b684b543cf71b1188064ae05c7449c8f",
+    "approved_digest": "56b7c9acb6685ee1d0ab1cf879d06276bd0dc223cf270e8e11dc04b6ca2d583d"
+  },
+  "md-roster": {
+    "label": "Miami-Dade · ordinance 23-99 eligibility list",
+    "endpoint": "https://www.miamidade.gov/govaction/legistarfiles/MinMatters/Y2023/231648min.pdf",
+    "adapter": "reviewed-document",
+    "every": 7,
+    "minimum": 1,
+    "maximum": 1,
+    "layout": "ee7b99884a6ad0856d22c5f3b8fd58e0b684b543cf71b1188064ae05c7449c8f",
+    "approved_digest": "97986f19ae7b5c86a1fe210b94f31282b9374860cd2f6baff3f30b99e346d340"
+  },
+  "md-report": {
+    "label": "Miami-Dade · 2025–26 annual report",
+    "endpoint": "https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261584.pdf",
+    "adapter": "reviewed-document",
+    "every": 7,
+    "minimum": 1,
+    "maximum": 1,
+    "layout": "ee7b99884a6ad0856d22c5f3b8fd58e0b684b543cf71b1188064ae05c7449c8f",
+    "approved_digest": "fef5adb5ed593c6bde67e5c802f08e036896213726b1773935b464ab3b412bf5"
+  },
+  "bc-surface-1": {
+    "endpoint": "https://bcgishub.broward.org/server/rest/services/GeoHubDownloads/Broward_County_Streets/FeatureServer/0",
+    "every": 11,
+    "include": [
+      "PERMID",
+      "STREETNAME",
+      "L_CITY",
+      "R_CITY",
+      "ALIAS"
+    ],
+    "key": "GLOBALID",
+    "label": "Broward municipal street checks 1",
+    "layout": "f7b2068b283ad0322f4413438b4cb4285cf790907f60c2f809f49ac0fd7d0fce",
+    "maximum": 300,
+    "minimum": 80,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ALIAS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GLOBALID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "L_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "PERMID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "R_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETNAME": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "PERMID IN (3673,3720,3877,3878,3999,4051,4052,4053,4054,4086,4087,4331,4341,5066,5142,5206,5207,5230,5233,5989,5992,6137,6138,6139,9084,10132,10345,13558,13574,13575,13576,14279,14280,14290,14292,14316,14330,14566,15838,16208,16288,16435,16446,16936,16937,17328,20074,21085,22534,24627,24636,24701,24702,25955,26240,30036,30037,30273,30274,34379,34380,35590,35595,35598,35602,38086,38372,39381,39423,41573,41578,42387,42663,42664,42667,42668,42669,42671,42709,51012,51013,51014,51015,51018,51023,51277,51278,51279,51280,51466,51467,52696,52705,70462,70463,70464,70465,70467,70469,70470)"
+  },
+  "bc-surface-2": {
+    "endpoint": "https://bcgishub.broward.org/server/rest/services/GeoHubDownloads/Broward_County_Streets/FeatureServer/0",
+    "every": 11,
+    "include": [
+      "PERMID",
+      "STREETNAME",
+      "L_CITY",
+      "R_CITY",
+      "ALIAS"
+    ],
+    "key": "GLOBALID",
+    "label": "Broward municipal street checks 2",
+    "layout": "f7b2068b283ad0322f4413438b4cb4285cf790907f60c2f809f49ac0fd7d0fce",
+    "maximum": 45,
+    "minimum": 12,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "ALIAS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "GLOBALID": [
+          "esriFieldTypeGlobalID",
+          ""
+        ],
+        "L_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "PERMID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "R_CITY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETNAME": [
+          "esriFieldTypeString",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "PERMID IN (71466,71468,71489,71490,71491,71507,71508,71509,71575,73179,80698,82359,82360,89656,89657)"
+  },
+  "md-surface-1": {
+    "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/StreetNetwork_gdb/FeatureServer/0",
+    "every": 10,
+    "include": [
+      "STREETID",
+      "SNAME",
+      "L_ADD_FROM",
+      "L_ADD_TO",
+      "R_ADD_FROM",
+      "R_ADD_TO",
+      "CLASS",
+      "ONEWAY",
+      "BRIDGE",
+      "TUNNEL",
+      "RAMP",
+      "F_ZLEV",
+      "T_ZLEV",
+      "LANES"
+    ],
+    "key": "STREETID",
+    "label": "Miami-Dade street alignment 1",
+    "layout": "b7b24f5b2f4099456155d988551bf65a4a85fe6d1e3e0810e20405a02ee68b81",
+    "maximum": 216,
+    "minimum": 86,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BRIDGE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CLASS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "F_ZLEV": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "LANES": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "L_ADD_FROM": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "L_ADD_TO": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ONEWAY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RAMP": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "R_ADD_FROM": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "R_ADD_TO": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "TUNNEL": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "T_ZLEV": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "STREETID IN (8119,9524,9525,13343,13519,48215,53963,53968,53969,56362,56364,56365,59913,59915,59917,59926,59927,59928,59929,59965,64609,64610,64611,64612,64613,64614,64621,66362,67444,68837,69048,70983,70993,70994,70995,70996,70998,70999,71000,74571,74572,74897,75465,75485,75494,75889,75890,76052,76053,76054,76191,76194,76624,76625,76626,76627,76628,76706,76707,78045,78070,78072,78160,78675,78676,78677,78679,78680,79168,79666,79731,79732,79852,80333,80771,80774,80775,80885,81022,81023,81236,81557,81707,81803,82077,82078,82079,82080,82081,82083,82095,82103,82177,82193,82639,82796,82797,82798,82799,82820,83168,83204,83207,83208,83902,84023,84735,84741)"
+  },
+  "md-surface-2": {
+    "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/StreetNetwork_gdb/FeatureServer/0",
+    "every": 10,
+    "include": [
+      "STREETID",
+      "SNAME",
+      "L_ADD_FROM",
+      "L_ADD_TO",
+      "R_ADD_FROM",
+      "R_ADD_TO",
+      "CLASS",
+      "ONEWAY",
+      "BRIDGE",
+      "TUNNEL",
+      "RAMP",
+      "F_ZLEV",
+      "T_ZLEV",
+      "LANES"
+    ],
+    "key": "STREETID",
+    "label": "Miami-Dade street alignment 2",
+    "layout": "b7b24f5b2f4099456155d988551bf65a4a85fe6d1e3e0810e20405a02ee68b81",
+    "maximum": 216,
+    "minimum": 86,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BRIDGE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CLASS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "F_ZLEV": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "LANES": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "L_ADD_FROM": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "L_ADD_TO": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ONEWAY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RAMP": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "R_ADD_FROM": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "R_ADD_TO": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "TUNNEL": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "T_ZLEV": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "STREETID IN (85064,85507,85508,85509,85510,85620,85622,85623,85624,86019,86022,86023,86170,86728,87040,88112,88131,88132,88134,88137,88149,88163,88217,88218,88219,88564,88822,88823,88885,88886,88887,88981,88982,88983,88984,88985,88986,88987,88988,88989,88995,89560,89561,89717,89718,89923,89925,90451,90452,90453,90776,91545,91585,91611,91612,91613,91646,91986,91988,92135,92136,92146,92684,92750,92785,93545,93985,94624,94632,94637,95293,95294,95295,95296,95299,95300,95983,96348,96349,96355,97047,97068,97076,97316,97317,97326,97366,98161,98688,98690,98724,98725,98735,98736,98737,100031,100032,100033,100034,100035,100042,100045,100082,100513,100514,101932,101936,101937)"
+  },
+  "md-surface-3": {
+    "endpoint": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/StreetNetwork_gdb/FeatureServer/0",
+    "every": 10,
+    "include": [
+      "STREETID",
+      "SNAME",
+      "L_ADD_FROM",
+      "L_ADD_TO",
+      "R_ADD_FROM",
+      "R_ADD_TO",
+      "CLASS",
+      "ONEWAY",
+      "BRIDGE",
+      "TUNNEL",
+      "RAMP",
+      "F_ZLEV",
+      "T_ZLEV",
+      "LANES"
+    ],
+    "key": "STREETID",
+    "label": "Miami-Dade street alignment 3",
+    "layout": "b7b24f5b2f4099456155d988551bf65a4a85fe6d1e3e0810e20405a02ee68b81",
+    "maximum": 56,
+    "minimum": 22,
+    "oid": "OBJECTID",
+    "signature": {
+      "fields": {
+        "BRIDGE": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "CLASS": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "F_ZLEV": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "LANES": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ],
+        "L_ADD_FROM": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "L_ADD_TO": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "OBJECTID": [
+          "esriFieldTypeOID",
+          ""
+        ],
+        "ONEWAY": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "RAMP": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "R_ADD_FROM": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "R_ADD_TO": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "SNAME": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "STREETID": [
+          "esriFieldTypeInteger",
+          ""
+        ],
+        "TUNNEL": [
+          "esriFieldTypeString",
+          ""
+        ],
+        "T_ZLEV": [
+          "esriFieldTypeSmallInteger",
+          ""
+        ]
+      },
+      "geometry": "esriGeometryPolyline",
+      "subtypes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "where": "STREETID IN (101938,101942,101943,101944,101945,101946,101947,101998,101999,200812,253204,269763,271833,271834,271835,277286,277287,277288,277290,277291,277292,277293,278085,292196,294819,298540,299054,301277)"
+  },
+  "pbc-studies": {
+    "label": "Palm Beach County · May 2026 speed studies",
+    "endpoint": "https://www.pbcgov.com/pubInf/Agenda/20260505/5B1.pdf",
+    "adapter": "reviewed-document",
+    "every": 21,
+    "minimum": 1,
+    "maximum": 1,
+    "layout": "ee7b99884a6ad0856d22c5f3b8fd58e0b684b543cf71b1188064ae05c7449c8f",
+    "approved_digest": "fcecd6d0d1b1e9b47969c8bab8e720f6fcf85b019d031f8f5b751ba63e066bad"
   }
 }

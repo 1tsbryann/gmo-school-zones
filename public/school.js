@@ -217,6 +217,15 @@ function sourceTable() {
     const tr=node('tr',null,target)
     const title=node('td',null,tr)
     link(title,src.label,src.url)
+    if (src.backup) {
+      const backup=src.backup
+      const detail=node('p',null,title)
+      link(detail,backup.label,backup.url)
+      detail.append(document.createTextNode(backup.usable ?
+        ' · '+countLabel(backup.sites.length,'possible school match')+' · checked '+calendar(backup.success)+
+        '. This reference cannot establish current enforcement.' : ' · needs review.'))
+    }
+    if (src.retryDay) node('p','Primary check eligible again '+calendar(src.retryDay)+'.',title)
     if (src.intake) {
       const details=node('details',null,title,'disposition')
       node('summary',format(src.intake.used)+' of '+format(src.seen)+' observations used',details)

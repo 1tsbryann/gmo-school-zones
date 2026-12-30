@@ -6,6 +6,9 @@ A daily pass reads one extract twice, retaining only relevant way/node IDs in me
 
 import datetime as dt
 import hashlib
+import http.client
+import time
+import urllib.error
 import re
 import tempfile
 import urllib.request
@@ -309,6 +312,34 @@ def assemble(ways, positions, counties, today, vintage, state=None, held=None):
     return screen.consolidate(output), vintage
 
 
+def receive(request, path, checksum):
+    """One restart for an early broken transfer. No retries on denials or bad content."""
+    opener = urllib.request.build_opener(HTTPS())
+    for attempt in range(2):
+        # Provider MD5 detects truncation only. HTTPS authenticates transport.
+        size, md, strong = 0, hashlib.md5(usedforsecurity=False), hashlib.sha256()
+        try:
+            with opener.open(request, timeout=120) as r, path.open("wb") as out:
+                check(r.status == 200, "partial extract")
+                while chunk := r.read(512 * 1024):
+                    size += len(chunk)
+                    check(size <= 2400 * MIB, "extract budget")
+                    md.update(chunk)
+                    strong.update(chunk)
+                    out.write(chunk)
+                expected = r.headers.get("Content-Length")
+                if expected and int(expected) > size:
+                    raise ConnectionError("truncated stream")
+            check(md.hexdigest() == checksum, "incomplete extract")
+            return size, strong.hexdigest()
+        except urllib.error.HTTPError:
+            raise
+        except (TimeoutError, ConnectionError, http.client.HTTPException, urllib.error.URLError):
+            if attempt or size > 64 * MIB:
+                raise
+            time.sleep(5)
+
+
 def download(state, counties, today, inspect=None, held=None):
     url = load(ROOT / "config/regions.json")[state]
     check(
@@ -321,22 +352,9 @@ def download(state, counties, today, inspect=None, held=None):
     request = urllib.request.Request(
         url, headers={"User-Agent": f"GMO-school-roads/1 (+https://github.com/{PROJECT})"}
     )
-    # Provider-supplied MD5 detects truncation only. HTTPS authenticates transport.
-    size, md, strong = 0, hashlib.md5(usedforsecurity=False), hashlib.sha256()
     with tempfile.TemporaryDirectory() as work:
         path = Path(work) / "state.osm.pbf"
-        with (
-            urllib.request.build_opener(HTTPS()).open(request, timeout=90) as r,
-            path.open("wb") as out,
-        ):
-            check(r.status == 200, "partial extract")
-            while chunk := r.read(512 * 1024):
-                size += len(chunk)
-                check(size <= 2400 * MIB, "extract budget")
-                md.update(chunk)
-                strong.update(chunk)
-                out.write(chunk)
-        check(md.hexdigest() == checksum, "incomplete extract")
+        size, digest = receive(request, path, checksum)
         roads, vintage = extract(path, counties, today, state, held)
         if inspect:
             inspect(path, vintage)
@@ -344,7 +362,7 @@ def download(state, counties, today, inspect=None, held=None):
             "success": today,
             "checked": today,
             "count": len(roads),
-            "sha256": strong.hexdigest(),
+            "sha256": digest,
             "vintage": vintage,
             "size": size,
         }

@@ -46,6 +46,8 @@ def generic(r, conflict=False):
         if k not in ("rule", "mph", "verified", "times", "speed_evidence", "speed_to", "refresh_static")
     }
     out["activation"] = "unknown" if conflict else "conditional"
+    if out.pop("designation_on_speed", False):
+        out["class"] = "inferred"
     if out.pop("direction_on_speed", False):
         out["direction"] = "unknown"
     if conflict:

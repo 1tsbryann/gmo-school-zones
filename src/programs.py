@@ -71,6 +71,30 @@ def monitor(before, today, fetch=collect.get):
     return result
 
 
+def attach_backups(results, feeds, today):
+    """A secondary roster can confirm a mention or flag it for review, never renew a road."""
+    for name, ref in load(ROOT / "config/program-backups.json").items():
+        main = results[name]
+        if not main.get("error"):
+            continue
+        if "feed" in ref:
+            observation = feeds[ref["feed"]]
+            available = observation.get("digest") == ref["digest"]
+            sites = ref["sites"]
+        else:
+            observation = results[ref["bulletin"]]
+            available = True
+            sites = observation.get("sites", [])
+        success = observation.get("success")
+        valid = bool(available and success and 0 <= today - success <= ref["maxAge"]
+                     and not observation.get("error") and not observation.get("changed_projection"))
+        # Do not mutate a carried-forward prior release in place.
+        results[name] = dict(main, backup=dict(
+            label=ref["label"], url=ref["url"], success=success, usable=valid,
+            sites=sites if valid else [],
+        ))
+
+
 def street(value):
     import screen
 
@@ -135,6 +159,11 @@ def reconcile(data, roads):
                 status="review",
             )
             audit.append(entry)
+            backup = status.get("backup", {})
+            if backup.get("usable"):
+                entry["backupMatch"] = site in backup["sites"]
+                # Withdrawals on a successful primary always take precedence.
+                # An authorization list cannot prove enforcement or absence.
             if (
                 not checked <= now <= end
                 or site in stale

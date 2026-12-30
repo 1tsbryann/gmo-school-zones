@@ -190,7 +190,7 @@
   "fl-pbc": {
     "adapter": "approved",
     "baseline": 20804,
-    "credit": "Palm Beach County Traffic traffic facts. U.S. Census Bureau road lines. Independent association and clipping. Verify signs. Illustrative only, unsuitable for site decisions.",
+    "credit": "Palm Beach County active signal inventory and May 2026 school speed studies, attachment 2. U.S. Census Bureau road lines. Independent association and clipping. Verify signs. Illustrative only, unsuitable for site decisions.",
     "feed": "fl-pbc",
     "license": "Individual roadway and signal facts, with U.S. Census Bureau TIGER/Line geography. Source agency rights reserved. Approximate and as is. No endorsement, warranty, survey or legal use.",
     "name": "Palm Beach school flasher pairs",
@@ -286,7 +286,7 @@
   "mdc-school-signs": {
     "adapter": "approved",
     "baseline": 20804,
-    "credit": "Miami-Dade County traffic facts. Village of Pinecrest Police for conditional speeds where indicated. U.S. Census Bureau road lines. Illustrative only. Verify signs.",
+    "credit": "Miami-Dade County traffic facts, code 30-5 and ordinance 23-99. Village of Pinecrest Police for municipal restrictions where indicated. U.S. Census Bureau road lines. Illustrative only. Verify signs.",
     "feed": "miami",
     "license": "Individual roadway and signal facts, with U.S. Census Bureau TIGER/Line geography. Source agency rights reserved. Approximate and as is. No endorsement, warranty, survey or legal use.",
     "name": "Miami-Dade school sign pairs",

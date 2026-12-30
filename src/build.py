@@ -111,7 +111,7 @@ def agency_inputs(registry, previous, daily, today, force, online, fetch):
         elif not before:
             status = {"checked": today, "error": "offline test", "projection": projection}
 
-        if required and before.get("projection") and status.get("error") and pins:
+        if required and (online or before.get("projection")) and status.get("error") and pins:
             # Never validate a changed dependency list using an earlier successful check.
             status = {**status, "changed_projection": True}
         daily["feeds"][name] = status
@@ -165,6 +165,17 @@ def next_state(states, today, bootstrap=False):
         bootstrap or today >= states.get("FL", {}).get("checked", 0) + 7
     ):
         return "FL"
+    # Up to one early connection recovery per week. Allow each affected
+    # state a single extra turn before returning it to normal rotation.
+    last = max((s.get("recovery", 0) for s in states.values()), default=0)
+    if today - last >= 7:
+        eligible = [
+            code for code, s in states.items()
+            if s.get("error") == "connection failure" and s.get("checked", 0) > s.get("recovery", 0)
+            and today - s["checked"] >= 2 and collect.allowed(s, today)
+        ]
+        if eligible:
+            return min(eligible, key=lambda code: (code != "FL", states[code]["checked"], code))
     priority = ["TX", "CT", "GA", "CA", "OR", "WA"]
     order = priority + sorted(FIPS.keys() - set(priority) - {"FL"})
     return min(
@@ -196,6 +207,8 @@ def community_input(registry, previous, daily, today, online):
     warnings = deepcopy(previous.get("frontage_issues", {}))
     key = next_state(states, today, "frontage" not in previous)
     if online and key and today > previous.get("last_rotation", 0):
+        last_attempt = states.get(key, {})
+        recovering = last_attempt.get("error") == "connection failure"
         print("Checking community extract", key, flush=True)
         try:
             sample = {}
@@ -276,6 +289,8 @@ def community_input(registry, previous, daily, today, online):
         ) as exc:
             states[key] = failed(states.get(key, {}), exc, today)
             print(key, states[key]["error"], "retaining prior extract", flush=True)
+        if recovering:
+            states[key]["recovery"] = today
         daily["last_rotation"] = today
     else:
         daily["last_rotation"] = previous.get("last_rotation", 0)
@@ -376,6 +391,7 @@ def run(previous, today, online=True, force=False, fetch=collect.request):
     daily["programs"] = previous.get("programs", {})
     if online and fetch is collect.request:
         daily["programs"] = programs.monitor(daily["programs"], today)
+        programs.attach_backups(daily["programs"], daily["feeds"], today)
     rows, duplicates, conflicts = normalize.reconcile(agency)
     community_rows.extend(programs.reconcile(daily, rows + community_rows))
     public, collisions, _ = normalize.reconcile(community_rows)
