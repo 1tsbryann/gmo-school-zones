@@ -165,13 +165,14 @@ def next_state(states, today, bootstrap=False):
         bootstrap or today >= states.get("FL", {}).get("checked", 0) + 7
     ):
         return "FL"
-    # Up to one early connection recovery per week. Allow each affected
+    # Up to one early transport recovery per week. Allow each affected
     # state a single extra turn before returning it to normal rotation.
     last = max((s.get("recovery", 0) for s in states.values()), default=0)
     if today - last >= 7:
         eligible = [
             code for code, s in states.items()
-            if s.get("error") == "connection failure" and s.get("checked", 0) > s.get("recovery", 0)
+            if s.get("error") in collect.TRANSPORT_ERRORS
+            and s.get("checked", 0) > s.get("recovery", 0)
             and today - s["checked"] >= 2 and collect.allowed(s, today)
         ]
         if eligible:
@@ -208,7 +209,7 @@ def community_input(registry, previous, daily, today, online):
     key = next_state(states, today, "frontage" not in previous)
     if online and key and today > previous.get("last_rotation", 0):
         last_attempt = states.get(key, {})
-        recovering = last_attempt.get("error") == "connection failure"
+        recovering = last_attempt.get("error") in collect.TRANSPORT_ERRORS
         print("Checking community extract", key, flush=True)
         try:
             sample = {}

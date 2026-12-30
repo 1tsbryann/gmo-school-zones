@@ -15,6 +15,8 @@ import statutes
 from common import MIB, PROJECT, canonical, check, e7, sha, whole
 
 HOSTS = {}
+TRANSIENT_HTTP = (408, 500, 502, 503, 504)
+TRANSPORT_ERRORS = frozenset({"connection failure", *(f"HTTP {code}" for code in TRANSIENT_HTTP)})
 
 
 class Changed(ValueError):
@@ -65,16 +67,19 @@ def get(url, params=None, limit=20 * MIB, delay=0.65):
                 check(response.status == 200, "partial HTTP response")
                 raw = response.read(limit + 1)
                 size = response.headers.get("Content-Length")
-                check(
-                    0 < len(raw) <= limit and (not size or int(size) == len(raw)),
-                    "download length mismatch",
-                )
+                # A bounded read may return early without raising IncompleteRead. Only an
+                # advertised, in-budget short body is a transport failure. Do not retry oversized
+                # data, malformed lengths or a completed payload that fails content validation.
+                expected = int(size) if size else len(raw)
+                if len(raw) < expected <= limit:
+                    raise ConnectionError("truncated stream")
+                check(0 < len(raw) <= limit and expected == len(raw), "download length mismatch")
                 return raw
         except urllib.error.HTTPError as err:
             # Respect a server's stop or Retry-After signal. Try again on the next scheduled pass.
             if (
-                err.code not in (408, 500, 502, 503, 504)
-                or err.headers.get("Retry-After")
+                err.code not in TRANSIENT_HTTP
+                or (err.headers or {}).get("Retry-After")
                 or attempt == 2
             ):
                 raise
@@ -279,7 +284,9 @@ def problem(exc):
         return "schema change"
     if isinstance(exc, urllib.error.HTTPError):
         return "HTTP " + str(exc.code)
-    if isinstance(exc, (TimeoutError, ConnectionError, urllib.error.URLError, ssl.SSLError)):
+    if isinstance(
+        exc, (TimeoutError, ConnectionError, urllib.error.URLError, ssl.SSLError, http.client.IncompleteRead)
+    ):
         return "connection failure"
     return "invalid response"
 
