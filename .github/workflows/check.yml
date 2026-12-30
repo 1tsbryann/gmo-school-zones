@@ -16,5 +16,13 @@ jobs:
           persist-credentials: false
       - name: Validate data, signatures, limits and recovery with a throwaway signer
         run: python3.12 -m unittest discover -s tests -v
+      - name: Check the independent aircraft channel and dashboard
+        run: |
+          python3.12 -m unittest discover -s aviation -v
+          node --check public/status.js
+          node --check public/cameras.js
+          node --check public/school.js
+          cmp public/keys/aviation.der aviation/authority.der
+          cmp public/keys/equipment.der equipment/authority.der
       - name: Compile all four regions without network service
         run: python3.12 src/build.py --offline --out build/offline.json.gz

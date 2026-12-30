@@ -144,9 +144,12 @@ jobs:
           with tarfile.open('build/published/artifact.tar') as src:
               src.extractall(target, filter='data')
           assert (target/'report.json').is_file() and (target/'index.html').is_file()
-          for ext in ('css','js','html'):
-              f=pathlib.Path('public/cameras.'+ext)
-              shutil.copyfile(f,target/f.name)
+          # Only reviewed display assets. Never replace report data or a signed payload.
+          for page in ('cameras','school','status'):
+              for ext in ('css','js','html'):
+                  name=('index' if page=='school' and ext=='html' else page)+'.'+ext
+                  shutil.copyfile(pathlib.Path('public')/name,target/name)
+          shutil.copytree('public/keys',target/'keys',dirs_exist_ok=True)
           PY
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:

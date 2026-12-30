@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153d37">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Data health · GMO Maps</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="school.css">
+<link rel="stylesheet" href="status.css">
+<script src="status.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to datasets</a>
+<header><div class="frame">
+  <a class="brand" href="./"><img src="mark.svg" width="39" height="39" alt=""><span>GMO <b>Maps</b></span></a>
+  <nav aria-label="Data"><a href="./">School zones</a><a href="cameras.html">Cameras</a><a href="#air">Aircraft</a></nav>
+  <a class="outside" href="https://github.com/1tsbryann/gmo-school-zones/actions">Actions ↗</a>
+</div></header>
+<main class="frame" id="main">
+  <section class="intro"><div>
+    <p class="eyebrow">Public data · Operations</p>
+    <h1>Data health</h1>
+    <p class="introtext">Published editions, evidence dates and gaps. All dates use UTC.</p>
+  </div>
+  <div class="statusbox"><span id="status" role="status">Checking publications</span><span id="version"></span></div></section>
+  <noscript>Enable JavaScript to check the public feeds or use the links below to inspect them directly.</noscript>
+  <div class="feeds">
+    <article id="schools"><div><h2>School roads</h2><a href="./#health">Source checks</a></div><div class="result"></div></article>
+    <article id="near"><div><h2>School frontage</h2><a href="./#coverage">County coverage</a></div><div class="result"></div></article>
+    <article id="red"><div><h2>Red-light cameras</h2><a href="cameras.html">Camera coverage</a></div><div class="result"></div></article>
+    <article id="radio"><div><h2>Equipment rules</h2><a href="https://github.com/1tsbryann/gmo-school-zones/tree/main/equipment">Rule sources ↗</a></div><div class="result"></div></article>
+    <article id="air"><div><h2>Aircraft reference</h2><a href="https://github.com/1tsbryann/gmo-school-zones/tree/main/aviation">Aircraft sources ↗</a></div><div class="result"></div></article>
+  </div>
+  <section id="runs"><h2>Collection and checks</h2>
+    <p class="muted">GitHub can delay a scheduled run. A successful job may retain older records when a source fails. The dates above show when the evidence was last checked.</p>
+    <ul id="jobs"></ul><p id="jobNote" role="status"></p>
+    <a href="https://github.com/1tsbryann/gmo-school-zones/actions">Full workflow history ↗</a>
+  </section>
+  <footer>Rule and aircraft package signatures are checked in this browser. Other counts come from published coverage reports. They describe the data available for download. An offline device may use an older edition.</footer>
+</main>
+</body>
+</html>

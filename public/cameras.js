@@ -24,6 +24,21 @@ function render(doc) {
     const option = add(el('area'),'option',key + ' · ' + count(doc.states[key].sites) + ' sites')
     option.value = key
   }
+  if (doc.expirations?.length) {
+    const last = new Date(Date.now() + 7*86400000).toISOString().slice(0,10)
+    const risk = doc.expirations.filter(r=>r.through<=last)
+    const total = key=>count(risk.reduce((sum,r)=>sum+r[key],0))
+    el('expiry-summary').textContent = risk.length ?
+      'Without new evidence, '+total('observations')+' observations will have reached their last valid day by '+last+
+      '. That would leave '+total('sites')+' sites and '+total('directions')+' directions without supporting evidence.' :
+      'No observations reach their last valid day in the next week. The next deadline is '+doc.expirations[0].through+'.'
+    for (const row of doc.expirations) {
+      const line=add(el('expiry-days'),'tr')
+      add(line,'th',row.through).scope='row'
+      for (const key of ['observations','sites','directions']) add(line,'td',count(row[key]))
+    }
+    el('deadlines').hidden=false
+  }
   const series = doc.comparison
   if (series?.previous) {
     const old = series.previous.locations
@@ -109,7 +124,8 @@ function render(doc) {
       if (s.url.startsWith('https://')) link.href = s.url
       const dates = add(row,'td',s.date)
       if (s.monitoring) add(dates,'small',s.monitoring)
-      if (s.nextExpiry) add(dates,'small','First expiry ' + s.nextExpiry)
+      if (s.nextExpiry) add(dates,'small','Valid through '+s.nextExpiry+
+        (s.expiryCounts?' · '+count(s.expiryCounts[s.nextExpiry])+' first due':''))
       add(row,'td',(s.reported ?? 'Unknown')+' '+s.unit+(s.reportedCameras !== undefined ? ' · '+s.reportedCameras+' cameras' : '')+(s.asOf ? ' as of '+s.asOf : ''))
       add(row,'td',count(s.sites))
       add(row,'td',count(s.directions))

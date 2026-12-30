@@ -14,7 +14,7 @@
 <body>
 <header><div class="frame">
   <a class="brand" href="./"><img src="mark.svg" alt="" width="39" height="39"><span>GMO <b>Maps</b></span></a>
-  <nav><a href="./">School zones</a><a href="#sources">Sources</a><a href="#research">Discovery</a><a href="#data">Downloads</a></nav>
+  <nav><a href="./">School zones</a><a href="#sources">Sources</a><a href="#research">Discovery</a><a href="status.html">Data health</a></nav>
   <a class="outside" href="https://github.com/1tsbryann/gmo-school-zones/tree/main/cameras">Method ↗</a>
 </div></header>
 <main class="frame">
@@ -25,6 +25,13 @@
 <p class="muted" id="explanation">Intersection totals are estimates. An approach is a direction of travel at a junction. Neither counts physical cameras. Reports cannot tell you whether a camera is operating now.</p>
 <section class="card-rl change" hidden id="comparison"><h2>Changes since the last release</h2>
 <p id="delta"></p><p class="muted" id="accounting"></p><p><a href="https://github.com/1tsbryann/gmo-school-zones/tree/main/cameras#first-nationwide-expansion">First nationwide expansion and counting changes</a></p></section>
+<section class="card-rl" id="deadlines" hidden>
+<h2>Evidence due for renewal</h2>
+<p id="expiry-summary"></p>
+<details><summary>Last valid days and independent coverage</summary>
+<p class="muted">Each observation has its own deadline. An intersection or direction appears only on the last day supported by any source in this edition. Expiry alone does not prove removal.</p>
+<div class="scroll-rl"><table><thead><tr><th>Valid through UTC</th><th>Observations</th><th>Sites</th><th>Directions</th></tr></thead><tbody id="expiry-days"></tbody></table></div>
+</details></section>
 <section class="card-rl" id="sources">
 <div class="filters"><h2>Coverage by publisher</h2>
 <select aria-label="State or territory" id="area"><option value="">All states and territories</option></select>

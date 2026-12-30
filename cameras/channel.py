@@ -12,7 +12,32 @@ from collections import Counter
 from pathlib import Path
 
 import review
-from redline import ROOT, STATES, encode, inspect, publish, require
+from redline import ROOT, STATES, date, day, encode, inspect, publish, require
+
+
+def expirations(data):
+    """Inclusive evidence horizons assuming no refresh. A site can have several independent sources."""
+    sources = {s["id"]: s for s in data["sources"]}
+    dates, by_source, last_site, last_heading = Counter(), {}, {}, {}
+    records = sorted(data["records"], key=lambda row: (row["source"], row["id"]))
+    for row, link in zip(records, data["links"], strict=True):
+        require((row["source"], row["id"]) == (link["source"], link["id"]), "expiry link mismatch")
+        if link["status"] != "confirmed":
+            continue
+        key = row["source"]
+        end = row.get("expires") or date(day(sources[key]["date"]) + 90)
+        dates[end] += 1
+        by_source.setdefault(key, Counter())[end] += 1
+        site = link["site"]
+        last_site[site] = max(last_site.get(site, ""), end)
+        if link["heading"] is not None:
+            direction = (site, round(link["heading"]) % 360)
+            last_heading[direction] = max(last_heading.get(direction, ""), end)
+    final_site = Counter(last_site.values())
+    final_heading = Counter(last_heading.values())
+    schedule = [dict(through=d, observations=n, sites=final_site[d], directions=final_heading[d])
+                for d, n in sorted(dates.items())]
+    return schedule, by_source
 
 
 def summary(data, sites):
@@ -23,6 +48,10 @@ def summary(data, sites):
     report["withdrawals"] = len(data.get("withdrawals", []))
     report["sites"] = len(sites)
     report["directions"] = sum(len(s["directions"]) for s in sites)
+    report["expirations"], by_source = expirations(data)
+    require(sum(x["sites"] for x in report["expirations"]) == len(sites) and
+            sum(x["directions"] for x in report["expirations"]) == report["directions"],
+            "evidence horizon counts do not match reconciliation")
     report["geometry"] = sum(
         bool(r.get("approach")) and link["status"] == "confirmed"
         for r, link in zip(sorted(data["records"], key=lambda r: (r["source"], r["id"])), data["links"])
@@ -40,7 +69,9 @@ def summary(data, sites):
             directions=len(headings),
             outcomes=dict(Counter(r["status"] for r in subset)),
         )
-        report["sources"].append(dict(s, **stats))
+        horizons = by_source.get(s["id"], {})
+        report["sources"].append({**s, **stats, "nextExpiry": min(horizons, default=None),
+                                  "expiryCounts": dict(sorted(horizons.items()))})
         report["states"][s["state"]]["rows"] += stats["outcomes"].get("confirmed", 0)
     return report
 

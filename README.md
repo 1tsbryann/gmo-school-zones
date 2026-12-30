@@ -1,12 +1,24 @@
 # GMO school zones
 
-[Explore coverage](https://1tsbryann.github.io/gmo-school-zones/) · [Signed editions](https://github.com/1tsbryann/gmo-school-zones/releases) · [Source checks](https://github.com/1tsbryann/gmo-school-zones/actions/workflows/database.yml) · [Source rights](notices/NOTICE.md)
+[Data health](https://1tsbryann.github.io/gmo-school-zones/status.html) · [Explore coverage](https://1tsbryann.github.io/gmo-school-zones/) · [Signed editions](https://github.com/1tsbryann/gmo-school-zones/releases) · [Source checks](https://github.com/1tsbryann/gmo-school-zones/actions/workflows/database.yml) · [Source rights](notices/NOTICE.md)
 [Red-light camera coverage](https://1tsbryann.github.io/gmo-school-zones/cameras.html) · [Camera pipeline and source ledger](cameras/README.md)
 
 
 This project maintains offline school-road observations in the 50 US states and Washington, DC. Coverage varies substantially. Choose a state and county on the dashboard to see what is actually present. The [machine-readable report](https://1tsbryann.github.io/gmo-school-zones/report.json) includes numbers, collection dates and failures. The public project contains only the data pipeline, reporting site and redistributable data.
 
 **Follow current roadside signs, police directions and lights.** School locations alone give no authority to publish a school zone. Even a verified posted speed can be inactive. The data cannot see a flashing light or determine a driver's legal obligations.
+
+
+## Independent data channels
+
+| Dataset | Current distribution | Check cadence in UTC |
+|---|---|---|
+| School roads and optional school frontage | [Versioned release assets](https://github.com/1tsbryann/gmo-school-zones/releases) with per-package verification | Daily at 09:37, per-source intervals |
+| [Camera supplement](cameras/) | [Regional index and coverage](https://github.com/1tsbryann/gmo-school-zones/tree/redlight-v1) | Daily at 07:17 |
+| [Equipment rules](equipment/) | [Signed rule package](https://github.com/1tsbryann/gmo-school-zones/tree/equipment-v1) | Tuesday at 11:22 and approved edits |
+| [Aircraft reference](aviation/) | [Signed reference and source dates](https://github.com/1tsbryann/gmo-school-zones/tree/aviation-v1) | Thursday at 15:47 |
+
+Schedules use standard GitHub-hosted runners. Queued runs can be late. Each reference channel has its own key, version and publication history. School frontage uses the existing school release and separate signed regional packages. Only the static display assets are shared across dashboards. The health page reads public reports and checks the two small reference packages in the browser. Anonymous workflow metadata may be unavailable or rate limited. A green job cannot extend the dates of retained evidence.
 
 ## What the measurements mean
 
