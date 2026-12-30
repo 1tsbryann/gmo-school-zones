@@ -62,7 +62,7 @@ IA,Davenport,mapped,5,0,nat-davenport
 IA,Sioux City,mapped,6,0,city-sioux
 IL,Burbank,mapped,3,0,gis-burbank
 IL,Chicago,mapped,155,0,nat-chicago
-IL,Skokie,mapped,3,0,gis-skokie
+IL,Skokie,mapped,3,1,gis-skokie
 IL,Willowbrook,mapped,3,0,city-willowbrook
 LA,New Orleans,mapped,7,6,nat-orleans
 MD,Anne Arundel County,mapped,3,0,dated-aaco-expansion dated-aaco-launch
@@ -71,39 +71,39 @@ MD,Cottage City,mapped,1,1,city-cottage
 MD,Frederick,mapped,7,1,gis-frederick
 MD,Howard County,mapped,17,0,city-howard
 MD,Landover Hills,mapped,1,0,gis-landover
-MD,Laurel,mapped,4,0,nat-laurel
+MD,Laurel,mapped,5,0,nat-laurel
 MD,Prince George's County,mapped,30,0,gis-pg nat-pg
-MD,Rockville,mapped,7,0,nat-rockville
-MD,Takoma Park,mapped,5,0,gis-takoma
+MD,Rockville,mapped,7,1,nat-rockville
+MD,Takoma Park,mapped,5,3,gis-takoma
 NY,New York City,mapped,443,0,nat-nyc
-NY,White Plains,mapped,11,0,gis-white
+NY,White Plains,mapped,11,1,gis-white
 NY,Yonkers,mapped,17,0,gis-yonkers
 OR,Medford,mapped,5,0,nat-medford
 OR,Portland,mapped,11,0,city-portland
-PA,Abington Township,mapped,3,0,dated-abington
+PA,Abington Township,mapped,3,5,dated-abington
 PA,Bensalem Township,mapped,1,0,dated-bensalem
 PA,Montgomery Township,mapped,1,0,dated-montgomery
-PA,Philadelphia,mapped,25,0,nat-phila
+PA,Philadelphia,mapped,31,0,nat-phila
 PA,Warrington Township,mapped,2,0,dated-warrington
 RI,Providence,source held,0,0,us-ri
 TN,Knoxville,mapped,11,0,us-tn
 VA,Arlington,mapped,4,0,gis-ar
-VA,Chesapeake,mapped,6,0,nat-chesapeake
-VA,Fairfax,mapped,4,0,gis-fairfax
+VA,Chesapeake,mapped,9,0,nat-chesapeake
+VA,Fairfax,mapped,4,1,gis-fairfax
 VA,Falls Church,mapped,2,1,city-falls
 VA,Newport News,mapped,3,1,city-newport
 VA,Norfolk,mapped,3,0,city-norfolk
 VA,Richmond,mapped,10,0,city-richmond
 VA,Virginia Beach,mapped,11,0,nat-vb
 WA,Bellevue,mapped,3,0,gis-belle
-WA,Bremerton,mapped,5,0,city-bremerton
+WA,Bremerton,mapped,5,2,city-bremerton
 WA,Des Moines,mapped,2,1,city-desmoines
 WA,Edmonds,mapped,1,0,gis-edmonds
 WA,Everett,mapped,5,0,gis-everett
-WA,Federal Way,mapped,3,0,gis-federal
-WA,Fife,mapped,5,0,gis-fife
+WA,Federal Way,mapped,3,7,gis-federal
+WA,Fife,mapped,5,2,gis-fife
 WA,Lake Forest Park,mapped,2,1,city-lfp
 WA,Lynnwood,mapped,7,0,city-lynnwood
-WA,Renton,mapped,5,0,gis-rent
+WA,Renton,mapped,5,2,gis-rent
 WA,Seattle,mapped,23,0,nat-seattle
-WA,Tacoma,mapped,7,0,nat-tacoma
+WA,Tacoma,mapped,7,1,nat-tacoma

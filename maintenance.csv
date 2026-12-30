@@ -29,7 +29,7 @@ FL,Florida City,fl-state-florida-city,document monitor,2026-12-30,2026-12-30,202
 FL,Green Cove Springs,fl-state-green-cove-springs,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
 FL,Gulf Breeze,fl-state-gulf-breeze,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
 FL,Haines City,fl-state-haines-city,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Hillsborough County,fl-hcso,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.teamhcso.com/Section/2fb03402-268e-40ba-a212-3a394b59f707/Red-Light-Cameras
+FL,Hillsborough County,fl-hcso,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,8,https://www.teamhcso.com/Section/2fb03402-268e-40ba-a212-3a394b59f707/Red-Light-Cameras
 FL,Hillsborough County,fl-state-hillsborough-county,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
 FL,Key Biscayne,fl-state-key-biscayne,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
 FL,Kissimmee,fl-state-kissimmee,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,10,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
@@ -88,7 +88,7 @@ MD,Cottage City,city-cottage,inventory parser,2026-12-30,2026-12-30,2027-01-06,,
 MD,Frederick,gis-frederick,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,7,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras
 MD,Howard County,city-howard,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,17,https://www.howardcountymd.gov/police/red-light-camera-program
 MD,Landover Hills,gis-landover,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,1,https://www.landoverhillsmd.gov/departments/landover_hills_police_department/red_light_cameras
-MD,Laurel,nat-laurel,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,4,https://www.cityoflaurel.org/1517/Automated-Red-Light-Camera-Enforcement-P
+MD,Laurel,nat-laurel,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://www.cityoflaurel.org/1517/Automated-Red-Light-Camera-Enforcement-P
 MD,Prince George's County,gis-pg,dated snapshot,2026-12-30,,,,2027-03-30,0,40,https://www.princegeorgescountymd.gov/departments-offices/police/online-services/red-light-enforcement/red-light-camera-locations
 MD,Prince George's County,nat-pg,dated snapshot,2026-12-30,2026-12-30,2027-01-29,,2027-02-28,0,18,https://data.princegeorgescountymd.gov/d/3a3p-zwvz
 MD,Rockville,nat-rockville,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,8,https://www.rockvillemd.gov/services/pay-a-red-light-camera-citation/
@@ -101,12 +101,12 @@ OR,Portland,city-portland,inventory parser,2026-12-30,2026-12-30,2027-01-06,,202
 PA,Abington Township,dated-abington,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,3,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf
 PA,Bensalem Township,dated-bensalem,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,1,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf
 PA,Montgomery Township,dated-montgomery,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,1,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf
-PA,Philadelphia,nat-phila,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,25,https://philapark.org/red-light-cameras/
+PA,Philadelphia,nat-phila,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,31,https://philapark.org/red-light-cameras/
 PA,Warrington Township,dated-warrington,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,2,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf
-RI,Providence,us-ri,document monitor,2026-12-30,,2026-12-31,ValueError,,0,0,https://www.providenceri.gov/wp-content/uploads/2025/08/PVD25-123-Public-Property-RFP-Municipal-Red-Light-Speed-Camera-System-Five-Year-Contract-with-Five-One-Year-Options-for-Renewal-MT50418.pdf
+RI,Providence,us-ri,document monitor,2026-12-30,,2027-03-30,ValueError,,0,0,https://www.providenceri.gov/wp-content/uploads/2025/08/PVD25-123-Public-Property-RFP-Municipal-Red-Light-Speed-Camera-System-Five-Year-Contract-with-Five-One-Year-Options-for-Renewal-MT50418.pdf
 TN,Knoxville,us-tn,document monitor,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,19,https://knoxvilletnpolice.gov/bureau/red-light-cameras/
 VA,Arlington,gis-ar,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://www.arlingtonva.us/Government/Departments/Police-Department/Automated-Enforcement
-VA,Chesapeake,nat-chesapeake,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement
+VA,Chesapeake,nat-chesapeake,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,9,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement
 VA,Fairfax,gis-fairfax,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,7,https://www.fairfaxva.gov/Services/Public-Safety/Police/Photo-Enforcement
 VA,Falls Church,city-falls,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-28,0,2,https://www.fallschurchva.gov/2289/Photo-Enforcement-Program
 VA,Newport News,city-newport,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.nnva.gov/429/PHOTOSafe-Intersections

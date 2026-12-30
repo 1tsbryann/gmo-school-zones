@@ -19,7 +19,7 @@ state,KS,20,Kansas,0,unknown - investigate programs
 state,KY,21,Kentucky,0,unknown - investigate programs
 state,LA,22,Louisiana,7,reconcile against agency inventory
 state,ME,23,Maine,0,unknown - investigate programs
-state,MD,24,Maryland,174,reconcile against agency inventory
+state,MD,24,Maryland,175,reconcile against agency inventory
 state,MA,25,Massachusetts,0,unknown - investigate programs
 state,MI,26,Michigan,0,unknown - investigate programs
 state,MN,27,Minnesota,0,unknown - investigate programs
@@ -37,7 +37,7 @@ state,ND,38,North Dakota,0,unknown - investigate programs
 state,OH,39,Ohio,0,unknown - investigate programs
 state,OK,40,Oklahoma,0,unknown - investigate programs
 state,OR,41,Oregon,16,reconcile against agency inventory
-state,PA,42,Pennsylvania,32,reconcile against agency inventory
+state,PA,42,Pennsylvania,38,reconcile against agency inventory
 state,RI,44,Rhode Island,0,unknown - investigate programs
 state,SC,45,South Carolina,0,unknown - investigate programs
 state,SD,46,South Dakota,0,unknown - investigate programs
@@ -45,7 +45,7 @@ state,TN,47,Tennessee,11,reconcile against agency inventory
 state,TX,48,Texas,0,unknown - investigate programs
 state,UT,49,Utah,0,unknown - investigate programs
 state,VT,50,Vermont,0,unknown - investigate programs
-state,VA,51,Virginia,43,reconcile against agency inventory
+state,VA,51,Virginia,46,reconcile against agency inventory
 state,WA,53,Washington,68,reconcile against agency inventory
 state,WV,54,West Virginia,0,unknown - investigate programs
 state,WI,55,Wisconsin,0,unknown - investigate programs
@@ -1265,7 +1265,7 @@ county,MD,24025,Harford County,0,unknown - investigate programs
 county,MD,24027,Howard County,17,reconcile against agency inventory
 county,MD,24029,Kent County,0,unknown - investigate programs
 county,MD,24031,Montgomery County,12,reconcile against agency inventory
-county,MD,24033,Prince George's County,37,reconcile against agency inventory
+county,MD,24033,Prince George's County,38,reconcile against agency inventory
 county,MD,24035,Queen Anne's County,0,unknown - investigate programs
 county,MD,24037,St. Mary's County,0,unknown - investigate programs
 county,MD,24039,Somerset County,0,unknown - investigate programs
@@ -2351,7 +2351,7 @@ county,PA,42093,Montour County,0,unknown - investigate programs
 county,PA,42095,Northampton County,0,unknown - investigate programs
 county,PA,42097,Northumberland County,0,unknown - investigate programs
 county,PA,42099,Perry County,0,unknown - investigate programs
-county,PA,42101,Philadelphia County,25,reconcile against agency inventory
+county,PA,42101,Philadelphia County,31,reconcile against agency inventory
 county,PA,42103,Pike County,0,unknown - investigate programs
 county,PA,42105,Potter County,0,unknown - investigate programs
 county,PA,42107,Schuylkill County,0,unknown - investigate programs
@@ -2976,7 +2976,7 @@ county,VA,51510,Alexandria city,0,unknown - investigate programs
 county,VA,51520,Bristol city,0,unknown - investigate programs
 county,VA,51530,Buena Vista city,0,unknown - investigate programs
 county,VA,51540,Charlottesville city,0,unknown - investigate programs
-county,VA,51550,Chesapeake city,6,reconcile against agency inventory
+county,VA,51550,Chesapeake city,9,reconcile against agency inventory
 county,VA,51570,Colonial Heights city,0,unknown - investigate programs
 county,VA,51580,Covington city,0,unknown - investigate programs
 county,VA,51590,Danville city,0,unknown - investigate programs
@@ -10745,7 +10745,7 @@ place,MD,2443500,Kensington town,0,unknown - investigate programs
 place,MD,2444450,Kitzmiller town,0,unknown - investigate programs
 place,MD,2445400,Landover Hills town,1,reconcile against agency inventory
 place,MD,2445750,La Plata town,0,unknown - investigate programs
-place,MD,2445900,Laurel city,4,reconcile against agency inventory
+place,MD,2445900,Laurel city,5,reconcile against agency inventory
 place,MD,2446250,Laytonsville town,0,unknown - investigate programs
 place,MD,2446475,Leonardtown town,0,unknown - investigate programs
 place,MD,2447525,Loch Lynn Heights town,0,unknown - investigate programs
@@ -18589,7 +18589,7 @@ place,PA,4259384,Perkasie borough,0,unknown - investigate programs
 place,PA,4259520,Perryopolis borough,0,unknown - investigate programs
 place,PA,4259616,Petersburg borough,0,unknown - investigate programs
 place,PA,4259672,Petrolia borough,0,unknown - investigate programs
-place,PA,4260000,Philadelphia city,25,reconcile against agency inventory
+place,PA,4260000,Philadelphia city,31,reconcile against agency inventory
 place,PA,4260008,Philipsburg borough,0,unknown - investigate programs
 place,PA,4260120,Phoenixville borough,0,unknown - investigate programs
 place,PA,4260136,Picture Rocks borough,0,unknown - investigate programs
@@ -21401,7 +21401,7 @@ place,VA,5114968,Charlottesville city,0,unknown - investigate programs
 place,VA,5114984,Chase City town,0,unknown - investigate programs
 place,VA,5115000,Chatham town,0,unknown - investigate programs
 place,VA,5115112,Cheriton town,0,unknown - investigate programs
-place,VA,5116000,Chesapeake city,6,reconcile against agency inventory
+place,VA,5116000,Chesapeake city,9,reconcile against agency inventory
 place,VA,5116480,Chilhowie town,0,unknown - investigate programs
 place,VA,5116512,Chincoteague town,0,unknown - investigate programs
 place,VA,5116608,Christiansburg town,0,unknown - investigate programs
