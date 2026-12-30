@@ -1,4 +1,4 @@
-GMO-EQUIPMENT-1	1
+GMO-EQUIPMENT-1	2
 bwc-device	BODY_CAM	BODY_CAMERA	bwc-device	-	90	normal	-	-
 taser-cid	BODY_CAM	BODY_CAMERA	COMPANY_ID	0x034D	45	context	-	-
 axon-uuids	BODY_CAM	BODY_CAMERA	axon-uuids	-	60	normal	-	-
@@ -6,7 +6,7 @@ bodyworn-name	BODY_CAM	BODY_CAMERA	bodyworn-name	-	80	normal	-	-
 axon-ab-ssid	BODY_CAM	BODY_CAMERA	axon-ab-ssid	-	80	normal	-	-
 axon-hotspot-ssid	BODY_CAM	BODY_CAMERA	axon-hotspot-ssid	-	75	normal	-	-
 oui-axon-0025df	BODY_CAM	BODY_CAMERA	OUI	00:25:DF	45	context	-	-
-oui-axon-d81f65	BODY_CAM	BODY_CAMERA	OUI	D8:1F:65	45	context	-	-
+oui-axon-d81f65	BODY_CAM	BODY_CAMERA	OUI	D8:1F:65	15	context	-	-
 oui-utility-0009bc	BODY_CAM	BODY_CAMERA	OUI	00:09:BC	45	context	-	-
 oui-utility-0016ed	BODY_CAM	BODY_CAMERA	OUI	00:16:ED	45	context	-	-
 oui-zepcam-48468d	BODY_CAM	BODY_CAMERA	OUI	48:46:8D	45	context	-	-

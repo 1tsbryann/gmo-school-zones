@@ -2,7 +2,7 @@ name: Equipment rules
 on:
   push:
     branches: [main]
-    paths: [equipment/**, src/equipment.py, tests/test_equipment.py, .github/workflows/equipment.yml]
+    paths: [equipment/**, src/equipment.py, src/equipment_audit.py, tests/test_equipment.py, .github/workflows/equipment.yml]
   workflow_dispatch:
   schedule:
     - cron: '22 11 * * 2'
@@ -16,6 +16,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the public file on scheduled checks
+        if: github.event_name == 'schedule'
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 30 --max-filesize 65536 'https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/equipment-v1/rules.gmo' -o "$RUNNER_TEMP/public.gmo"
+          python3.12 src/equipment_audit.py --published "$RUNNER_TEMP/public.gmo" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check reference revisions for human review
         env:
           GH_TOKEN: ${{ github.token }}
@@ -31,9 +40,17 @@ jobs:
               echo 'Review needed. No automatic import.' >> "$GITHUB_STEP_SUMMARY"
             fi
           }
-          check 'Bluetooth SIG registry' "$registry" 5f77b4b24eb9
-          check 'RF Sentinel documentation' "$guide" 076d79f2398e
+          check 'Bluetooth SIG registry' "$registry" 5f77b4b24eb9b33e9d63f4be54d43f153cc87f30
+          check 'RF Sentinel documentation' "$guide" 376e2b043994a399860cb66a67a172f89b0f6f94
+      - name: Verify catalog registrants against primary sources
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --proto '=https' --max-time 45 --max-filesize 8388608 'https://standards-oui.ieee.org/oui/oui.csv' -o "$RUNNER_TEMP/ieee"
+          curl -fsSL --proto '=https' --max-time 45 --max-filesize 2097152 'https://bitbucket.org/bluetooth-SIG/public/raw/main/assigned_numbers/company_identifiers/company_identifiers.yaml' -o "$RUNNER_TEMP/sig"
+          python3.12 src/equipment_audit.py --ieee "$RUNNER_TEMP/ieee" --bluetooth "$RUNNER_TEMP/sig" | tee -a "$GITHUB_STEP_SUMMARY"
   publish:
+    needs: watch
     if: github.event_name != 'schedule' && github.repository == '1tsbryann/gmo-school-zones' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
