@@ -262,6 +262,8 @@ government,mixed,link,MD,City of Takoma Park,https://www.takomaparkmd.gov/2512/A
 government,mixed,link,MD,City of Takoma Park,https://www.takomaparkmd.gov/377/Automated-Enforcement-Cameras,2026-12-30,found,"check authority, type, operating status, rights and geometry"
 government,report,link,MD,Town of Cottage City,https://www.cottagecitymd.gov/184/Speed-and-Red-Light-Violations,2026-12-30,found,known URL
 government,mixed,link,NY,City of White Plains,https://www.whiteplainsny.gov/1065/Photo-Enforced-Traffic-Laws,2026-12-30,found,"check authority, type, operating status, rights and geometry"
+government,mixed,link,OH,City of Centerville,https://www.centervilleohio.gov/632/Flock-Safety-Cameras,2026-12-30,found,"check authority, type, operating status, rights and geometry"
+government,report,link,TN,City of Chattanooga,https://chattanooga.gov/pay-and-apply/tickets-fines/automated-enforcement,2026-12-30,found,"check authority, type, operating status, rights and geometry"
 government,mixed,link,VA,City of Fairfax,https://www.fairfaxva.gov/Services/Public-Safety/Police/Photo-Enforcement,2026-12-30,found,known URL
 government,mixed,link,VA,City of Falls Church,https://www.fallschurchva.gov/2289/Photo-Enforcement-Program,2026-12-30,found,known URL
 government,mixed,link,WA,City of Bremerton,https://www.bremertonwa.gov/1405/Automated-Traffic-Safety-Program,2026-12-30,found,"check authority, type, operating status, rights and geometry"

@@ -1,127 +1,127 @@
-state,agency,source,collection,evidence_date,last_check_ok,next_due,failure,first_expiry,records_expiring_within_14_days,active_records,source_url
-AL,Phenix City,nat-phenix,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,4,https://phenixcityal.gov/police-department/programs/red-light-safety-program/
-AZ,Chandler,city-chandler,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,11,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement
-AZ,Mesa,us-az,document monitor,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,16,https://www.mesaaz.gov/Public-Safety/Mesa-Police/About-Mesa-Police/Photo-Safety-Program
-CA,Culver City,gis-culver,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,11,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement
-CA,San Francisco,nat-sf,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,22,https://www.sfmta.com/getting-around/drive-park/red-light-camera-and-other-automated-enforcement
-CA,San José,nat-sj,inventory parser,2026-12-30,2026-12-30,2027-01-02,,2027-01-08,4,4,https://geo.sanjoseca.gov/server/rest/services/DOT/DOT_TrafficSignalsParkingOpsLayers/MapServer/26
-CO,Boulder,nat-boulder,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,12,https://services.arcgis.com/ePKBjXrBZ2vEEgWd/arcgis/rest/services/Red_Light_Cameras_PUBLIC_VIEW/FeatureServer/0
-CO,Denver,city-denver,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Police-Department/Traffic-Enforcement-and-Safety/Photo-Radar-Enforcement
-CO,Fort Collins,city-fc,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement
-CT,New Haven,city-nh,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://saferoutesforall.org/speed-red-light-cameras/
-DC,Washington,nat-dc,inventory parser,2026-12-30,2026-12-30,2027-01-02,,2027-03-30,0,53,https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Public_Safety_WebMercator/MapServer/43
-DE,Delaware DOT,nat-de,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,59,https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Transportation/DE_Boundary_and_Point/FeatureServer/29
-FL,Aventura,fl-av,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.cityofaventura.com/m/faq?cat=22
-FL,Aventura,fl-state-aventura,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,7,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Bal Harbour Village,fl-bh,dated snapshot,2026-12-30,,,,,0,0,https://balharbourfl.gov/departments/bh-police-department/red-light-camera-violation/
-FL,Bal Harbour Village,fl-state-bal-harbour-village,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,2,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Bartow,fl-state-bartow,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Belle Isle,fl-state-belle-isle,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Boynton Beach,fl-bb,dated snapshot,2026-12-30,,,,2027-03-30,0,15,https://www.bbpd.org/programs/photo_enforcement.php
-FL,Boynton Beach,fl-state-boynton-beach,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Clearwater,fl-state-clearwater,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,2,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Coral Gables,fl-cg,dated snapshot,2026-12-30,,,,,0,0,https://services1.arcgis.com/ug7Y0GY6kYE0tf0p/arcgis/rest/services/Red_Light_Camera_Sensors_view/FeatureServer/0
-FL,Coral Gables,fl-state-coral-gables,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Crestview,fl-state-crestview,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,2,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Davie,fl-davie,dated snapshot,2026-12-30,,,,,0,0,https://www.davie-fl.gov/1869/Town-of-Davie-Red-Light-Safety-Cameras
-FL,Davie,fl-state-davie,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,7,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Florida City,fl-state-florida-city,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Green Cove Springs,fl-state-green-cove-springs,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Gulf Breeze,fl-state-gulf-breeze,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Haines City,fl-state-haines-city,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Hillsborough County,fl-hcso,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,8,https://www.teamhcso.com/Section/2fb03402-268e-40ba-a212-3a394b59f707/Red-Light-Cameras
-FL,Hillsborough County,fl-state-hillsborough-county,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Key Biscayne,fl-state-key-biscayne,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Kissimmee,fl-state-kissimmee,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,10,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Lake Hamilton,fl-state-lake-hamilton,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Lake Wales,fl-lw,dated snapshot,2026-12-30,,,,2027-03-30,0,3,https://www.lakewalesfl.gov/m/NewsFlash/Home/Detail/1924
-FL,Lakeland,fl-lake,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,13,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/
-FL,Lakeland,fl-state-lakeland,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Maitland,fl-state-maitland,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Medley,fl-state-medley,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Miami Beach,fl-mb,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,9,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/
-FL,Miami Beach,fl-state-miami-beach,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Miami Gardens,fl-mg,dated snapshot,2026-12-30,,,,,0,0,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF?bidId=
-FL,Miami Gardens,fl-state-miami-gardens,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Miami Springs,fl-ms,dated snapshot,2026-12-30,,,,2027-03-30,0,7,https://www.miamisprings-fl.gov/police/page/red-light-camera-locations
-FL,Miami Springs,fl-state-miami-springs,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,New Port Richey,fl-state-new-port-richey,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,North Miami Beach,fl-nmb,dated snapshot,2026-12-30,,,,2027-03-30,0,3,https://www.citynmb.com/DocumentCenter/View/15203/Agenda-12-14-26#page=18
-FL,North Miami Beach,fl-state-north-miami-beach,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Ocoee,fl-state-ocoee,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Opa-Locka,fl-state-opa-locka,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Orange County,fl-oc,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,44,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf
-FL,Orange County,fl-state-orange-county,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Orange Park,fl-state-orange-park,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Orlando,fl-state-orlando,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,25,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Osceola County,fl-osc,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,17,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf
-FL,Osceola County,fl-state-osceola-county,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Pensacola,fl-state-pensacola,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Pinecrest,fl-pc,dated snapshot,2026-12-30,,,,,0,0,https://www.pinecrest-fl.gov/Government/Communications-Division/News/February-Council-Meeting-Summary
-FL,Pinecrest,fl-pcpd,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://www.pinecrest-fl.gov/Government/Police/Red-Light-Camera-Safety-Program
-FL,Pinecrest,fl-state-pinecrest,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,7,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Port Richey,fl-state-port-richey,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,2,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Sarasota,fl-state-sarasota,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,13,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,South Miami,fl-state-south-miami,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Sunny Isles Beach,fl-sib,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,9,https://www.sibfl.gov/Public-Safety/Traffic-Pedestrian-Safety/Intersection-Safety-Camera-Program
-FL,Sunny Isles Beach,fl-state-sunny-isles-beach,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Sunrise,fl-state-sunrise,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Sunrise,fl-sun,dated snapshot,2026-12-30,,,,2027-03-30,0,13,https://www.sunrisefl.gov/our-city/red-light-safety-cameras
-FL,Tampa,fl-state-tampa,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,20,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Tampa,fl-tampa,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,48,https://www.tampa.gov/police/info/stop-on-red-tampa
-FL,West Miami,fl-state-west-miami,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,7,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,West Park,fl-state-west-park,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-FL,Winter Park,fl-state-winter-park,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf
-HI,Honolulu,us-hi,document monitor,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,10,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/
-IA,Council Bluffs,gis-bluffs,dated snapshot,2026-12-30,,,,2027-03-30,0,13,https://www.councilbluffs-ia.gov/2209/Red-Light-Enforcement-Program
-IA,Davenport,nat-davenport,dated snapshot,2026-12-30,2026-12-30,2027-01-29,,2027-02-28,0,9,https://www.davenportiowa.com/cms/One.aspx?pageId=20622195&portalId=6481456
-IA,Sioux City,city-sioux,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.sioux-city.org/720/Photo-Enforcement
-IL,Burbank,gis-burbank,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,5,https://www.burbankil.gov/186/Red-Light-Public-Safety-Program
-IL,Chicago,nat-chicago,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-26,0,300,https://data.cityofchicago.org/d/thvf-6diy
-IL,Skokie,gis-skokie,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://skokie.gov/826/Red-Light-Photo-Enforcement-Program
-IL,Willowbrook,city-willowbrook,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.willowbrookil.org/256/Locations-of-Cameras
-LA,New Orleans,nat-orleans,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,10,https://services.arcgis.com/VhMjCzR3cIjEkh7L/arcgis/rest/services/Traffic_Safety_Cameras_for_Orleans_Parish/FeatureServer/0
-MD,Anne Arundel County,dated-aaco-expansion,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,1,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-police-department-announces-activation-new
-MD,Anne Arundel County,dated-aaco-launch,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,2,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-launches-automated-red-light-traffic
-MD,Baltimore,nat-baltimore,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,180,https://services3.arcgis.com/ZTvQ9NuONePFYofE/ArcGIS/rest/services/Baltimore_ATVES_Red_Light_Camera/FeatureServer/0
-MD,Cottage City,city-cottage,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.cottagecitymd.gov/184/Speed-and-Red-Light-Violations
-MD,Frederick,gis-frederick,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,7,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras
-MD,Howard County,city-howard,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,17,https://www.howardcountymd.gov/police/red-light-camera-program
-MD,Landover Hills,gis-landover,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,1,https://www.landoverhillsmd.gov/departments/landover_hills_police_department/red_light_cameras
-MD,Laurel,nat-laurel,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://www.cityoflaurel.org/1517/Automated-Red-Light-Camera-Enforcement-P
-MD,Prince George's County,gis-pg,dated snapshot,2026-12-30,,,,2027-03-30,0,40,https://www.princegeorgescountymd.gov/departments-offices/police/online-services/red-light-enforcement/red-light-camera-locations
-MD,Prince George's County,nat-pg,dated snapshot,2026-12-30,2026-12-30,2027-01-29,,2027-02-28,0,18,https://data.princegeorgescountymd.gov/d/3a3p-zwvz
-MD,Rockville,nat-rockville,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,8,https://www.rockvillemd.gov/services/pay-a-red-light-camera-citation/
-MD,Takoma Park,gis-takoma,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,7,https://takomaparkmd.gov/1999/Red-Light-Camera-Enforcement-Program
-NY,New York City,nat-nyc,inventory parser,2026-12-30,2026-12-30,2027-01-02,,2027-01-02,638,638,https://data.cityofnewyork.us/d/pvqr-7yc4
-NY,White Plains,gis-white,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,13,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws
-NY,Yonkers,gis-yonkers,dated snapshot,2026-12-30,,,,2027-03-30,0,30,https://www.yonkersny.gov/489/Red-Light-Cameras---How-It-Works-Locatio
-OR,Medford,nat-medford,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://services.arcgis.com/ogdeCdziRfIzuoFs/arcgis/rest/services/Red_Light_Speed_Camera/FeatureServer/0
-OR,Portland,city-portland,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,12,https://www.portland.gov/transportation/vision-zero/safety-cameras
-PA,Abington Township,dated-abington,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,3,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf
-PA,Bensalem Township,dated-bensalem,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,1,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf
-PA,Montgomery Township,dated-montgomery,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,1,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf
-PA,Philadelphia,nat-phila,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,31,https://philapark.org/red-light-cameras/
-PA,Warrington Township,dated-warrington,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,2,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf
-RI,Providence,us-ri,document monitor,2026-12-30,,2027-03-30,ValueError,,0,0,https://www.providenceri.gov/wp-content/uploads/2025/08/PVD25-123-Public-Property-RFP-Municipal-Red-Light-Speed-Camera-System-Five-Year-Contract-with-Five-One-Year-Options-for-Renewal-MT50418.pdf
-TN,Knoxville,us-tn,document monitor,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,19,https://knoxvilletnpolice.gov/bureau/red-light-cameras/
-VA,Arlington,gis-ar,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://www.arlingtonva.us/Government/Departments/Police-Department/Automated-Enforcement
-VA,Chesapeake,nat-chesapeake,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,9,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement
-VA,Fairfax,gis-fairfax,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,7,https://www.fairfaxva.gov/Services/Public-Safety/Police/Photo-Enforcement
-VA,Falls Church,city-falls,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-28,0,2,https://www.fallschurchva.gov/2289/Photo-Enforcement-Program
-VA,Newport News,city-newport,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.nnva.gov/429/PHOTOSafe-Intersections
-VA,Norfolk,city-norfolk,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.norfolk.gov/2617/PhotoSafe-Red-Light
-VA,Richmond,city-richmond,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-26,0,10,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program
-VA,Virginia Beach,nat-vb,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,11,https://police.virginiabeach.gov/services/photosafe
-WA,Bellevue,gis-belle,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,4,https://bellevuewa.gov/city-government/departments/police/police-services/traffic-and-photo-enforcement
-WA,Bremerton,city-bremerton,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-28,0,5,https://www.bremertonwa.gov/DocumentCenter/View/2603/Yearly-Traffic-Accident-and-Notice-of-Infraction-Statistics-at-Redflex-Camera-Intersections-PDF?bidId=
-WA,Des Moines,city-desmoines,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-28,0,3,https://www.desmoineswa.gov/DocumentCenter/View/1148/2025-Annual-Report-Red-Light-and-School-Safety-Traffic-Cameras-PDF
-WA,Edmonds,gis-edmonds,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,1,https://www.policecareers.edmondswa.gov/government/departments/police_department/e_p_d_camera_programs
-WA,Everett,gis-everett,dated snapshot,2026-12-30,,,,2027-03-30,0,5,https://www.everettwa.gov/3141/Project-description
-WA,Federal Way,gis-federal,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://www.federalwaywa.gov/automated-photo-enforcement-program
-WA,Fife,gis-fife,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,8,https://www.fifewa.gov/314/Safety-Camera-Enforcement
-WA,Lake Forest Park,city-lfp,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-28,0,2,https://www.cityoflfp.gov/DocumentCenter/View/13212/2025-Annual-Report
-WA,Lynnwood,city-lynnwood,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,7,https://www.lynnwoodwa.gov/Government/Departments/Public-Works/Streets-Traffic-and-Transportation/Traffic-Cameras-FAQs
-WA,Renton,gis-rent,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,5,https://www.rentonwa.gov/Government/Departments-and-Offices/Police/Our-Department/Patrol-Services/Photo-Enforcement
-WA,Seattle,nat-seattle,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,30,https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Automatic_Traffic_Safety_Cameras_(ATSC)_view/FeatureServer/0
-WA,Tacoma,nat-tacoma,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,9,https://services3.arcgis.com/SCwJH1pD8WSn5T5y/arcgis/rest/services/AutomatedEnforcementLocations_Tacoma/FeatureServer/0
+state,agency,source,collection,evidence_date,last_check_ok,next_due,failure,first_expiry,records_expiring_within_14_days,active_records,source_url,latest_observation,publisher_update
+AL,Phenix City,nat-phenix,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,4,https://phenixcityal.gov/police-department/programs/red-light-safety-program/,,
+AZ,Chandler,city-chandler,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,11,https://www.chandleraz.gov/residents/transportation/traffic-engineering/red-light-photo-enforcement,,
+AZ,Mesa,us-az,document monitor,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,16,https://www.mesaaz.gov/Public-Safety/Mesa-Police/About-Mesa-Police/Photo-Safety-Program,,
+CA,Culver City,gis-culver,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,11,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,,
+CA,San Francisco,nat-sf,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,22,https://www.sfmta.com/getting-around/drive-park/red-light-camera-and-other-automated-enforcement,,
+CA,San José,nat-sj,inventory parser,2026-12-30,2026-12-30,2027-01-02,,2027-01-08,4,4,https://geo.sanjoseca.gov/server/rest/services/DOT/DOT_TrafficSignalsParkingOpsLayers/MapServer/26,,
+CO,Boulder,nat-boulder,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,12,https://services.arcgis.com/ePKBjXrBZ2vEEgWd/arcgis/rest/services/Red_Light_Cameras_PUBLIC_VIEW/FeatureServer/0,,
+CO,Denver,city-denver,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Police-Department/Traffic-Enforcement-and-Safety/Photo-Radar-Enforcement,,
+CO,Fort Collins,city-fc,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement,,
+CT,New Haven,city-nh,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://saferoutesforall.org/speed-red-light-cameras/,,
+DC,Washington,nat-dc,inventory parser,2026-12-30,2026-12-30,2027-01-02,,2027-03-30,0,53,https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Public_Safety_WebMercator/MapServer/43,,
+DE,Delaware DOT,nat-de,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,59,https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Transportation/DE_Boundary_and_Point/FeatureServer/29,,
+FL,Aventura,fl-av,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.cityofaventura.com/m/faq?cat=22,,
+FL,Aventura,fl-state-aventura,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,7,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Bal Harbour Village,fl-bh,dated snapshot,2026-12-30,,,,,0,0,https://balharbourfl.gov/departments/bh-police-department/red-light-camera-violation/,,
+FL,Bal Harbour Village,fl-state-bal-harbour-village,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,2,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Bartow,fl-state-bartow,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Belle Isle,fl-state-belle-isle,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Boynton Beach,fl-bb,dated snapshot,2026-12-30,,,,2027-03-30,0,15,https://www.bbpd.org/programs/photo_enforcement.php,,
+FL,Boynton Beach,fl-state-boynton-beach,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Clearwater,fl-state-clearwater,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,2,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Coral Gables,fl-cg,dated snapshot,2026-12-30,,,,,0,0,https://services1.arcgis.com/ug7Y0GY6kYE0tf0p/arcgis/rest/services/Red_Light_Camera_Sensors_view/FeatureServer/0,,
+FL,Coral Gables,fl-state-coral-gables,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Crestview,fl-state-crestview,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,2,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Davie,fl-davie,dated snapshot,2026-12-30,,,,,0,0,https://www.davie-fl.gov/1869/Town-of-Davie-Red-Light-Safety-Cameras,,
+FL,Davie,fl-state-davie,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,7,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Florida City,fl-state-florida-city,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Green Cove Springs,fl-state-green-cove-springs,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Gulf Breeze,fl-state-gulf-breeze,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Haines City,fl-state-haines-city,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Hillsborough County,fl-hcso,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,8,https://www.teamhcso.com/Section/2fb03402-268e-40ba-a212-3a394b59f707/Red-Light-Cameras,,
+FL,Hillsborough County,fl-state-hillsborough-county,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Key Biscayne,fl-state-key-biscayne,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Kissimmee,fl-state-kissimmee,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,10,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Lake Hamilton,fl-state-lake-hamilton,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Lake Wales,fl-lw,dated snapshot,2026-12-30,,,,2027-03-30,0,3,https://www.lakewalesfl.gov/m/NewsFlash/Home/Detail/1924,,
+FL,Lakeland,fl-lake,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,13,https://lakelandgov.net/departments/lakeland-police-department/table-of-organization/special-services/red-light-camera-program/,,
+FL,Lakeland,fl-state-lakeland,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Maitland,fl-state-maitland,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Medley,fl-state-medley,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Miami Beach,fl-mb,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,9,https://www.miamibeachfl.gov/yourmbpd/services/camera-enforcement-violations/,,
+FL,Miami Beach,fl-state-miami-beach,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Miami Gardens,fl-mg,dated snapshot,2026-12-30,,,,,0,0,https://www.miamigardens-fl.gov/DocumentCenter/View/296/Red-Light-Camera-Notice-PDF?bidId=,,
+FL,Miami Gardens,fl-state-miami-gardens,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Miami Springs,fl-ms,dated snapshot,2026-12-30,,,,2027-03-30,0,7,https://www.miamisprings-fl.gov/police/page/red-light-camera-locations,,
+FL,Miami Springs,fl-state-miami-springs,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,New Port Richey,fl-state-new-port-richey,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,North Miami Beach,fl-nmb,dated snapshot,2026-12-30,,,,2027-03-30,0,3,https://www.citynmb.com/DocumentCenter/View/15203/Agenda-12-14-26#page=18,,
+FL,North Miami Beach,fl-state-north-miami-beach,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Ocoee,fl-state-ocoee,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Opa-Locka,fl-state-opa-locka,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Orange County,fl-oc,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,44,https://orangecountyfl.net/Portals/0/Library/Traffic-Transportation/docs/Red-Light-Camera-Table-CERT.pdf,,
+FL,Orange County,fl-state-orange-county,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Orange Park,fl-state-orange-park,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Orlando,fl-state-orlando,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,25,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Osceola County,fl-osc,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,17,https://www.osceola.org/files/assets/county/v/2/services/transportation-and-transit-dept-services/documents/red-light-camera-intersections.pdf,,
+FL,Osceola County,fl-state-osceola-county,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Pensacola,fl-state-pensacola,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Pinecrest,fl-pc,dated snapshot,2026-12-30,,,,,0,0,https://www.pinecrest-fl.gov/Government/Communications-Division/News/February-Council-Meeting-Summary,,
+FL,Pinecrest,fl-pcpd,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://www.pinecrest-fl.gov/Government/Police/Red-Light-Camera-Safety-Program,,
+FL,Pinecrest,fl-state-pinecrest,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,7,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Port Richey,fl-state-port-richey,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,2,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Sarasota,fl-state-sarasota,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,13,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,South Miami,fl-state-south-miami,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Sunny Isles Beach,fl-sib,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,9,https://www.sibfl.gov/Public-Safety/Traffic-Pedestrian-Safety/Intersection-Safety-Camera-Program,,
+FL,Sunny Isles Beach,fl-state-sunny-isles-beach,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Sunrise,fl-state-sunrise,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Sunrise,fl-sun,dated snapshot,2026-12-30,,,,2027-03-30,0,13,https://www.sunrisefl.gov/our-city/red-light-safety-cameras,,
+FL,Tampa,fl-state-tampa,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,20,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Tampa,fl-tampa,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,48,https://www.tampa.gov/police/info/stop-on-red-tampa,,
+FL,West Miami,fl-state-west-miami,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,7,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,West Park,fl-state-west-park,document monitor,2026-12-30,2026-12-30,2027-01-06,,,0,0,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+FL,Winter Park,fl-state-winter-park,document monitor,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.flhsmv.gov/pdf/cabinetreports/redlightcameraanalysis2025.pdf,,
+HI,Honolulu,us-hi,document monitor,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,10,https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/,,
+IA,Council Bluffs,gis-bluffs,dated snapshot,2026-12-30,,,,2027-03-30,0,13,https://www.councilbluffs-ia.gov/2209/Red-Light-Enforcement-Program,,
+IA,Davenport,nat-davenport,dated snapshot,2026-12-30,2026-12-30,2027-01-29,,2027-02-28,0,9,https://www.davenportiowa.com/cms/One.aspx?pageId=20622195&portalId=6481456,,
+IA,Sioux City,city-sioux,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,6,https://www.sioux-city.org/720/Photo-Enforcement,,
+IL,Burbank,gis-burbank,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,5,https://www.burbankil.gov/186/Red-Light-Public-Safety-Program,,
+IL,Chicago,nat-chicago,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-26,0,300,https://data.cityofchicago.org/d/thvf-6diy,,
+IL,Skokie,gis-skokie,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://skokie.gov/826/Red-Light-Photo-Enforcement-Program,,
+IL,Willowbrook,city-willowbrook,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.willowbrookil.org/256/Locations-of-Cameras,,
+LA,New Orleans,nat-orleans,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,10,https://services.arcgis.com/VhMjCzR3cIjEkh7L/arcgis/rest/services/Traffic_Safety_Cameras_for_Orleans_Parish/FeatureServer/0,,
+MD,Anne Arundel County,dated-aaco-expansion,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,1,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-police-department-announces-activation-new,,
+MD,Anne Arundel County,dated-aaco-launch,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,2,https://www.aacounty.org/police-department/about-us/news/anne-arundel-county-launches-automated-red-light-traffic,,
+MD,Baltimore,nat-baltimore,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,180,https://services3.arcgis.com/ZTvQ9NuONePFYofE/ArcGIS/rest/services/Baltimore_ATVES_Red_Light_Camera/FeatureServer/0,,
+MD,Cottage City,city-cottage,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.cottagecitymd.gov/184/Speed-and-Red-Light-Violations,,
+MD,Frederick,gis-frederick,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,7,https://www.cityoffrederickmd.gov/527/Red-Light-Cameras,,
+MD,Howard County,city-howard,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,17,https://www.howardcountymd.gov/police/red-light-camera-program,,
+MD,Landover Hills,gis-landover,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,1,https://www.landoverhillsmd.gov/departments/landover_hills_police_department/red_light_cameras,,
+MD,Laurel,nat-laurel,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://www.cityoflaurel.org/1517/Automated-Red-Light-Camera-Enforcement-P,,
+MD,Prince George's County,gis-pg,dated snapshot,2026-12-30,,,,2027-03-30,0,40,https://www.princegeorgescountymd.gov/departments-offices/police/online-services/red-light-enforcement/red-light-camera-locations,,
+MD,Prince George's County,nat-pg,dated snapshot,2026-12-30,2026-12-30,2027-01-29,,2027-02-28,0,18,https://data.princegeorgescountymd.gov/d/3a3p-zwvz,,
+MD,Rockville,nat-rockville,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,8,https://www.rockvillemd.gov/services/pay-a-red-light-camera-citation/,,
+MD,Takoma Park,gis-takoma,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,7,https://takomaparkmd.gov/1999/Red-Light-Camera-Enforcement-Program,,
+NY,New York City,nat-nyc,inventory parser,2026-12-30,2026-12-30,2026-12-31,,2027-01-02,638,638,https://data.cityofnewyork.us/d/pvqr-7yc4,2026-10-08,2026-12-15
+NY,White Plains,gis-white,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,13,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,,
+NY,Yonkers,gis-yonkers,dated snapshot,2026-12-30,,,,2027-03-30,0,30,https://www.yonkersny.gov/489/Red-Light-Cameras---How-It-Works-Locatio,,
+OR,Medford,nat-medford,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://services.arcgis.com/ogdeCdziRfIzuoFs/arcgis/rest/services/Red_Light_Speed_Camera/FeatureServer/0,,
+OR,Portland,city-portland,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,12,https://www.portland.gov/transportation/vision-zero/safety-cameras,,
+PA,Abington Township,dated-abington,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,3,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf,,
+PA,Bensalem Township,dated-bensalem,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,1,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf,,
+PA,Montgomery Township,dated-montgomery,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,1,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf,,
+PA,Philadelphia,nat-phila,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,31,https://philapark.org/red-light-cameras/,,
+PA,Warrington Township,dated-warrington,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-29,0,2,https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf,,
+RI,Providence,us-ri,document monitor,2026-12-30,,2027-03-30,ValueError,,0,0,https://www.providenceri.gov/wp-content/uploads/2025/08/PVD25-123-Public-Property-RFP-Municipal-Red-Light-Speed-Camera-System-Five-Year-Contract-with-Five-One-Year-Options-for-Renewal-MT50418.pdf,,
+TN,Knoxville,us-tn,document monitor,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,19,https://knoxvilletnpolice.gov/bureau/red-light-cameras/,,
+VA,Arlington,gis-ar,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://www.arlingtonva.us/Government/Departments/Police-Department/Automated-Enforcement,,
+VA,Chesapeake,nat-chesapeake,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,9,https://cityofchesapeake.net/974/PHOTOSafe-Red-Light-Enforcement,,
+VA,Fairfax,gis-fairfax,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,7,https://www.fairfaxva.gov/Services/Public-Safety/Police/Photo-Enforcement,,
+VA,Falls Church,city-falls,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-28,0,2,https://www.fallschurchva.gov/2289/Photo-Enforcement-Program,,
+VA,Newport News,city-newport,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.nnva.gov/429/PHOTOSafe-Intersections,,
+VA,Norfolk,city-norfolk,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,3,https://www.norfolk.gov/2617/PhotoSafe-Red-Light,,
+VA,Richmond,city-richmond,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-26,0,10,https://rva.gov/press-releases-and-announcements-public-works/news/city-completes-pilot-safety-camera-program,,
+VA,Virginia Beach,nat-vb,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,11,https://police.virginiabeach.gov/services/photosafe,,
+WA,Bellevue,gis-belle,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,4,https://bellevuewa.gov/city-government/departments/police/police-services/traffic-and-photo-enforcement,,
+WA,Bremerton,city-bremerton,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-28,0,5,https://www.bremertonwa.gov/DocumentCenter/View/2603/Yearly-Traffic-Accident-and-Notice-of-Infraction-Statistics-at-Redflex-Camera-Intersections-PDF?bidId=,,
+WA,Des Moines,city-desmoines,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-28,0,3,https://www.desmoineswa.gov/DocumentCenter/View/1148/2025-Annual-Report-Red-Light-and-School-Safety-Traffic-Cameras-PDF,,
+WA,Edmonds,gis-edmonds,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,1,https://www.policecareers.edmondswa.gov/government/departments/police_department/e_p_d_camera_programs,,
+WA,Everett,gis-everett,dated snapshot,2026-12-30,,,,2027-03-30,0,5,https://www.everettwa.gov/3141/Project-description,,
+WA,Federal Way,gis-federal,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,6,https://www.federalwaywa.gov/automated-photo-enforcement-program,,
+WA,Fife,gis-fife,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,8,https://www.fifewa.gov/314/Safety-Camera-Enforcement,,
+WA,Lake Forest Park,city-lfp,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-02-28,0,2,https://www.cityoflfp.gov/DocumentCenter/View/13212/2025-Annual-Report,,
+WA,Lynnwood,city-lynnwood,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,7,https://www.lynnwoodwa.gov/Government/Departments/Public-Works/Streets-Traffic-and-Transportation/Traffic-Cameras-FAQs,,
+WA,Renton,gis-rent,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,5,https://www.rentonwa.gov/Government/Departments-and-Offices/Police/Our-Department/Patrol-Services/Photo-Enforcement,,
+WA,Seattle,nat-seattle,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,30,https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Automatic_Traffic_Safety_Cameras_(ATSC)_view/FeatureServer/0,,
+WA,Tacoma,nat-tacoma,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,9,https://services3.arcgis.com/SCwJH1pD8WSn5T5y/arcgis/rest/services/AutomatedEnforcementLocations_Tacoma/FeatureServer/0,,

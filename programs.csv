@@ -79,6 +79,7 @@ MD,Takoma Park,mapped,5,3,gis-takoma
 NY,New York City,mapped,443,0,nat-nyc
 NY,White Plains,mapped,11,1,gis-white
 NY,Yonkers,mapped,17,0,gis-yonkers
+OH,City of Centerville,unverified web lead,0,1,
 OR,Medford,mapped,5,0,nat-medford
 OR,Portland,mapped,11,0,city-portland
 PA,Abington Township,mapped,3,5,dated-abington
@@ -87,6 +88,7 @@ PA,Montgomery Township,mapped,1,0,dated-montgomery
 PA,Philadelphia,mapped,31,0,nat-phila
 PA,Warrington Township,mapped,2,0,dated-warrington
 RI,Providence,source held,0,0,us-ri
+TN,City of Chattanooga,unverified web lead,0,1,
 TN,Knoxville,mapped,11,0,us-tn
 VA,Arlington,mapped,4,0,gis-ar
 VA,Chesapeake,mapped,9,0,nat-chesapeake
