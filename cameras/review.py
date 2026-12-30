@@ -50,7 +50,7 @@ def catalog_rows(data):
             kind = obj.get("formats", {}).get(link, "PDF" if link.lower().endswith(".pdf") else "link")
             yield (
                 "government",
-                rank(link),
+                obj.get("categories", {}).get(link, rank(link)),
                 kind,
                 state,
                 name,

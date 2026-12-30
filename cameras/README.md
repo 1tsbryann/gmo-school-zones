@@ -18,11 +18,30 @@ The camera channel is a supplement to other offline observations. Keep each sour
 ## Finding and approving sources
 
 * [ArcGIS](https://developers.arcgis.com/rest/users-groups-and-items/search/) and [Socrata](https://api.us.socrata.com/api/catalog/v1) are searched weekly. The collector follows pages, compares revisions, tracks source additions and retains the previous scan on malformed or partial responses. Query results can include other countries, reports, community maps, unrelated cameras and inactive systems. Titles and public IDs provide leads only. No private datasets, user names or individual citations are copied.
-* The [CISA registry](https://get.gov/about/data/) supplies local government origins. Drop contact fields and unrelated authorities. Scan up to 144 due domains per run with time and size limits. Give priority to Miami-Dade, Broward and Palm Beach, then the rest of Florida and established agencies. Reserve a share for nationwide discovery and start with the least recently checked domains. Consult robots.txt and site maps, rotate index partitions and check selected government pages for tables or supporting documents. Back off after denials. No login, origin switching to bypass denials or arbitrary off-site requests. A web link alone does not establish a program. There are also local governments without .gov domains.
+* The [CISA registry](https://get.gov/about/data/) supplies local government origins. Drop contact fields and unrelated authorities. Scan up to 144 due domains per run with time and size limits. Give priority to Miami-Dade, Broward and Palm Beach, then the rest of Florida and established agencies. Reserve a share for nationwide discovery and start with the least recently checked domains. Consult robots.txt and site maps, resolve local sitemap paths, rotate index partitions and check selected government pages for tables or supporting documents. Use the label on a link to classify an otherwise opaque document ID without saving the label. Back off after denials. No login, origin switching to bypass denials or arbitrary off-site requests. A web link alone does not establish a program. There are also local governments without .gov domains.
 * [Review links](https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/redlight-v1/discovery.csv) separate likely inventories from research documents and mixed feeds. [Agency register](https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/redlight-v1/programs.csv) distinguishes mapped agencies, held sources and unverified civic leads. Neither is a complete list of US enforcement agencies. A previous directory count came from [IIHS](https://www.iihs.org/research-areas/red-light-running/red-light-camera-communities). Use independent agency data for automated research and respect the [directory reuse limits](https://www.iihs.org/copyright-information-and-privacy-policy).
 * For a new publisher, confirm who operates the program, redistribution rights, effective dates, location precision and the meaning of each status and heading. Select an existing reader, register the HTTPS source and expected format, pin its geographic inputs, add a dated offline snapshot and test both positive and excluded cases. Newly appearing rows on approved live rosters can clear these checks automatically. Unrecognized schemas, contradictory evidence, uncertain turn restrictions, standalone speed enforcement, surveillance and proposed systems stay out. Fixed records remain subject to review dates.
 * [Address matching](address-sources.json) joins unique normalized camera addresses to reported street pairs. The [Chicago red-light location aggregates](https://data.cityofchicago.org/d/spqx-js37) are used only to group nearby approach addresses for existing cameras. The query asks for public addresses, intersection names and latest dates only. This match cannot add a camera, create a direction, change a coordinate or prolong service. The dashboard reprocesses the previous generation using the same crosswalk, and records both the old published and comparable totals.
 * [Source maintenance](https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/redlight-v1/maintenance.csv) lists method, evidence date, last successful check, next due date, first expiry and the number of accepted records expiring within 14 days. Review program changes, source terms and expirations. A runner finishing successfully does not certify that every publisher was reachable.
+
+## First nationwide expansion
+
+On December 30, 2026, [the expanded edition](https://github.com/1tsbryann/gmo-school-zones/tree/8387641ff8c16af67cc3335c91df07de2b9ac654) added 304 confirmed source records and held one previous observation pending relocation. [The preceding edition](https://github.com/1tsbryann/gmo-school-zones/tree/a25bb0b1a1c50f19f5dd84a619d1aa4c3040305b) displayed 1,389 sites. Grouping nearby approach addresses at the same Chicago intersections reduces that estimate by 131 without removing any underlying observation. The table compares the same grouping method in both editions. The [comparison data](https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/8387641ff8c16af67cc3335c91df07de2b9ac654/coverage.json) includes the parallel count of 1,563 using the earlier method. Subsequent daily comparisons may show zero if only discovery, source checks or dates changed.
+
+| Measure | Previous | Expanded | Change |
+| --- | ---: | ---: | ---: |
+| Confirmed US source records | 1,759 | 2,062 | +303 |
+| Estimated US junctions | 1,258 | 1,432 | +174 |
+| Mapped agencies after name normalization | 62 | 86 | +24 |
+| Represented states plus DC | 17 + DC | 18 + DC | +1 |
+| Florida junctions | 269 | 275 | +6 |
+| Florida paths | 122 | 189 | +67 |
+| Miami-Dade junctions | 67 | 70 | +3 |
+| Miami-Dade paths | 22 | 34 | +12 |
+| Broward junctions and paths | 17 and 13 | 17 and 13 | 0 |
+| Palm Beach junctions and paths | 8 and 15 | 8 and 15 | 0 |
+
+Additional Miami-Dade paths came from Aventura, North Miami Beach and Miami Beach. [Florida evidence and unresolved cases](florida/#south-florida-findings) explain the review. None of these figures measure real-time operation, legal enforcement or nationwide completeness.
 
 ## Operations and recovery
 

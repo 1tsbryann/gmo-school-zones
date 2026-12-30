@@ -132,6 +132,73 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(z["links"], b["links"])
         self.assertEqual(z["error"], "403")
 
+    def test_relative_sitemap_opaque_documents_and_offsite_declaration(self):
+        base = "https://www.example.gov"
+        requests = []
+
+        def fetch(url):
+            requests.append(url)
+            if url.endswith("/robots.txt"):
+                return (
+                    b"User-agent: *\nDisallow: /private/\nSitemap: /sitemap.xml\nSitemap: //outside.gov/sitemap.xml",
+                    url,
+                )
+            if url.endswith("/sitemap.xml"):
+                return (
+                    b"<sitemapindex><sitemap><loc>content/pages.xml</loc></sitemap></sitemapindex>",
+                    url,
+                )
+            if url.endswith("/content/pages.xml"):
+                return (
+                    b"<urlset><url><loc>/red-light-cameras</loc></url><url><loc>//outside.gov/red-light-enforcement</loc></url></urlset>",
+                    url,
+                )
+            if url.endswith("/red-light-cameras"):
+                return (
+                    b'<a href="/DocumentCenter/View/7472">Red Light Camera Locations</a><a href="/private/x">Red light cameras</a><a href="/ALPR/">Red light cameras</a><a href="https://outside.gov/r">Red light cameras</a>',
+                    url,
+                )
+            raise AssertionError(url)
+
+        result = d.survey("example.gov", {}, 20817, fetch)
+        key = base + "/DocumentCenter/View/7472"
+        self.assertEqual(set(result["links"]), {key, base + "/red-light-cameras"})
+        self.assertEqual(result["categories"][key], "inventory")
+        self.assertNotIn("Red Light Camera Locations", json.dumps(result))
+        self.assertEqual(
+            requests,
+            [
+                base + p
+                for p in ("/robots.txt", "/sitemap.xml", "/content/pages.xml", "/red-light-cameras")
+            ],
+        )
+        queue = {
+            "discovery": {
+                "civic": {
+                    "checks": {"example.gov": result},
+                    "owners": {"example.gov": ["FL", "Example"]},
+                }
+            }
+        }
+        self.assertTrue(any(r[1] == "inventory" and r[5] == key for r in review.catalog_rows(queue)))
+
+    def test_parser_fix_retries_one_parse_failure_but_no_denials(self):
+        checks = {
+            h + ".gov": dict(next=20900, error=err)
+            for h, err in (
+                ("alpha", "ValueError"),
+                ("bravo", "403"),
+                ("charlie", "CrawlDelay"),
+                ("delta", "ValueError"),
+                ("echo", "URLError"),
+            )
+        }
+        checks["delta.gov"]["parser"] = 2
+        self.assertEqual(
+            d.priority({h: ["FL", "City of Atlantis"] for h in checks}, checks, [], 20817, 144),
+            ["alpha.gov"],
+        )
+
     def test_gap_rotation(self):
         domains = {
             "a.gov": ["FL", "City of Miami Beach"],

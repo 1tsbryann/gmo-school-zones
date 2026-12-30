@@ -187,7 +187,8 @@ def catalog(fn, previous, today, fetch):
             next=today + 7,
         )
     except Exception as exc:
-        print("::warning::Catalog retained", fn.__name__, type(exc).__name__)
+        if fetch is request:
+            print("::warning::Catalog retained", fn.__name__, type(exc).__name__)
         return dict(previous, checked=today, error=type(exc).__name__, next=today + 2)
 
 
@@ -320,19 +321,26 @@ class References(HTMLParser):
                 or RED.search(self.url.replace("-", " "))
                 or BROADER.search(self.url)
             ):
-                self.links.append(self.url)
+                self.links.append((self.url, rank(label)))
             self.url = None
 
 
-def references(content, base, allowed):
+def references(content, base, allowed, hints):
     parser = References()
     parser.feed(content.decode("utf8", "ignore"))
     urls = set()
-    for link in parser.links[:80]:
+    for link, hint in parser.links[:80]:
         try:
             url = up.urljoin(base, link).split("#")[0]
-            if allowed(url) and url != base and rank(url) != "other":
-                urls.add(url)
+            # Civic CMS document IDs often have no descriptive path. Keep the
+            # category derived from the anchor, never the anchor text itself.
+            if allowed(url) and url != base:
+                category = rank(url)
+                if category == "other" and not SKIP.search(up.unquote(url)):
+                    category = hint
+                if category != "other":
+                    hints[url] = category
+                    urls.add(url)
         except ValueError:
             continue
     return parser.table, urls
@@ -375,7 +383,24 @@ def survey(domain, previous, today, fetch=None):
                 return False
 
         declared = robot.site_maps() or [origin + "/sitemap.xml"]
-        todo = [u for u in declared if allowed(u) and re.search(r"sitemap.*\.xml(?:\.gz)?$", u, re.I)]
+
+        # Local-government CMS templates also publish root-relative sitemap paths.
+        # Resolve first, then enforce the same origin, path and robots rules.
+        def local_links(items, base):
+            for item in items:
+                try:
+                    normalized = up.urljoin(base, item)
+                    if allowed(normalized):
+                        yield normalized
+                except ValueError:
+                    continue
+
+        todo = [
+            u
+            for u in local_links(declared, origin + "/")
+            if re.search(r"/[^/]*sitemap[^/]*(?:\.xml(?:\.gz)?|/)$", u, re.I)
+        ]
+        hints = dict(previous.get("categories", {}))
         if not todo:
             raise ValueError("no permitted sitemap")
         index = previous.get("cursor", 0)
@@ -398,13 +423,14 @@ def survey(domain, previous, today, fetch=None):
                     raise
                 body, base = fetch(origin + "/")
                 require(allowed(base), "origin change")
-                _, found = references(body, base, allowed)
+                _, found = references(body, base, allowed, hints)
                 links.update(found)
                 break
             scanned += 1
+            urls = list(local_links(urls, actual))
             if kind == "sitemapindex":
                 pages = sorted(
-                    {u for u in urls if allowed(u) and re.search(r"\.xml(.gz)?$", u, re.I)},
+                    {u for u in urls if re.search(r"\.xml(\.gz)?$", u, re.I)},
                     key=lambda u: (not re.search("page|police|transport|safety", u, re.I), u),
                 )
                 require(pages, "empty sitemap index")
@@ -425,13 +451,15 @@ def survey(domain, previous, today, fetch=None):
         structured = {
             u: kind for u, kind in previous.get("formats", {}).items() if u in previous.get("links", {})
         }
-        likely = sorted(u for u in links if rank(u) == "inventory" and not u.lower().endswith(".pdf"))
+        likely = sorted(
+            u for u in links if hints.get(u, rank(u)) == "inventory" and not u.lower().endswith(".pdf")
+        )
         if likely:
             target = likely[(today // 14) % len(likely)]
             try:
                 body, base = fetch(target)
                 require(allowed(base), "origin change")
-                has_table, extra = references(body, base, allowed)
+                has_table, extra = references(body, base, allowed, hints)
                 structured[target] = "table" if has_table else "page"
                 links.update(extra)
             except Exception:
@@ -447,6 +475,7 @@ def survey(domain, previous, today, fetch=None):
             links=found,
             cursor=index,
             method="sitemap" if checked_sitemap else "homepage",
+            categories={u: category for u, category in hints.items() if u in found},
             formats={u: kind for u, kind in structured.items() if u in found},
         )
     except Exception as exc:
@@ -471,7 +500,16 @@ def priority(directory, checks, sources, today, budget):
         tier = 0 if st == "FL" and key in south else 1 if st == "FL" else 2 if (st, key) in known else 3
         return tier, checks.get(host, {}).get("checked", 0), digest((host + "gmo").encode())
 
-    due = sorted((h for h in directory if checks.get(h, {}).get("next", 0) <= today), key=score)
+    def needs_parse(host):
+        # One migration for sites rejected by the earlier XML parser. Preserve
+        # all denial, crawl delay and network backoff windows.
+        record = checks.get(host, {})
+        return record.get("error") == "ValueError" and record.get("parser", 1) < 2
+
+    due = sorted(
+        (h for h in directory if checks.get(h, {}).get("next", 0) <= today or needs_parse(h)),
+        key=lambda h: (not needs_parse(h), score(h)),
+    )
     local = [h for h in due if score(h)[0] < 3]
     rest = [h for h in due if score(h)[0] == 3]
     return (local[: budget // 2] + rest + local[budget // 2 :])[:budget]
@@ -491,7 +529,7 @@ def discover(today, last, sources, budget=144, fetch=request):
 
         def check(host):
             if time.monotonic() < deadline:
-                return survey(host, checks.get(host, {}), today)
+                return dict(survey(host, checks.get(host, {}), today), parser=2)
 
         attempted = 0
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
