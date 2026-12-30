@@ -236,14 +236,23 @@ def agency(src):
             )
 
 
-def run(spec, refresh):
+def run(spec, refresh, prior=None):
     name = spec["id"]
     if not refresh:
         result = json.loads(gzip.decompress((HERE / (name + ".json.gz")).read_bytes()))
         need(all(result["sources"][0].get(k) == v for k, v in spec.items()), "stale offline metadata")
     else:
         src = dict(spec, date=TODAY.isoformat())
-        rows = sorted(ADAPTERS.get(name, agency)(src), key=lambda r: r["id"])
+        if name == "nat-nyc" and prior:
+            need(
+                len(prior["sources"]) == 1
+                and all(prior["sources"][0].get(k) == v for k, v in spec.items()),
+                "NY prior source changed",
+            )
+            entries = new_york(src, prior)
+        else:
+            entries = ADAPTERS.get(name, agency)(src)
+        rows = sorted(entries, key=lambda r: r["id"])
         counts = collections.Counter(r["status"] for r in rows)
         src.update(reported=len(rows), statusCounts=dict(counts))
         if "inventoryRows" in src:
@@ -361,9 +370,12 @@ def ny_sites(lines, requested):
     return found
 
 
-def ny_match(src, item, ix):
+def ny_match(src, item, ix, as_of=None):
     date = dt.date.fromisoformat(item["last"][:10])
-    need(0 <= (TODAY - date).days <= 90 and int(item["obs"]) >= int(item["days"]) > 0, "bad observation")
+    need(
+        0 <= ((as_of or TODAY) - date).days <= 90 and int(item["obs"]) >= int(item["days"]) > 0,
+        "bad observation",
+    )
     borough = BORO.get(item.get("violation_county"))
     uid = key(item.get("violation_county"), item.get("street_name"), item.get("intersecting_street"))
     raw = item.get("street_name", "") + " " + item.get("intersecting_street", "")
@@ -425,7 +437,7 @@ def ny_match(src, item, ix):
     )
 
 
-def new_york(src):
+def new_york(src, prior=None):
     table = src["url"].split("/")[-1]
     streets = src["context"].split("/")[-1]
     before = ny_version(table), ny_version(streets)
@@ -433,10 +445,48 @@ def new_york(src):
         before[0][0] == "Parking Violations Issued - Fiscal Year 2027" and before[1][0] == "Centerline",
         "review next fiscal source",
     )
+    epochs = [stamp for _, stamp in before]
+    need(all(type(t) is int and t > 0 for t in epochs), "NY publisher timestamps missing")
+    releases = [str(dt.datetime.fromtimestamp(t, dt.timezone.utc).date()) for t in epochs]
+    need(max(releases) <= str(TODAY), "NY publisher timestamp in the future")
+    as_of = TODAY
+    latest = None
+    if prior:
+        old = prior["sources"][0]
+        prior_epochs = old.get("releaseEpochs")
+        need(
+            len(old["releaseDates"]) == 2
+            and all(a <= b for a, b in zip(old["releaseDates"], releases))
+            and (
+                prior_epochs is None
+                or (len(prior_epochs) == 2 and all(a <= b for a, b in zip(prior_epochs, epochs)))
+            ),
+            "NY publisher rollback",
+        )
+        # A shrinking time slice of an unchanged publisher release can turn a
+        # three-day confirmation into one day and eventually into an empty feed.
+        # Keep its original eligibility check and absolute per-row expirations.
+        # The original query excludes its last day, so recheck any release
+        # containing data that could have been too recent for that query.
+        if epochs == prior_epochs and releases[0] < old["date"]:
+            src.update(old)
+            yield from prior["records"]
+            return
+        peak = ny_fetch(
+            table,
+            select="max(issue_date) as last",
+            where=f"violation_code=7 AND issue_date < '{TODAY}T00:00:00'",
+        )
+        latest = dt.date.fromisoformat(peak[0]["last"][:10])
+        previous = dt.date.fromisoformat(old["latestObservation"])
+        need(previous <= latest < TODAY, "NY observations went backwards")
+        if latest == previous:
+            as_of = dt.date.fromisoformat(old["date"])
+            need(latest < as_of <= TODAY, "NY observation window changed")
     fields = "violation_county,street_name,intersecting_street"
     query = (
-        f"violation_code=7 AND issue_date >= '{TODAY - dt.timedelta(days=90)}T00:00:00' "
-        f"AND issue_date < '{TODAY}T00:00:00'"
+        f"violation_code=7 AND issue_date >= '{as_of - dt.timedelta(days=90)}T00:00:00' "
+        f"AND issue_date < '{as_of}T00:00:00'"
     )
     sites = ny_fetch(
         table,
@@ -447,6 +497,8 @@ def new_york(src):
         limit=15000,
     )
     need(0 < len(sites) < 15000, "missing or truncated aggregate")
+    newest = max(x["last"][:10] for x in sites)
+    need(newest < str(as_of) and (not latest or newest == str(latest)), "NY peak changed")
     requested = {
         (BORO.get(item.get("violation_county")), name)
         for item in sites
@@ -475,12 +527,11 @@ def new_york(src):
 
     ix = ny_sites(pages(), requested)
     need(before == (ny_version(table), ny_version(streets)), "NY source changed during read")
-    src["releaseDates"] = [str(dt.datetime.fromtimestamp(t, dt.timezone.utc).date()) for _, t in before]
-    src["latestObservation"] = max(x["last"][:10] for x in sites)
+    src.update(date=str(as_of), releaseDates=releases, releaseEpochs=epochs, latestObservation=newest)
     src["receipt"] = digest(json.dumps(sites, sort_keys=True).encode())
     seen = set()
     for item in sites:
-        row = ny_match(src, item, ix)
+        row = ny_match(src, item, ix, as_of)
         if row["status"] == "confirmed":
             site = (row["borough"], row["label"], row["heading"])
             if site in seen:
@@ -1030,12 +1081,16 @@ def main():
     p.add_argument("--refresh", action="store_true")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--only")
+    p.add_argument("--prior", type=Path)
     args = p.parse_args()
+    if args.prior:
+        need(args.refresh and args.only == "nat-nyc", "prior requires NYC refresh")
+    prior = json.loads(args.prior.read_bytes()) if args.prior else None
     out = dict(records=[], sources=[])
     for s in json.loads((HERE / "sources.json").read_text()):
         if args.only and s["id"] != args.only:
             continue
-        result = run(s, args.refresh)
+        result = run(s, args.refresh, prior)
         for k in out:
             out[k].extend(result[k])
     need(out["sources"], "unknown source")

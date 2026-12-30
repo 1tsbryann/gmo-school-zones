@@ -36,6 +36,23 @@ PRIVATE_PORTAL = re.compile(
 )
 
 
+def annual_report(link):
+    """Recognize explicit enforcement report filenames under year-only anchor text."""
+    # This first pass also sees untrusted, potentially malformed anchor text.
+    path = link.split("#", 1)[0].split("?", 1)[0]
+    name = up.unquote(path.rsplit("/", 1)[-1]).replace("_", " ").lower()
+    if not (
+        name.endswith(".pdf")
+        and re.search(r"annual[ -]*report", name)
+        and (civic.RED.search(name) or "rlrpes" in name)
+    ):
+        return None
+    years = re.findall(r"(?<!\d)20\d{2}(?!\d)", name)
+    if len(years) == 1:
+        return name.replace(years[0], "{year}"), int(years[0])
+    return None
+
+
 def allowed_path(url, host):
     p = up.urlsplit(url)
     require(
@@ -89,7 +106,7 @@ class Children(HTMLParser):
         text = " ".join((caption + " " + up.unquote(link)).replace("-", " ").replace("_", " ").split())
         if SKIP_LINK.search(text) or civic.SKIP.search(text) or civic.UNRELATED.search(text):
             return
-        if civic.RED.search(text) or ROSTER.search(text):
+        if civic.RED.search(text) or ROSTER.search(text) or annual_report(link):
             self.found.append(link)
 
 
@@ -98,13 +115,24 @@ def children(raw, base):
     parser.feed(raw.decode("utf8", "replace"))
     parser.close()
     found = set()
+    annual = {}
     for link in parser.found:
         try:
             dest = up.urljoin(base, link).split("#")[0]
             if dest != base and not re.search(r"\.(?:jpg|png|zip|csv|gif|svg|mp4|xlsx?)$", dest, re.I):
-                found.add(allowed_path(dest, up.urlsplit(base).hostname))
+                safe = allowed_path(dest, up.urlsplit(base).hostname)
+                issue = annual_report(safe)
+                if issue:
+                    # Only follow a published link. Never guess a future filename
+                    # or spend the whole per-page budget on the historic archive.
+                    family, year = issue
+                    key = safe.rsplit("/", 1)[0], family
+                    annual[key] = max((year, safe), annual.get(key, (0, "")))
+                else:
+                    found.add(safe)
         except ValueError:
             continue
+    found.update(url for _, url in annual.values())
     return sorted(found, key=lambda x: (not x.lower().endswith(".pdf"), x))[:4]
 
 

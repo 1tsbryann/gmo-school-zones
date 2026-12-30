@@ -101,6 +101,8 @@ class Camera(unittest.TestCase):
         updated = dict(self.v, records=self.v["records"][1:])
         data, sites = rl.publish(updated, q, p, self.key, 2, 20818, self.pub)
         self.assertEqual(1, len(data["withdrawals"]))
+        self.assertEqual(data["withdrawals"][0]["statusAtLoss"], "absent")
+        self.assertEqual(data["withdrawals"][0]["previousExpiry"], rl.date(20906))
         self.assertEqual(2, len(sites))
         self.assertEqual(3, channel.summary(data, sites)["status"]["confirmed"])
         for f in [next(q.glob("fl-*.gmrc")), q / "index.gmri", q / "evidence.json.gz"]:
@@ -110,6 +112,18 @@ class Camera(unittest.TestCase):
                 rl.inspect(q, self.pub)
             self.assertEqual(1, rl.inspect(p, self.pub)[0])
             f.write_bytes(original)
+
+    def test_scoped_retirement_and_restoration(self):
+        p, q, r = (self.root / d for d in ("start", "retired", "restored"))
+        rl.publish(self.v, p, None, self.key, 1, 20817, self.pub)
+        updated = dict(self.v, records=[dict(self.r, status="retired")] + self.v["records"][1:])
+        data, sites = rl.publish(updated, q, p, self.key, 2, 20818, self.pub)
+        self.assertEqual(data["withdrawals"][0]["statusAtLoss"], "retired")
+        self.assertEqual(2, len(sites))
+        self.assertEqual(3, channel.summary(data, sites)["status"]["confirmed"])
+        reinstated, sites = rl.publish(self.v, r, q, self.key, 3, 20819, self.pub)
+        self.assertEqual(reinstated["withdrawals"], [])
+        self.assertEqual(4, channel.summary(reinstated, sites)["status"]["confirmed"])
 
 
 class GeometryTests(unittest.TestCase):

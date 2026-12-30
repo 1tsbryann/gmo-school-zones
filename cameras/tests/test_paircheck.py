@@ -52,6 +52,25 @@ class TestPairs(unittest.TestCase):
     def results(self, today=DAY):
         return list(p.outcomes(self.data, self.section, today, {}, d.signature))
 
+    def test_variant_is_a_hint_even_when_confirmed_elsewhere(self):
+        for source, text in (
+            ("Harbor Rd", "Harbour Road"),
+            ("Fort Knox St", "Ft Knox Street"),
+            ("Canal Lane / Wharf Road", "Wharf Rd"),
+        ):
+            self.data["records"][0]["label"] = source + " & Oak Ave"
+            self.doc["rows"] = [d.stamp(dict(LEAD, road=text), INFO)]
+            result = self.results()[0]
+            self.assertFalse(result["roster"])
+            self.assertEqual(result["possible_variant"], "confirmed")
+            self.assertEqual(result["assessment"], "possible roster variant")
+            self.assertEqual(self.results(DAY + 91)[0]["possible_variant"], "expired")
+        self.data["sources"][0]["jurisdiction"] = "Adjacent Town"
+        self.assertEqual(self.results()[0]["possible_variant"], "")
+        self.data["sources"][0]["jurisdiction"] = "Example"
+        self.doc["rows"] = [d.stamp(dict(LEAD, road="N Wharf Road"), INFO)]
+        self.assertEqual(self.results()[0]["possible_variant"], "")
+
     def test_current_receipt_direction_end_and_withdrawal(self):
         def read(direction="NB", end=""):
             doc = dict(reviewed=[("roster", "Oak Ave", "S Cedar St", direction, "abc", end)])

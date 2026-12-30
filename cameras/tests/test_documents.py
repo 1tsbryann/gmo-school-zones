@@ -96,6 +96,22 @@ class Documents(unittest.TestCase):
         self.assertEqual(collect(reader, first, 1)["attempted"], 0)
         self.assertEqual(len(reader.history), 3)
 
+    def test_only_latest_advertised_annual_pdf_in_each_series(self):
+        html = b"""
+        <a href="/files/2024RLRPES_ANNUALREPORT.pdf">2024</a>
+        <a href="/files/2022RLRPES_AnnualReport.pdf">2022</a>
+        <a href="/files/2023RLRPES_AnnualReport.pdf">2023</a>
+        <a href="/files/2025RLRPES_AnnualReport.pdf?tracking=yes">2025</a>
+        <a href="/files/2026budget_AnnualReport.pdf">2026</a>
+        <a href="https://external.example/files/2027RLRPES_ANNUALREPORT.pdf">2027</a>
+        <a href="/files/Red-Light-Annual-Report-2024.pdf">2024</a>
+        <a href="/files/Red-Light-Annual-Report-2025.pdf">2025</a>
+        """
+        self.assertEqual(
+            d.children(html, URL),
+            [ROOT + "/files/2024RLRPES_ANNUALREPORT.pdf", ROOT + "/files/Red-Light-Annual-Report-2025.pdf"],
+        )
+
     def test_explicit_denials_and_recovery(self):
         rr = Reader()
         first = collect(rr)

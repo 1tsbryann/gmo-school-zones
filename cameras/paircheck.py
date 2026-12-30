@@ -386,10 +386,32 @@ def archives(proof):
     return names
 
 
+def possible_labels(parts):
+    """Flag alternative spellings and split road names for human review only.
+
+    Two adjacent roads can legitimately use each spelling, or a slash can
+    describe two different branches. Keep these out of exact matches.
+    """
+    alternatives = {
+        "HARBOR": "HARBOUR", "CENTER": "CENTRE", "THEATER": "THEATRE",
+        "FORT": "FT", "MOUNT": "MT", "SAINT": "ST",
+    }
+    alternatives.update({v: k for k, v in alternatives.items()})
+    for i, part in enumerate(parts):
+        branches = re.split(r"\s+/\s+", part)
+        if len(branches) == 2 and all(len(branch.split()) >= 2 for branch in branches):
+            for branch in branches:
+                yield (parts[1 - i], branch)
+        words = part.upper().split()
+        if len(words) >= 2 and words[0] in alternatives:
+            yield (parts[1 - i], " ".join([alternatives[words[0]], *words[1:]]))
+
+
 def outcomes(data, section, today, matches, signature):
     """Recalculate the evidence status at signing time, including expiry and withdrawals."""
     sources = {s["id"]: s for s in data["sources"]}
     direct = collections.defaultdict(set)
+    possible = collections.defaultdict(set)
     nearby = {}
     receipts = collections.defaultdict(set)
     for r in data["records"]:
@@ -410,6 +432,8 @@ def outcomes(data, section, today, matches, signature):
             # Never remove a street's own compass prefix, e.g. W Main Street.
             parts = [re.sub(r"^(?:[NS](?:E|W)?|[EW])/?B\s+", "", v, flags=re.I) for v in parts]
             direct[signature(s["state"], s["jurisdiction"], parts)].add(status)
+            for variant in possible_labels(parts):
+                possible[signature(s["state"], s["jurisdiction"], variant)].add(status)
     verification = section.get("verification", {})
     proofs = verification.get("proofs", {}) if verification.get("edition") == EDITION else {}
     for key, refs in sorted(references(section).items()):
@@ -450,6 +474,8 @@ def outcomes(data, section, today, matches, signature):
             decision = "context needs review"
         elif "confirmed" in near:
             decision = "near current record"
+        elif possible[key]:
+            decision = "possible roster variant"
         elif geo == "shared node":
             decision = "junction only"
         else:
@@ -471,12 +497,14 @@ def outcomes(data, section, today, matches, signature):
             near_35m="|".join(sorted(near)),
             checked=date(proof["checked"]) if proof else "",
             assessment=decision,
+            possible_variant="|".join(sorted(possible[key])),
         )
 
 
 def report(folder, data, section, today, matches, signature, table):
     rows = list(outcomes(data, section, today, matches, signature))
     fields = "street_pair_id state agency references documents context roster receipt listing geometry county place primary_only near_35m checked assessment".split()
+    fields.append("possible_variant")
     table(folder / "pair-checks.csv", fields, [[row[f] for f in fields] for row in rows])
     return dict(
         unmatched=len(rows),

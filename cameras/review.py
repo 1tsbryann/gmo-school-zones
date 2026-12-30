@@ -115,6 +115,8 @@ def renewals(folder, data, report):
                 due,
                 len(windows[k]),
                 s["url"],
+                sources[k].get("latestObservation", ""),
+                (sources[k].get("releaseDates") or [""])[0],
             )
         )
     table(
@@ -132,6 +134,8 @@ def renewals(folder, data, report):
             "records_expiring_within_14_days",
             "active_records",
             "source_url",
+            "latest_observation",
+            "publisher_update",
         ],
         sorted(lines),
     )

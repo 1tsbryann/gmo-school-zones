@@ -142,6 +142,21 @@ def validate(data, today):
             require(25 <= length <= 2000 and distance(coords[-1], r) <= 41, "implausible approach")
         if r.get("expires"):
             require(day(r["expires"]) <= day(s["date"]) + 365, "invalid lifetime")
+        if s.get("reviewThrough"):
+            require(
+                r.get("expires") and day(r["expires"]) <= day(s["reviewThrough"]),
+                "record exceeds reviewed source lifetime",
+            )
+        if key[0] == "nat-nyc":
+            require(
+                r.get("observed") and r.get("expires") and s.get("latestObservation")
+                and type(r.get("observationDays")) is int
+                and 3 <= r["observationDays"] <= 90
+                and day(s["date"]) > day(s["latestObservation"]) >= day(r["observed"])
+                and day(s["date"]) - day(r["observed"]) <= 90
+                and day(r["expires"]) == day(r["observed"]) + 90,
+                "NY evidence outside observation window",
+            )
     return sources
 
 
@@ -331,12 +346,21 @@ def publish(data, folder, previous, key, rev, today, authority=AUTHORITY):
     data = dict(data, links=links, revision=rev, issued=date(today))
     if old:
         # Source scoped history. A missing point never revokes independent evidence.
-        ids = {(r["source"], r["id"]) for r in data["records"] if r["status"] == "confirmed"}
+        states = {(r["source"], r["id"]): r["status"] for r in data["records"]}
+        ids = {k for k, status in states.items() if status == "confirmed"}
+        checked = {s["id"]: day(s["date"]) for s in old["sources"]}
         withdrawn = {(r["source"], r["id"]): r for r in old.get("withdrawals", [])}
         for r in old["records"]:
             identity = (r["source"], r["id"])
             if r["status"] == "confirmed" and identity not in ids:
-                withdrawn[identity] = dict(source=r["source"], id=r["id"], absentSince=date(today))
+                # Absence or a downgrade is not proof of decommissioning.
+                withdrawn[identity] = dict(
+                    source=r["source"],
+                    id=r["id"],
+                    absentSince=date(today),
+                    previousExpiry=r.get("expires") or date(checked[r["source"]] + 90),
+                    statusAtLoss=states.get(identity, "absent"),
+                )
         data["withdrawals"] = [w for k, w in withdrawn.items() if k not in ids]
     folder.mkdir(exist_ok=True, parents=True)
     evidence = gzip.compress(encode(data), mtime=0)

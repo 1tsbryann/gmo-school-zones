@@ -36,7 +36,9 @@ def guard(previous, candidate, today):
             and aa["jurisdiction"] == bb["jurisdiction"]
             and aa["url"] == bb["url"]
             and aa["license"] == bb["license"]
+            and aa.get("reviewThrough") == bb.get("reviewThrough")
             and bb["date"] >= aa["date"]
+            and bb.get("latestObservation", "") >= aa.get("latestObservation", "")
             and bb.get("rosterMonth", "") >= aa.get("rosterMonth", ""),
             "source drift",
         )
@@ -73,7 +75,7 @@ def run(group, today, selected=None, refresh=False, prior=None):
             cmd += ["--only", selected]
         if refresh:
             cmd += ["--refresh"]
-            if group == "florida" and prior:
+            if prior and (group == "florida" or (group, selected) == ("national", "nat-nyc")):
                 snapshot = Path(f) / "prior.json"
                 snapshot.write_bytes(encode(prior))
                 cmd += ["--prior", str(snapshot)]
@@ -142,6 +144,16 @@ def unexpected(old, new, today):
     return sorted(active - resolved)
 
 
+def observation_watch(sources, today):
+    # A fresh website check is not fresh camera evidence. When the newest
+    # observation enters the last fortnight of its 90-day life, check for
+    # a new release on each daily run, even after the last record expires.
+    return any(
+        s.get("latestObservation") and day(s["latestObservation"]) + 90 <= today + 14
+        for s in sources
+    )
+
+
 def gather(previous, today, online, force=False):
     result = dict(sources=[], records=[], checks={})
     groups = []
@@ -171,6 +183,8 @@ def gather(previous, today, online, force=False):
         manual = selected == "fl-manual" or (
             group == "layers" and all(s.get("manual") for s in base["sources"])
         )
+        if online and not status.get("error") and observation_watch(current["sources"], today):
+            status = {**status, "retry": min(status.get("retry", 0), status.get("checked", 0) + 1)}
         if online and status.get("error"):
             hold = documents.retry_floor(
                 previous.get("discovery", {}).get("documents", {}), current["sources"], today
@@ -202,6 +216,8 @@ def gather(previous, today, online, force=False):
                     )
                 else:
                     current = data
+                    if observation_watch(current["sources"], today):
+                        interval = 1
                     status = dict(success=today, checked=today, retry=today + interval)
             except Exception as exc:
                 attempts = min(status.get("failures", 0) + 1, 4)
