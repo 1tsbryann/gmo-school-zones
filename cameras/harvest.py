@@ -60,7 +60,9 @@ def guard(previous, candidate, today):
         )
         for i in old.keys() & new.keys():
             p, q = old[i], new[i]
-            require(abs(p["lat"] - q["lat"]) + abs(p["lon"] - q["lon"]) < 0.003, "moved source identity")
+            require(
+                abs(p["lat"] - q["lat"]) + abs(p["lon"] - q["lon"]) < 0.003, "moved source identity"
+            )
 
 
 def run(group, today, selected=None, refresh=False, prior=None):
@@ -169,9 +171,17 @@ def gather(previous, today, online, force=False):
         manual = selected == "fl-manual" or (
             group == "layers" and all(s.get("manual") for s in base["sources"])
         )
+        if online and status.get("error"):
+            hold = documents.retry_floor(
+                previous.get("discovery", {}).get("documents", {}), current["sources"], today
+            )
+            if hold:
+                status = {**status, "retry": max(hold, status.get("retry", 0))}
+        else:
+            hold = 0
         if manual:
             status = {"manual": True}
-        elif online and (force or today >= status.get("retry", 0)):
+        elif online and not hold and (force or today >= status.get("retry", 0)):
             try:
                 if time.monotonic() >= deadline:
                     raise TimeoutError("deferred to next run")
@@ -220,7 +230,7 @@ def gather(previous, today, online, force=False):
             records=result["records"],
         )
         result["discovery"]["documents"] = documents.collect(
-            result["discovery"], last.get("documents", {}), result["sources"], today
+            result["discovery"], last.get("documents", {}), result["sources"], today, data=result
         )
     result["discovery"] = dict(
         result["discovery"], crosswalks=crosswalks(last.get("crosswalks", {}), today, online)

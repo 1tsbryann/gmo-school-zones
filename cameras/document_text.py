@@ -9,15 +9,18 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 from html.parser import HTMLParser
 
-MAX_PAGES = 64
+MAX_PAGES = 256
 MAX_ROWS = 600
 MAX_LINES = 24000
 MAX_LINE = 1800
 LOOKAHEAD = 10
-MAX_PDF = 20 * 1024**2
+MAX_PDF = 144 * 1024**2
+LARGE_PDF = 20 * 1024**2
+MAX_OCR = 24
 MAX_HTML = 4 * 1024**2
 
 # Use a separate process to set resource limits. preexec_fn is unsafe when
@@ -56,20 +59,41 @@ def _run(tool, args, raw):
 def _pdf(raw):
     if len(raw) > MAX_PDF:
         raise ValueError("oversize PDF")
-    text = _run(
-        "pdftotext", ["-q", "-layout", "-enc", "UTF-8", "-l", str(MAX_PAGES + 1), "-", "-"], raw
-    )
-    if not text.endswith(b"\f"):
-        raise ValueError("incomplete PDF text")
-    pages = text[:-1].decode("utf8").split("\f")
-    truncated = len(pages) > MAX_PAGES
+    if len(raw) <= LARGE_PDF:
+        return _read_pages("-", raw, 2)
+    # Use a single seekable private temporary file. Replaying a large agenda
+    # into Poppler's stdin for every page multiplies the I/O and memory cost.
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as src:
+        src.write(raw)
+        src.flush()
+        return _read_pages(src.name, None, MAX_OCR)
+
+
+def _read_pages(source, raw, ocr_limit):
+    # A long municipal plan may list red-light approaches after many
+    # pages on other programs. Keep the original short read as a fallback
+    # under the same subprocess memory, output-size, CPU and time limits.
+    for limit in (MAX_PAGES, 64):
+        try:
+            text = _run(
+                "pdftotext", ["-q", "-layout", "-enc", "UTF-8", "-l", str(limit + 1), source, "-"], raw
+            )
+            if not text.endswith(b"\f"):
+                raise ValueError("incomplete PDF text")
+            pages = text[:-1].decode("utf8").split("\f")
+            break
+        except ValueError:
+            if limit <= 64:
+                raise
+    truncated = len(pages) > limit or limit < MAX_PAGES
     scanned = set()
-    for i, page in enumerate(pages[:MAX_PAGES]):
+    deadline = time.monotonic() + 55
+    for i, page in enumerate(pages[:limit]):
         if len(re.sub(r"\W+", "", page)) >= 25:
             continue
         # Rasterize a small number of nearly textless pages (including pages
         # with only a page number). Never treat OCR as verified evidence.
-        if len(scanned) >= 2:
+        if len(scanned) >= ocr_limit or time.monotonic() >= deadline:
             truncated = True
             continue
         scanned.add(i + 1)
@@ -77,14 +101,47 @@ def _pdf(raw):
             pg = str(i + 1)
             image = _run(
                 "pdftoppm",
-                ["-q", "-gray", "-scale-to", "1900", "-f", pg, "-l", pg, "-singlefile", "-"],
+                ["-q", "-gray", "-scale-to", "1900", "-f", pg, "-l", pg, "-singlefile", source],
                 raw,
             )
-            hint = _run("tesseract", ["stdin", "stdout", "-l", "eng", "--psm", "6"], image)
-            pages[i] = hint.decode("utf8").strip() or page
+            # Mixed portrait/landscape scans often have sideways tables.
+            # Let Tesseract detect page orientation in large packets.
+            mode = "1" if ocr_limit > 2 else "6"
+            hint = _run("tesseract", ["stdin", "stdout", "-l", "eng", "--psm", mode], image)
+            pages[i] = _wrapped_ocr(hint.decode("utf8").strip()) or page
         except ValueError:
             truncated = True
-    return pages[:MAX_PAGES], scanned, truncated
+    return pages[:limit], scanned, truncated
+
+
+def _wrapped_ocr(text):
+    # An OCR row sometimes ends with a bare compass prefix and the
+    # numbered street on the very next line. Require the complete suffix,
+    # adjacency, an explicit @, and an identifiable left-hand street.
+    # Never borrow a street from a different column, page or prose block.
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if "@" not in line or len(line) > MAX_LINE:
+            continue
+        # OCR may fuse a travel code to a grid direction in a numbered
+        # street, or leave a footnote marker on a table's inventory ID.
+        line = re.sub(r"^([A-Z]{1,4}\d{1,5})[*]\s+(?=[NSEW]B(?:[NS][EW])?\s+)", r"\1  ", line)
+        line = re.sub(
+            r"\b([NSEW]B)([NS][EW])(?= \d{1,3}(?:ST|ND|RD|TH) [A-Z]{2,10}\b)",
+            r"\1 \2",
+            line,
+        )
+        lines[i] = line
+        if i + 1 >= len(lines) or len(lines[i + 1]) > 50:
+            continue
+        start = re.fullmatch(r"(.+?@)\s*([NS][EW]?|[EW])(?:\s+[~* -]*[A-Z]{3,12})?\s*", line)
+        tail = re.fullmatch(r"(\d{1,3}(?:ST|ND|RD|TH)?)\s+([A-Z]{2,10})", lines[i + 1].strip())
+        if not start or not tail or tail[2] not in _TYPES:
+            continue
+        joined = f"{start[1]} {start[2]} {tail[1]} {tail[2]}"
+        if list(_pair(joined, False)):
+            lines[i], lines[i + 1] = joined, ""
+    return "\n".join(lines)
 
 
 class _Visible(HTMLParser):
@@ -128,6 +185,18 @@ class _Visible(HTMLParser):
                 self.depth = 1
                 self.parts.append("\n")
             return
+        if tag == "img":
+            # Some officials provide the intersections only as accessible
+            # map labels. Never load an image or parse src/the filename.
+            label = " ".join((d.get("alt") or "").split())
+            if (
+                len(label) <= 180
+                and re.search(r"\bmap$", label, re.I)
+                and _SEPARATOR.search(label)
+                and not re.search(r"[\x00-\x1f]", label)
+            ):
+                self.parts.append("\n\x03" + label + "\n")
+            return
         if tag == "tr":
             self.table_row = True
         self._tag(tag)
@@ -155,7 +224,7 @@ class _Visible(HTMLParser):
             if self.list_pending and data.strip():
                 self.parts.append("\x01")
                 self.list_pending = False
-            self.parts.append(re.sub(r"\s+", " ", data.replace("\x01", " ").replace("\x02", " ")))
+            self.parts.append(re.sub(r"[\s\x01-\x03]+", " ", data))
 
 
 def _html(raw):
@@ -185,7 +254,14 @@ def _html(raw):
 _RED = re.compile(r"\b(?:red[ -]?lights?|photo[ -]?red|RLCs?)\b", re.I)
 _CAMERA = re.compile(r"\b(?:cameras?|photo(?:graphic|red)?|enforce(?:ment|d)|RLCs?)\b", re.I)
 _OTHER = re.compile(
-    r"\b(?:speed(?:ing)?|photospeed|school bus|school zone|ALPR|LPR|license plate|CCTV|traffic monitoring|surveillance)\b",
+    r"\b(?:speed(?:ing)?|photospeed|school bus|school zone|stop[ -]sign|ALPR|LPR|license plate|CCTV|traffic monitoring|surveillance)\b",
+    re.I,
+)
+# A combined public-safety report may switch programs under a heading
+# without repeating the word "camera". Do not inherit the earlier roster.
+_STOP_PROGRAM = re.compile(
+    r"\b(?:stop[ -]sign|school[ -]bus|school[ -]zone|speed) "
+    r"(?:monitoring|enforcement|detection|violation[s]?)\b",
     re.I,
 )
 _OLD = re.compile(
@@ -193,7 +269,7 @@ _OLD = re.compile(
     re.I,
 )
 _FUTURE = re.compile(
-    r"\b(?:propos\w*|planned|planning|awaiting|consider\w*|testing|scheduled|future|pending|potential|upcoming|will be|will go|to be installed|construction|not yet|recommended)\b",
+    r"\b(?:propos\w*|approved for (?:red[ -]light )?(?:camera )?installation|planned|planning|awaiting|consider\w*|testing|scheduled|future|pending|potential|upcoming|will be|will go|to be installed|construction|not yet|recommended)\b",
     re.I,
 )
 _HOLD = re.compile(
@@ -290,6 +366,18 @@ def _cells(line):
 def _side(value, left):
     # If route and common name appear on one side of an explicit pair,
     # prefer the common name. Do not join the route to its own alias.
+    # A parenthesized route alias after a complete road name is
+    # neither a separate crossing nor a substitute for that road.
+    if left:
+        route = re.search(
+            r"\s+\((?:[A-Z][A-Za-z.]+ ){0,2}(?:Route|Rte|Highway|Hwy|US|SR)[ -]?\d{1,4}[A-Z]?\)\s*$",
+            value,
+            re.I,
+        )
+        if route:
+            name = _road(value[: route.start()], True)
+            if name:
+                return name
     roads = [_road(part, left) for part in value.split("/")]
     for name in roads:
         if name and not _NUMBERED.fullmatch(name.upper().replace(".", "")):
@@ -421,6 +509,14 @@ def extract(raw: bytes):
         raise ValueError("expected bounded bytes")
     pdf = raw.lstrip().startswith(b"%PDF-")
     pages, scanned, truncated = (_pdf if pdf else _html)(raw)
+    # A plan approval does not establish which sites, if any, are live.
+    # Keep that distinction on later pages that lack a proposal heading.
+    plan = pdf and re.search(
+        r"\b(?:automated traffic|red[ -]light(?: camera)?) enforcement "
+        r"(?:safety )?(?:device )?(?:municipal )?plan\b",
+        " ".join(pages[0][:700].split()),
+        re.I,
+    )
     rows = []
     seen = set()
     remaining = MAX_LINES
@@ -431,6 +527,7 @@ def extract(raw: bytes):
         reason = ""
         nearby = []
         table = False
+        area_column = False
         corridor = None
         column = None
         for lineno, raw_line in enumerate(text.splitlines()):
@@ -447,7 +544,8 @@ def extract(raw: bytes):
                 corridor = None
                 continue
             item = not pdf and line.startswith("\x01")
-            line = line.removeprefix("\x01").strip()
+            map_label = not pdf and line.startswith("\x03")
+            line = line.removeprefix("\x01").removeprefix("\x03").strip()
             plain = " ".join(line.split())
             prior = " ".join(nearby)
             nearby = [*nearby[-1:], plain[:180]]
@@ -455,11 +553,20 @@ def extract(raw: bytes):
             camera = _CAMERA.search(plain)
             flag = _reason(plain)
             if _CONTACT.search(plain):
+                area_column = False
                 corridor = None
                 nearby = []
                 continue
             cells = _cells(line)
             header = len(cells) > 1 and any(_HEADER.fullmatch(c) for c in cells)
+            # Some statewide lists label the jurisdiction explicitly.
+            # A hint must be printed on this very row. Do not carry a city
+            # through blank cells, across pages, or from OCR fragments.
+            if pdf and number not in scanned and len(cells) > 1:
+                if header or (red and camera) or (_OTHER.search(plain) and camera):
+                    area_column = False
+                if re.fullmatch(r"city\s*/\s*county", cells[0], re.I):
+                    area_column = True
             # Only continue a roster across a PDF page boundary if an
             # identical column header repeats before unrelated content.
             if header and previous_header == plain and lineno < 12 and not active:
@@ -470,8 +577,9 @@ def extract(raw: bytes):
                 reason = flag
                 table = False
                 column = None
-            elif _OTHER.search(plain) and camera:
+            elif (_OTHER.search(plain) and camera) or _STOP_PROGRAM.search(plain):
                 active = 0
+                area_column = False
                 previous_header = last_header = None
                 corridor = None
                 nearby = []
@@ -517,18 +625,33 @@ def extract(raw: bytes):
                 status = (
                     flag or reason or ("unclear" if uncertain or _DUAL.search(plain) else "candidate")
                 )
+                if map_label and status == "candidate":
+                    status = "unclear"
+                if plan and status == "candidate":
+                    status = "proposed"
                 if number in scanned:
                     status = "ocr"
-                key = (road.upper(), cross.upper(), direction, status, number)
+                area = ""
+                if (
+                    area_column
+                    and len(cells) > 1
+                    and re.fullmatch(r"[A-Za-z][A-Za-z.'-]*(?: [A-Za-z][A-Za-z.'-]*){0,5}", cells[0])
+                    and len(cells[0]) <= 70
+                    and not _road(cells[0], False)
+                    and cells[0].lower() not in {"total", "totals", "county", "city", "unknown"}
+                ):
+                    area = cells[0]
+                key = (road.upper(), cross.upper(), direction, status, number, area)
                 if key in seen:
                     continue
                 if len(rows) >= MAX_ROWS:
                     truncated = True
                     break
                 seen.add(key)
-                rows.append(
-                    dict(road=road, cross=cross, direction=direction, page=number, status=status)
-                )
+                row = dict(road=road, cross=cross, direction=direction, page=number, status=status)
+                if area:
+                    row["area"] = area
+                rows.append(row)
                 active = LOOKAHEAD
             if truncated and len(rows) >= MAX_ROWS:
                 break

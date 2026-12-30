@@ -3,7 +3,10 @@
 import re
 
 from document_text import _run
-from inventory import COMPASS, AgencyPage, clean, fingerprint, require, sha
+if __package__:
+    from .inventory import COMPASS, AgencyPage, clean, fingerprint, require, sha
+else:
+    from inventory import COMPASS, AgencyPage, clean, fingerprint, require, sha
 
 
 def page_text(raw, policy, context):

@@ -2,7 +2,7 @@
 
 ## Review of December 30, 2026
 
-This directory covers 20 sources in 13 states and Washington, DC. The initial seeds contain 1,712 reviewed records. Of these, 1,407 passed the individual source checks, including 1,293 with a single reported direction. There are 294 candidates and 11 pending records. These are counts **before** grouping nearby sites and reconciling other sources. A camera can cover more than one lane. An intersection can have multiple approaches, positions or cameras. None of these totals measures all US installations.
+This directory covers 20 sources in 13 states and Washington, DC. The reviewed seeds contain 1,712 reviewed records. Of these, 1,418 passed the individual source checks, including 1,295 with a single reported direction. There are 283 candidates and 11 pending records. These are counts **before** grouping nearby sites and reconciling other sources. A camera can cover more than one lane. An intersection can have multiple approaches, positions or cameras. None of these totals measures all US installations.
 
 Each compressed file contains only normalized records and source metadata. [Sources](sources.json) lists the authoritative endpoints, additional evidence and refresh intervals. [Notices](NOTICE.md) records the rights basis, attribution and limitations. All website-derived street junctions come from US Census 2026 TIGER/Line edges, except NYC, where the government CSCL network supplies the coordinates. The feeders never download a third-party basemap or retain individual citations.
 
@@ -16,18 +16,28 @@ Each compressed file contains only normalized records and source metadata. [Sour
 | Tacoma | red-light entries | 9 | 9 | 0 | Explicit direction of travel. Four school zones and ten speed entries excluded. |
 | Boulder | public red-light entries | 13 | 12 | 1 | One lacks a citation start date. Two accepted rows have no single direction. |
 | New Orleans | individual red-light entries | 11 | 10 | 1 | Require both the enforcement marker and an exact active city roster match. Exclude summary points. The 2024 GIS service by itself cannot renew these rows. |
-| Philadelphia Parking Authority | intersections | 38 | 25 | 13 | [FY 2026 report](https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf) lists 160 cameras at 38 intersections. Ambiguous junctions held. |
+| Philadelphia Parking Authority | intersections | 38 | 31 | 7 | [FY 2026 report](https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf) lists 160 cameras at 38 intersections. Ambiguous junctions held. |
 | DelDOT | flagged signal installations | 60 | 59 | 1 | Requires a red-light flag, existing signal and online status. Directional ramp names do not imply a monitored approach. Reconcile [agency expansion](https://news.delaware.gov/2026/03/27/electronic-red-light-safety-program-adds-15-locations/) and separately operated municipal equipment. |
 | San José DOT | corroborated red-light movements | 4 | 4 | 0 | Separate 33 speed-only records. The one-year pilot has a fixed January 8, 2027 cutoff. |
 | San Francisco MTA | listed movements | 25 | 22 | 3 | Do not apply a turn-only restriction to all traffic. The retained rows correspond to 16 junction points. |
 | Medford | joint red light and speed intersections | 5 | 5 | 0 | Combined enforcement service. No direction inferred. Recheck any future change of function. |
 | Virginia Beach | intersections | 11 | 11 | 0 | Both VDOT activation and recent city inspection must be present. |
-| Chesapeake | activated intersections | 10 | 6 | 4 | Ambiguous TIGER junctions excluded. |
+| Chesapeake | activated intersections | 10 | 9 | 1 | One named continuation has separated crossing nodes. |
 | Rockville | approaches | 10 | 8 | 2 | West Gude at Research needs unambiguous geometry. |
-| Laurel | approaches | 8 | 4 | 4 | Review highway aliases and intersections on divided roads. |
+| Laurel | approaches | 8 | 6 | 2 | Two US 1 approaches remain ambiguous. |
 | Prince George’s County | historical county inventory entries | 29 | 18 | 11 | Partial present-day police cross-check. Historical records alone do not establish current operation. |
 | Davenport | reported movements | 12 | 9 | 3 | Eight red-light rows, with two-way entries split. Two US 61 descriptions remain unresolved. Disregard speed-only ATE rows. |
 | Phenix City | police-listed intersections | 4 | 4 | 0 | Program page names four junctions. No travel headings published there. |
+
+### Rechecking unresolved agency intersections
+
+The December 30 replay preserved all 35 previously confirmed rows across the three sources below. An additional 11 records represent 10 distinct junctions within this group, before reconciliation with other sources. No names or coordinates are added from the document discovery queue. The [second pass](corroborate.py) requires an entry in a reviewed live roster.
+
+* **Philadelphia** gained six intersections. Both the [PPA location list](https://philapark.org/red-light-cameras/) and the [FY 2026 vendor table on printed page 6](https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf#page=7) must resolve to the same Census nodes. Use the reviewed PDF digest, check both column headings and require all 38 distinct assigned sites. Ignore requests, construction and pending sites elsewhere in the PDF. A changed report requires a new review. [PennDOT’s March inventory](https://docs.penndot.pa.gov/Public/Bureaus/BOO/ARLE/arleprograms.pdf) showed enforcement dates for five of these additions. The sixth had only an approval there. The [authority’s later live-date table](https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf#page=9) confirms February 27, 2026.
+* **Chesapeake** gained three intersections. The city must report a past activation. The route number must identify the same Census edges as the agency street name. If the cross street changes names, both sides must meet at the chosen node.
+* **Laurel** gained two approaches at one intersection. A bare route number needs an unambiguous federal highway label, a matching reverse street pair on the live roster and the same intersection inside the Census place. Test each agency direction separately against the road axis. [Maryland’s highway reference](https://roads.maryland.gov/OPPEN/2025%20Prince%20George%27s.pdf#page=40) also identifies this crossing. Divided streets with separated nodes remain unresolved.
+
+Ordinary matches use the [municipal shared-node checks](../municipal/roads.py). Three Philadelphia sites use the midpoint of one straight Census street segment crossing a divided road. This requires four shared surface nodes, three directly connected links of 4–25 m, a single unbranched chain, distinct parallel carriageways, road axes at least 50° apart and every node within 35 m of that midpoint. Observed maximum distances were 28.2–31.2 m. These are intersection references. They do not identify the position of camera equipment or imply a direction of enforcement. Conflicting names, disconnected road segments and wider crossings remain held. No street-specific fallback coordinates are used.
 
 ### San José pilot
 

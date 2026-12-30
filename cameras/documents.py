@@ -10,7 +10,9 @@ import urllib.parse as up
 from html.parser import HTMLParser
 
 import discover as civic
-from document_text import MAX_PDF, extract
+import paircheck
+import document_flags
+from document_text import MAX_HTML, MAX_PAGES, MAX_PDF, extract
 from redline import ROOT, STATES, day as civic_day, date, digest, encode, require
 
 # Anchors on a government program page often say only "view locations".
@@ -26,7 +28,12 @@ SKIP_LINK = re.compile(
 WAIT = {"401", "403", "429", "451", "AccessChallenge", "RobotsDenied", "CrawlDelay", "NonPublicAddress"}
 LIMIT = 72
 TOTAL = 2400
-SCHEMA = 1
+SCHEMA = 2
+# Viewing individual evidence is not an inventory, even on a government site.
+PRIVATE_PORTAL = re.compile(
+    r"/(?:view|pay|dispute|contest)[-_](?:your[-_])?(?:photos?|video|citation|ticket|violation)(?:[-_]|/|$)",
+    re.I,
+)
 
 
 def allowed_path(url, host):
@@ -161,11 +168,16 @@ def read(url, fetch):
         raise civic.CivicIssue("NotPDF")
     doc = extract(raw)
     links = children(raw, base) if doc["kind"] == "html" else []
-    return dict(doc, sha=digest(raw), links=links)
+    from florida.tables_fl import review_pairs
+
+    reviewed = review_pairs(url, raw, include_ended=True)
+    return dict(doc, sha=digest(raw), links=links, reviewed=reviewed, flags=document_flags.read(raw))
 
 
 def visit(host, targets, today, deadline, reader=None, skip=()):
-    fetch = reader or civic.civic_fetch(host, check_url=allowed_path, maximum=MAX_PDF)
+    fetch = reader or civic.civic_fetch(
+        host, check_url=allowed_path, maximum=MAX_HTML, pdf_maximum=MAX_PDF
+    )
     origin = "https://" + host
     results = {}
     try:
@@ -270,7 +282,7 @@ def stamp(row, meta):
         row["status"] in {"candidate", "ocr", "historical", "proposed", "unclear", "mixed"}
         and row["direction"] in {"", "NB", "SB", "EB", "WB", "NEB", "NWB", "SEB", "SWB"}
         and type(row["page"]) == int
-        and 1 <= row["page"] <= 64,
+        and 1 <= row["page"] <= MAX_PAGES,
         "bad candidate",
     )
     # Never redistribute unknown document text. A reader can locate a lead
@@ -283,9 +295,78 @@ def stamp(row, meta):
     ]
 
 
-def scan(discovery, previous, sources, today, *, visitor=visit, items=None, budget=LIMIT):
+def receipts(url, meta, doc, rows):
+    # Only known, URL-bound parsers can join a spelling to a reviewed record.
+    directions = collections.defaultdict(set)
+    for k, movement, context, _ in rows:
+        if context != "ocr":
+            directions[k].add(movement)
+    tokens = collections.defaultdict(set)
+    for source, a, b, movement, receipt, ended in doc.get("reviewed", []):
+        k = signature(meta["state"], meta["agency"], [a, b])
+        if k in directions and ("" in directions[k] or movement in directions[k]):
+            tokens[k].add(paircheck.receipt_key(url, source, receipt, ended))
+    return {k: sorted(v) for k, v in tokens.items()}
+
+
+def inventory_flags(meta, doc, rows):
+    found = {r[0] for r in rows}
+    flags = {}
+    for a, b, kind in doc.get("flags", []):
+        key = signature(meta["state"], meta["agency"], [a, b])
+        if key in found:
+            flags[key] = kind if flags.get(key, kind) == kind else "conflicting"
+    return flags
+
+
+def scan(
+    discovery,
+    previous,
+    sources,
+    today,
+    *,
+    visitor=visit,
+    items=None,
+    budget=LIMIT,
+    names=None,
+    unmatched=(),
+):
     before = previous.get("checks", {})
     roots = registry(discovery, sources, today) if items is None else items
+    excluded = {
+        u
+        for u in roots
+        if PRIVATE_PORTAL.search(up.urlsplit(u).path) and roots[u].get("origin") == "discovered"
+    }
+    roots = {u: v for u, v in roots.items() if u not in excluded}
+    # Upgrade each eligible page once. Do not reset host or path denial timers.
+    revisit = set()
+    for u, c in before.items():
+        if c.get("error") in WAIT:
+            continue
+        upgrade = c.get("reader", 1) < SCHEMA and (
+            c.get("error") in {"ResponseTooLarge", "UnsupportedRedirect"}
+            or not c.get("error")
+            and any(r[0] in unmatched for r in c.get("rows", []))
+        )
+        parent = before.get(c.get("parent"), {})
+        if (
+            parent
+            and parent.get("reader", 1) >= SCHEMA
+            and parent.get("next", 0) > today
+            and (
+                parent.get("error")
+                or parent["checked"] >= c["next"]
+                or upgrade
+                and parent["checked"] >= c["checked"]
+            )
+        ):
+            # A removed link must not cause the parent to be re-read every day.
+            continue
+        if upgrade or c.get("parent") and c["next"] <= today:
+            revisit.add(u)
+            if c.get("parent"):
+                revisit.add(c["parent"])
     with (ROOT / "florida/jurisdictions.csv").open() as f:
         south = {
             civic.normal(r["jurisdiction"])
@@ -312,7 +393,12 @@ def scan(discovery, previous, sources, today, *, visitor=visit, items=None, budg
         (
             u
             for u in roots
-            if before.get(u, {}).get("next", 0) <= today and up.urlsplit(u).hostname not in by_host
+            if (
+                before.get(u, {}).get("next", 0) <= today
+                or u in revisit
+                and before.get(u, {}).get("error") not in WAIT
+            )
+            and up.urlsplit(u).hostname not in by_host
         ),
         key=score,
     )
@@ -323,7 +409,15 @@ def scan(discovery, previous, sources, today, *, visitor=visit, items=None, budg
         :budget
     ]
     groups = collections.defaultdict(dict)
-    skip = {u for u, c in before.items() if c.get("next", 0) > today} | roots.keys()
+    skip = (
+        {
+            u
+            for u, c in before.items()
+            if c.get("next", 0) > today and (u not in revisit or c.get("error") in WAIT)
+        }
+        | roots.keys()
+        | excluded
+    )
     for url in selected:
         host = up.urlsplit(url).hostname
         if host not in by_host:
@@ -362,7 +456,16 @@ def scan(discovery, previous, sources, today, *, visitor=visit, items=None, budg
                     if doc.get("error"):
                         raise civic.CivicIssue(doc["error"])
                     rows = [stamp(r, meta) for r in doc["rows"]]
+                    tokens = receipts(url, meta, doc, rows)
+                    if names is not None:
+                        for key, row in zip(rows, doc["rows"]):
+                            names.setdefault(key[0], []).append(
+                                dict(row, state=meta["state"], agency=meta["agency"])
+                            )
                     checks[url] = dict(
+                        reader=SCHEMA,
+                        receipts=tokens,
+                        inventory=inventory_flags(meta, doc, rows),
                         state=meta["state"],
                         agency=meta["agency"],
                         origin="linked" if parent else meta["origin"],
@@ -381,6 +484,7 @@ def scan(discovery, previous, sources, today, *, visitor=visit, items=None, budg
                     code = civic.issue(exc)
                     checks[url] = dict(
                         old,
+                        reader=SCHEMA,
                         checked=today,
                         error=code,
                         state=meta["state"],
@@ -404,13 +508,29 @@ def scan(discovery, previous, sources, today, *, visitor=visit, items=None, budg
         attempted=attempted,
         checks=trimmed,
         queued=len(roots),
+        excluded=sorted(excluded),
         deferred=sum(u not in trimmed or trimmed[u]["next"] <= today for u in roots),
     )
 
 
-def collect(discovery, prior, sources, today):
+def retry_floor(prior, sources, today):
+    """Share explicit holds with a failing reader of the identical registered URL."""
+    checks = prior.get("checks", {})
+    entries = [checks.get(s["url"].split("#")[0], {}) for s in sources]
+    return max(
+        (v["next"] for v in entries if v.get("error") in WAIT and v.get("next", 0) > today), default=0
+    )
+
+
+def collect(discovery, prior, sources, today, *, data=None):
     try:
-        return scan(discovery, prior, sources, today)
+        names = {}
+        matches = known(data, today) if data else {}
+        unmatched = paircheck.references(prior).keys() - matches.keys() if data else set()
+        section = scan(discovery, prior, sources, today, names=names, unmatched=unmatched)
+        if data:
+            paircheck.collect(section, prior, data, today, names, matches)
+        return section
     except Exception as exc:
         print("::warning::Document research retained", type(exc).__name__)
         return dict(prior, error=type(exc).__name__, attempted=0)
@@ -511,6 +631,10 @@ def write(folder, data, table):
     )
     return dict(
         counts,
+        verification=paircheck.report(
+            folder, data, section, civic_day(data["issued"]), matches, signature, table
+        ),
+        excluded=len(section.get("excluded", [])),
         attempted=section.get("attempted", 0),
         deferred=section.get("deferred", 0),
         rows=len(leads),

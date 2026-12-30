@@ -172,7 +172,10 @@ def extract_pairs(section, policy):
 
 def read_roster(raw, policy, today, context_raw=None):
     if policy.get("pdf"):
-        from reports import READERS, page_text
+        if __package__:
+            from .reports import READERS, page_text
+        else:
+            from reports import READERS, page_text
 
         require(context_raw, "current agency page required")
         page = page_text(raw, policy, context_raw) + " <end-of-report-page>"

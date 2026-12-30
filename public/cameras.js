@@ -74,8 +74,15 @@ function render(doc) {
       el('document-totals').textContent = count(docs.pdf || 0)+' PDFs and '+count(docs.html || 0)+
         ' webpages read. The text reader found '+count(docs.rows)+' references to '+count(docs.pairs)+
         ' distinct street pairs grouped by agency. '+count(docs.match)+' pairs match street names already on file.'
+      const pairs = docs.verification
+      if (pairs && el('pair-results')) {
+        el('pair-results').textContent = 'Of the '+count(pairs.unmatched)+' remaining pairs, '+
+          count(pairs.assessed)+' have a geographic check and '+count(pairs.junctions)+
+          ' resolve to a compact road junction. '+count(pairs.decisions['current roster overlap'] || 0)+
+          ' match current records through additional roster checks. These groups can overlap. A road match alone cannot activate a warning.'
+      }
       el('document-holds').textContent = 'These totals include historical and proposed locations. Only verified records count toward coverage. '+
-        count(docs.limited || 0)+' limited reads, '+count(docs.failed || 0)+' unavailable, '+count(docs.deferred || 0)+' pending.'
+        count(docs.limited || 0)+' limited reads, '+count(docs.failed || 0)+' unavailable, '+count(docs.deferred || 0)+' pending, '+count(docs.excluded || 0)+' personal citation links excluded.'
     }
     el('research-health').textContent = count(d.governmentExamined) + ' of ' + count(d.governmentPool) +
       ' eligible .gov domains attempted, including ' + count(d.governmentFailed) + ' unavailable or deferred. ' +

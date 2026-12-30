@@ -1,12 +1,14 @@
 """Structured Florida agency rosters. Catalog headings are never travel bearings."""
 
 import datetime as dt
+import functools
 import hashlib
 import html
 import json
 import re
 import subprocess
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
 
 def require(ok, msg):
@@ -155,12 +157,15 @@ def directional_faq(raw):
             yield Observation(match[2], match[3], az, restricted=restricted)
 
 
+CORRIDORS = {"pcpd": {"Pinecrest Parkway (US 1)": "S Dixie Hwy"}}
+
+
 def markup(key, raw):
     if key == "av":
         yield from directional_faq(raw)
     elif key == "pcpd":
         part = fragment(raw, "Red Light Camera Safety Program</h1>", "Frequently Asked Questions</h2>")
-        yield from corridor(part, {"Pinecrest Parkway (US 1)": "S Dixie Hwy"})
+        yield from corridor(part, CORRIDORS[key])
     elif key == "tampa":
         part = fragment(
             raw, "The intersections with camera installations are listed below.", "QUESTIONS:"
@@ -293,9 +298,72 @@ def pdf_rows(key, text):
 
 
 def parse(key, raw):
-    records = list(pdf_rows(key, pdf_text(raw)) if key in ("oc", "osc") else markup(key, raw))
+    return _checked(pdf_rows(key, pdf_text(raw)) if key in ("oc", "osc") else markup(key, raw))
+
+
+def _checked(observations):
+    records = list(observations)
     ids = [r.key or r.fingerprint() for r in records]
     require(
         0 < len(ids) <= 400 and len(set(ids)) == len(ids), "empty, oversized or duplicate inventory"
     )
     return records
+
+
+@functools.lru_cache(maxsize=1)
+def _review_urls():
+    """Bind receipts to the registered original publisher, including the URL path."""
+    index = {}
+    for line in Path(__file__).with_name("sources.jsonl").read_text().splitlines():
+        source = json.loads(line)
+        key = source["id"].removeprefix("fl-")
+        if key in {"av", "pcpd", "mb", "sib", "hcso", "tampa", "oc", "osc"}:
+            require(source["url"] not in index, "ambiguous source URL")
+            index[source["url"]] = key
+    return index
+
+
+def review_pairs(url, raw, *, include_ended=False):
+    """Join document spellings back to structured roster receipts for comparison.
+
+    The caller must check source ID, receipt, current status and expiry against the
+    actual release. A receipt alone never authorizes an installation or direction.
+    With include_ended, compare the final field to the ledger's exact ended
+    value (an empty string when absent). End dates can change without changing
+    the fingerprint. Omit ended rows when the caller cannot check the date.
+    """
+    key = _review_urls().get(url)
+    if not key:
+        return []
+    try:
+        if key in {"oc", "osc"}:
+            # Match the discovery reader's process limits. Never use OCR for this join.
+            from document_text import _run
+
+            require(raw.startswith(b"%PDF-") and b"%%EOF" in raw[-300:], "wrong format")
+            require(len(raw) < 12_000_000, "oversize table")
+            text = _run("pdftotext", ["-q", "-layout", "-enc", "UTF-8", "-", "-"], raw)
+            require(100 < len(text) < 4_000_000, "bad text")
+            rows = _checked(pdf_rows(key, text.decode()))
+        else:
+            rows = parse(key, raw)
+    except (ValueError, KeyError, IndexError, OSError, ImportError, subprocess.SubprocessError):
+        return []
+    result = []
+    for row in rows:
+        if row.end and not include_ended:
+            continue
+        first = row.street
+        if key in CORRIDORS:
+            # A shared heading names the entire corridor and its route number.
+            names = [s for s, street in CORRIDORS[key].items() if street == first]
+            if len(names) != 1:
+                continue
+            first = names[0].partition(" (")[0]
+        # Compare the literal first street from each named column. Other route
+        # designations can refer to only one arm of the intersection.
+        a, b = (value.split("/", 1)[0].strip() for value in (first, row.cross))
+        direction = ("NB", "EB", "SB", "WB")[row.angle // 90]
+        link = ("fl-" + key, a, b, direction, row.fingerprint())
+        result.append((*link, row.end) if include_ended else link)
+    return result

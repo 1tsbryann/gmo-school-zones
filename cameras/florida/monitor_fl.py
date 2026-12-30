@@ -49,7 +49,7 @@ def geometry(key, new, archive=geo.archive):
 
 
 def locate(key, e, roads, bounds):
-    if e.restricted or key not in SCOPE:
+    if e.restricted or e.end or key not in SCOPE:
         return None
     if SCOPE[key][1] and not bounds:
         return None
@@ -65,8 +65,12 @@ def locate(key, e, roads, bounds):
     accepted = []
     for u, v in choices:
         path = roads.locate(u, v, e.angle, bounds, e.pin)
+        method = "unique-road-pair"
+        if not path:
+            path = roads.divided_crossing(u, v, e.angle, bounds, e.pin)
+            method = "first-divided-crossing"
         if path:
-            accepted.append(dict(path, label=u + " & " + v, method="unique-road-pair"))
+            accepted.append(dict(path, label=u + " & " + v, method=method))
     if len(accepted) == 1:
         return accepted[0]
     return None

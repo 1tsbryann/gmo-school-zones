@@ -190,6 +190,69 @@ class Roads:
             declared=az,
         )
 
+    def divided_crossing(self, street, cross, az, bounds=None, anchor=None):
+        """Trace a single through road across two close, parallel cross-street halves.
+
+        Two equally credible incoming carriageways remain ambiguous. The two
+        candidates can be resolved only if the upstream route to the second
+        starts with one short connector followed by the first route.
+        """
+        left, right = road(street), road(cross)
+        if not left or not right or left == right:
+            return None
+        nodes = self.by_name[left] & self.by_name[right]
+        if len(nodes) != 2 or nodes & self.unsafe:
+            return None
+        paths = {}
+        spellings = {left: set(), right: set()}
+        axes = {}
+        for n in nodes:
+            p = self.points[n]
+            if bounds is not None and not inside(p, bounds):
+                return None
+            if anchor is not None and distance(p, anchor) > 38:
+                return None
+            through = [edge for edge in self.graph[n] if edge[0] == left]
+            lateral = [edge for edge in self.graph[n] if edge[0] == right]
+            if len(through) != 2 or len(lateral) != 2:
+                return None
+            if any(conflict(street, e[-1]) for e in through) or any(
+                conflict(cross, e[-1]) for e in lateral
+            ):
+                return None
+            # Both arms of each road must continue straight through each node.
+            for name, edges, target in ((left, through, az), (right, lateral, az + 90)):
+                spellings[name].update(e[-1] for e in edges)
+                if any(conflict(a, b) for a in spellings[name] for b in spellings[name]):
+                    return None
+                bearings = [bearing(p, e[3][1]) for e in edges]
+                if abs(angle(*bearings) - 180) > 10:
+                    return None
+                axis = min(bearings, key=lambda b: angle(b, target))
+                if angle(axis, target) > 15 or angle(axes.setdefault(name, axis), axis) > 10:
+                    return None
+            links = [edge for edge in through if edge[1] in nodes]
+            if len(links) != 1 or any(edge[1] in nodes for edge in lateral):
+                return None
+            _, other, link, line, _ = links[0]
+            if other == n or not 5 <= sum(distance(u, v) for u, v in zip(line, line[1:])) <= 25:
+                return None
+            path = self.path(n, street, az)
+            if not path or angle(path["heading"], az) > 15:
+                return None
+            paths[n] = link, path
+        for n, (connector, first) in paths.items():
+            (other,) = nodes - {n}
+            second_link, second = paths[other]
+            if connector != second_link or connector in first["edges"]:
+                continue
+            if second["edges"][:2] != [connector, first["edges"][0]]:
+                continue
+            if angle(first["heading"], second["heading"]) <= 5:
+                x, y = self.points[n]
+                return dict(node=n, lat=y, lon=x, **first)
+        return None
+
     def locate(self, street, cross, az, bounds=None, anchor=None):
         left, right = road(street), road(cross)
         if not left or not right or left == right:
@@ -200,7 +263,9 @@ class Roads:
         if anchor is not None:
             candidates = {node for node in candidates if distance(anchor, self.points[node]) <= 38}
         candidates = {
-            n for n in candidates if any(x[0] == right and not conflict(cross, x[4]) for x in self.graph[n])
+            n
+            for n in candidates
+            if any(x[0] == right and not conflict(cross, x[4]) for x in self.graph[n])
         }
         if not candidates or candidates & self.unsafe:
             return None

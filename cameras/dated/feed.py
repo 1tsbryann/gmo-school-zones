@@ -11,8 +11,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from municipal import feed as municipal
-from inventory import AgencyPage, fingerprint, HEADING, require, sha
-from roads import alternative_names, boundary, junctions, street
+from municipal.inventory import AgencyPage, fingerprint, HEADING, require, sha
+from municipal.roads import alternative_names, boundary, junctions, street
 from document_text import _run
 from discover import registered_reader
 

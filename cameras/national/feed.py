@@ -15,6 +15,11 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+if __package__:
+    from . import corroborate
+else:
+    import corroborate
+
 HERE = Path(__file__).resolve().parent
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 DIRECTIONS = {d: i * 45 for i, d in enumerate(("N", "NE", "E", "SE", "S", "SW", "W", "NW"))}
@@ -546,7 +551,12 @@ def pair_names(road):
 
 
 def phila_list(raw):
-    section = raw.split("Red Light Camera Locations")[-1].split("Interactive Map")[0]
+    start, stop = "Red Light Camera Locations", "Interactive Map"
+    need(
+        raw.count(start) == raw.count(stop) == 1 and raw.index(start) < raw.index(stop),
+        "PPA section schema",
+    )
+    section = raw.split(start)[1].split(stop)[0]
     return [
         compact(html.unescape(re.sub("<[^>]*>", "", s)))
         for s in re.findall(r"<li>(.*?)</li>", section, re.S)
@@ -587,20 +597,36 @@ def resolve(pairs, label):
 def phila(src):
     roster = get(src["url"]).decode("utf-8")
     labels = phila_list(roster)
-    need(len(labels) >= 30 and len(set(labels)) == len(labels), "location roster")
+    need(30 <= len(labels) <= 120 and len(set(labels)) == len(labels), "location roster")
     roads = get(src["context"], 14_000_000)
     src["receipt"] = key(labels)
     src["streetReceipt"] = digest(roads)
     pairs = lookup(nodes(roads, "42101"))
+    established = {label: point for label in labels if (point := one_junction(pairs, label))}
+    held = [label for label in labels if label not in established]
+
+    # Keep the first pass intact. Only recheck misses against the authority's
+    # separately published assignments and federal alternate street names.
+    report = get(src["report"])
+    need(digest(report) == src["reportSha256"], "operating report receipt changed")
+    assignments = corroborate.assignments(report, src["reportSites"])
+    names = get(src["alternateNames"], 5_000_000)
+    src["nameReceipt"] = digest(names)
+    recovered = corroborate.recover(
+        held,
+        assignments,
+        src["bounds"],
+        (Path(src["context"]).stem, roads),
+        (Path(src["alternateNames"]).stem, names),
+        established,
+    )
+    src["recovered"] = len(recovered)
     for label in labels:
-        matches = resolve(pairs, label)
-
-        def span(pt):
-            return max(math.hypot((pt[0] - x) * 85500, (pt[1] - y) * 111320) for x, y in matches)
-
-        if matches and min(map(span, matches)) <= 35:
-            x, y = min(matches, key=span)
+        if label in established:
+            x, y = established[label]
             yield record(src, key(label), label, y, x, precision="intersection")
+        elif label in recovered:
+            yield record(src, key(label), label, check="agency-roster-tiger", **recovered[label])
         else:
             yield record(
                 src, key(label), label, status="candidate", reason="no unique shared street node"
@@ -769,16 +795,51 @@ def streets(src):
     network = get(src["context"], 18_000_000)
     src["streetReceipt"] = digest(network)
     pairs = lookup(nodes(network, src["county"]))
+    recovered = {}
+    if src.get("alternateNames"):
+        names = get(src["alternateNames"], 8_000_000)
+        src["nameReceipt"] = digest(names)
+        rings = []
+        if src.get("place"):
+            boundary = get(src["boundary"], 18_000_000)
+            src["boundaryReceipt"] = digest(boundary)
+            rings = corroborate.boundary(Path(src["boundary"]).stem, boundary, src["place"])
+        recovered = corroborate.routes(
+            rows,
+            src["bounds"],
+            (Path(src["context"]).stem, network),
+            (Path(src["alternateNames"]).stem, names),
+            rings,
+        )
+        src["recovered"] = 0
     for label, direction, status in rows:
         text = re.sub(r" \(Route \d+\)", "", label).replace(" at ", " @ ").replace(" and ", " @ ")
         if "@" not in text:
             text = text.replace("/", " @ ")
         left, right = text.split(" @ ")
-        points = {one_junction(pairs, a + " @ " + b) for a in left.split("/") for b in right.split("/")}
+        points = {
+            one_junction(pairs, a + " @ " + b) for a in left.split("/") for b in right.split("/")
+        }
         points.discard(None)
         if len(points) == 1 and status == "confirmed":
             x, y = points.pop()
-            yield record(src, key(label, direction), label, y, x, direction, precision="intersection")
+            yield record(
+                src, key(label, direction), label, y, x, direction, precision="intersection"
+            )
+        elif (
+            status == "confirmed"
+            and (match := recovered.get((label, direction)))
+            and all(corroborate.distance((match["lon"], match["lat"]), p) <= 35 for p in points)
+        ):
+            src["recovered"] += 1
+            yield record(
+                src,
+                key(label, direction),
+                label,
+                direction=direction,
+                check="agency-route-tiger",
+                **match,
+            )
         else:
             reason = (
                 "check lane, activation or current inspection"

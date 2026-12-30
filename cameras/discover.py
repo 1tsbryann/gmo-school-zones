@@ -280,13 +280,57 @@ def issue(exc):
     return "RequestFailed"
 
 
-def civic_fetch(domain, *, check_url=safe_url, maximum=3_000_000):
+# Some municipal CMSs serve /robots.txt through a directory default
+# document. Restrict this exception to the policy path itself.
+POLICY_PATHS = {"/robots.txt", "/robots.txt/", "/robots.txt/Default.aspx"}
+MAX_POLICY = 2 * 1024**2
+
+
+def _read_response(response, cap, pdf_maximum):
+    """Bound both the size and elapsed time of a continuously streaming response."""
+    deadline = time.monotonic() + (150 if pdf_maximum else 30)
+    size = response.headers.get("Content-Length")
+    if size and (not size.isascii() or not size.isdigit() or len(size) > 20):
+        raise CivicIssue("IncompleteResponse")
+    if size and int(size) > max(cap, pdf_maximum or 0):
+        raise CivicIssue("ResponseTooLarge")
+    with io.BytesIO() as stream:
+        if pdf_maximum:
+            # The URL suffix and server's claimed MIME type are insufficient.
+            limit = min(1024, cap)
+            while stream.tell() < limit:
+                if time.monotonic() > deadline:
+                    raise CivicIssue("Timeout")
+                chunk = response.read1(limit - stream.tell())
+                if not chunk:
+                    break
+                stream.write(chunk)
+            if stream.getvalue().lstrip().startswith(b"%PDF-"):
+                cap = pdf_maximum
+            elif size and int(size) > cap:
+                raise CivicIssue("ResponseTooLarge")
+        while stream.tell() <= cap:
+            if time.monotonic() > deadline:
+                raise CivicIssue("Timeout")
+            chunk = response.read1(min(256 * 1024, cap + 1 - stream.tell()))
+            if not chunk:
+                break
+            stream.write(chunk)
+        if stream.tell() > cap:
+            raise CivicIssue("ResponseTooLarge")
+        if size and int(size) != stream.tell():
+            raise CivicIssue("IncompleteResponse")
+        return stream.getvalue()
+
+
+def civic_fetch(domain, *, check_url=safe_url, maximum=3_000_000, pdf_maximum=None):
     opener = req.build_opener(LocalOnly())
     last = 0
 
     def fetch(url):
         nonlocal last
-        for _ in range(3):
+        robots = up.urlsplit(url).path == "/robots.txt"
+        for _ in range(4):
             check_url(url, domain)
             host = up.urlsplit(url).hostname
             addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
@@ -297,20 +341,14 @@ def civic_fetch(domain, *, check_url=safe_url, maximum=3_000_000):
                 raise CivicIssue("NonPublicAddress")
             time.sleep(max(0, fetch.delay + last - time.monotonic()))
             last = time.monotonic()
-            robots = up.urlsplit(url).path == "/robots.txt"
             try:
                 # Empty robots responses can be legitimate. Never parse a truncated policy.
-                cap = 512_000 if robots else maximum
+                cap = MAX_POLICY if robots else maximum
                 request = req.Request(url, headers={"User-Agent": AGENT, "Accept-Encoding": "identity"})
                 with opener.open(request, timeout=8) as response:
                     if response.status not in ((200, 204) if robots else (200,)):
                         raise CivicIssue("IncompleteResponse")
-                    body = response.read(cap + 1)
-                    if len(body) > cap:
-                        raise CivicIssue("ResponseTooLarge")
-                    size = response.headers.get("Content-Length")
-                    if size and (not size.isdigit() or int(size) != len(body)):
-                        raise CivicIssue("IncompleteResponse")
+                    body = _read_response(response, cap, None if robots else pdf_maximum)
                     if re.search(
                         rb"<title[^>]*>\s*(?:Access Denied|Just a moment|Attention Required|Forbidden|Sign In|Verify you are human)",
                         body[:65536],
@@ -319,9 +357,23 @@ def civic_fetch(domain, *, check_url=safe_url, maximum=3_000_000):
                         raise CivicIssue("AccessChallenge")
                     return body, url
             except HTTPError as e:
+                # A failed canonical policy is not proof that the original
+                # origin has no robots policy.
+                if robots and e.code == 404 and up.urlsplit(url).path != "/robots.txt":
+                    raise CivicIssue("InvalidRobots") from None
                 if e.code not in (301, 302, 303, 307, 308) or not e.headers.get("Location"):
                     raise
                 dest = up.urljoin(url, e.headers["Location"])
+                target = up.urlsplit(dest)
+                if (
+                    robots
+                    and target.scheme == "http"
+                    and target.netloc == host
+                    and target.path in POLICY_PATHS
+                ):
+                    # Upgrade a legacy policy Location before any request.
+                    # Never perform HTTP or change the requested authority.
+                    dest = target._replace(scheme="https").geturl()
                 try:
                     check_url(dest, domain)
                 except ValueError:
@@ -329,7 +381,7 @@ def civic_fetch(domain, *, check_url=safe_url, maximum=3_000_000):
                         raise CivicIssue("UnsupportedRedirect") from None
                     raise CivicIssue("OffsiteRedirect") from None
                 if robots:
-                    if up.urlsplit(dest).path != "/robots.txt":
+                    if up.urlsplit(dest).path not in POLICY_PATHS:
                         raise CivicIssue("RobotsRedirect")
                 elif not fetch.allowed(dest):
                     if up.urlsplit(dest).netloc != host:
@@ -430,8 +482,10 @@ def crawl_rules(origin, domain, fetch, check_url=safe_url):
         txt, actual = fetch(origin + "/robots.txt")
         check_url(actual, domain)
         if (
-            up.urlsplit(actual).path != "/robots.txt"
-            or len(txt) > 512000
+            up.urlsplit(actual).path not in POLICY_PATHS
+            or len(txt) > MAX_POLICY
+            or txt.count(b"\n") > 50_000
+            or b"\0" in txt
             or re.search(rb"<(?:!doctype|html|head|body)\b", txt, re.I)
         ):
             raise CivicIssue("InvalidRobots")

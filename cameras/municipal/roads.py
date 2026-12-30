@@ -13,7 +13,10 @@ import zipfile
 from collections import defaultdict
 from functools import lru_cache
 
-from inventory import require
+if __package__:
+    from .inventory import require
+else:
+    from inventory import require
 
 SUFFIX = {
     "STREET": "ST",

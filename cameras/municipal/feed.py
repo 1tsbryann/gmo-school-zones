@@ -11,10 +11,14 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-sys.path.insert(1, str(HERE.parent))
-from inventory import fingerprint, read_roster, require, sha
-from roads import alternative_names, boundary, junctions, resolve, street
+if __package__:
+    from .inventory import fingerprint, read_roster, require, sha
+    from .roads import alternative_names, boundary, junctions, resolve, street
+else:
+    sys.path.insert(0, str(HERE))
+    sys.path.insert(1, str(HERE.parent))
+    from inventory import fingerprint, read_roster, require, sha
+    from roads import alternative_names, boundary, junctions, resolve, street
 
 AGENT = "GMO Maps public camera ledger (+https://github.com/1tsbryann/gmo-school-zones)"
 TODAY = dt.datetime.now(dt.timezone.utc).date()

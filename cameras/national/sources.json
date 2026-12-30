@@ -149,6 +149,10 @@
     "interval": 14,
     "unit": "intersections",
     "context": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_42101_edges.zip",
+    "alternateNames": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_42101_featnames.zip",
+    "report": "https://philapark.org/wp-content/uploads/2026-Red-Light-Camera-Program-State-Report.pdf",
+    "reportSha256": "902dd1fdc06be962b4001fa66c26732a05ca1e1015c9caeb7f69a1ec90d438ad",
+    "reportSites": 38,
     "shortLicense": "Philadelphia, public location facts. No endorsement or warranty.",
     "reviewThrough": "2027-03-30"
   },
@@ -208,6 +212,7 @@
     "interval": 14,
     "unit": "intersections",
     "context": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_51550_edges.zip",
+    "alternateNames": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_51550_featnames.zip",
     "county": "51550",
     "shortLicense": "Chesapeake, public location facts. No endorsement or warranty.",
     "reviewThrough": "2027-03-30"
@@ -284,6 +289,9 @@
     "reviewThrough": "2027-06-28",
     "terms": "https://www.census.gov/programs-surveys/geography/guidance/tiger-data-products-guide.html",
     "context": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_24033_edges.zip",
+    "alternateNames": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_24033_featnames.zip",
+    "place": "2445900",
+    "boundary": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_24_place.zip",
     "license": "Laurel agency location and direction facts joined to U.S. Census 2026 TIGER/Line. No agency artwork or express municipal license.",
     "shortLicense": "Laurel, agency location facts and TIGER/Line. No endorsement."
   },
