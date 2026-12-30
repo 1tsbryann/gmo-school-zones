@@ -465,6 +465,38 @@ def crawl_rules(origin, domain, fetch, check_url=safe_url):
     return origin, robots, delay
 
 
+def registered_reader(urls):
+    """Allow registered origins, exact static URLs and robots only, with per-host pacing."""
+    policies = {}
+
+    def pinned(url, host):
+        origin = "https://" + host
+        require(
+            up.urlsplit(url).scheme == "https"
+            and up.urlsplit(url).netloc == host
+            and up.urlsplit(url).hostname == host
+            and (url == origin + "/robots.txt" or url in urls),
+            "outside registered origins",
+        )
+        return url
+
+    def download(url):
+        require(url in urls, "unregistered roster")
+        host = up.urlsplit(url).netloc
+        if host not in policies:
+            fetcher = civic_fetch(host, check_url=pinned, maximum=12_000_000)
+            _, policy, _ = crawl_rules("https://" + host, host, fetcher, check_url=pinned)
+            fetcher.allowed = lambda target: permitted_by(policy, target)
+            policies[host] = fetcher
+        get = policies[host]
+        require(get.allowed(url), "publisher access rules")
+        content, final = get(url)
+        require(final == url and content, "unexpected publisher response")
+        return content
+
+    return download
+
+
 def survey(domain, previous, today, fetch=None):
     from leadcheck import page_signals
 

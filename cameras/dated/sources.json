@@ -118,7 +118,8 @@
     "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
     "parse": {
       "kind": "launch-notice",
-      "receipt": "3a1bbab9ac6b05cca0029149a25da640be837e232cf958a8be18a79ca6584481"
+      "receipt": "3a1bbab9ac6b05cca0029149a25da640be837e232cf958a8be18a79ca6584481",
+      "transport": "pinned"
     },
     "reviewThrough": "2027-03-29",
     "roadEdition": 2026,
@@ -141,7 +142,8 @@
     "license": "Agency-reported red-light enforcement facts and public-domain Census TIGER/Line junctions. No city maps, narrative or vendor data.",
     "parse": {
       "kind": "launch-notice",
-      "receipt": "6773eda86de08365dab02542498e1cc74f47d95fe746ea749f5831724a256fbb"
+      "receipt": "6773eda86de08365dab02542498e1cc74f47d95fe746ea749f5831724a256fbb",
+      "transport": "pinned"
     },
     "reviewThrough": "2027-03-29",
     "roadEdition": 2026,

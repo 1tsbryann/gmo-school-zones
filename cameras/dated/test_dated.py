@@ -4,6 +4,7 @@ import datetime as dt
 import json
 import sys
 import unittest
+from urllib.parse import urlsplit
 from pathlib import Path
 from unittest.mock import patch
 
@@ -93,6 +94,35 @@ class Dated(unittest.TestCase):
             feed.collect(spec, DAY, lambda _: NOTICE.encode())
         with self.assertRaisesRegex(ValueError, "agency review expired"):
             feed.collect(spec, dt.date(2027, 1, 2), lambda _: NOTICE.encode())
+
+    def test_registered_non_government_suffix_and_direct_fetch_policy(self):
+        from discover import registered_reader
+
+        for spec in json.loads((feed.HERE / "sources.json").read_text()):
+            if spec["parse"]["kind"] != "launch-notice":
+                continue
+            self.assertEqual(spec["parse"]["transport"], "pinned")
+            with (
+                patch.object(feed, "registered_reader", side_effect=registered_reader),
+                patch("discover.civic_fetch") as factory,
+            ):
+                host = urlsplit(spec["url"]).hostname
+
+                def compliant(url):
+                    return (b"User-agent: *\nDisallow: /police-department/", url)
+
+                factory.return_value = compliant
+                with self.assertRaisesRegex(ValueError, "publisher access rules"):
+                    feed.collect(spec, DAY)
+                guard = factory.call_args.kwargs["check_url"]
+                self.assertEqual(guard(spec["url"], host), spec["url"])
+                for other in [
+                    "https://unregistered.org/page",
+                    "https://" + host + "/another",
+                    spec["url"] + "?private=1",
+                ]:
+                    with self.assertRaises(ValueError):
+                        guard(other, host)
 
     def test_real_inventory_seed_integrity(self):
         for spec in json.loads((feed.HERE / "sources.json").read_text()):

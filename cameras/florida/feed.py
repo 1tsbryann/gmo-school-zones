@@ -89,41 +89,13 @@ def fetch(url):
 
 
 def vetted_reader(urls):
-    """Allow registered origins, exact static URLs and robots only, with per-host pacing."""
     import sys
-    from urllib.parse import urlsplit
 
     if str(ROOT.parent) not in sys.path:
         sys.path.insert(0, str(ROOT.parent))
-    from discover import civic_fetch, crawl_rules, permitted_by
+    from discover import registered_reader
 
-    policies = {}
-
-    def pinned(url, host):
-        origin = "https://" + host
-        require(
-            urlsplit(url).scheme == "https"
-            and urlsplit(url).netloc == host
-            and (url == origin + "/robots.txt" or url in urls),
-            "outside registered origins",
-        )
-        return url
-
-    def download(url):
-        require(url in urls, "unregistered roster")
-        host = urlsplit(url).netloc
-        if host not in policies:
-            fetcher = civic_fetch(host, check_url=pinned, maximum=12_000_000)
-            _, policy, _ = crawl_rules("https://" + host, host, fetcher, check_url=pinned)
-            fetcher.allowed = lambda target: permitted_by(policy, target)
-            policies[host] = fetcher
-        get = policies[host]
-        require(get.allowed(url), "publisher access rules")
-        content, final = get(url)
-        require(final == url and content, "unexpected publisher response")
-        return content
-
-    return download
+    return registered_reader(urls)
 
 
 def verify(data):

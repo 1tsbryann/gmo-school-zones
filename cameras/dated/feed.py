@@ -14,6 +14,7 @@ from municipal import feed as municipal
 from inventory import AgencyPage, fingerprint, HEADING, require, sha
 from roads import alternative_names, boundary, junctions, street
 from document_text import _run
+from discover import registered_reader
 
 
 def pdf_table(raw, policy, today):
@@ -153,7 +154,13 @@ def collect(spec, today=municipal.TODAY, get=municipal.get):
     end = dt.date.fromisoformat(spec["reviewThrough"])
     require(today <= end, "agency review expired")
     policy = spec["parse"]
-    raw = get(spec["url"])
+    # Pin only the reviewed document. Federal archive retrieval uses its own transport.
+    fetch = (
+        registered_reader({spec["url"]})
+        if get is municipal.get and policy.get("transport") == "pinned"
+        else get
+    )
+    raw = fetch(spec["url"])
     parse = {"launch-notice": notice, "enforcement-table": pdf_table}[policy["kind"]]
     rows, info = parse(raw, policy, today)
     receipt = fingerprint(rows)
