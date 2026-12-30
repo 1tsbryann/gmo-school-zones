@@ -69,8 +69,44 @@ class Observation:
         return token(facts)
 
 
+def corridor(part, aliases):
+    """One installed corridor, an explicit shared travel direction and a list of crossings."""
+    text = tidy(part)
+    scope = re.fullmatch(
+        r"Automated safety photo-enforcement systems have been installed at the following "
+        r"intersections along ([^:]+): (.+) The safety cameras monitor (north|east|south|west)bound "
+        r"traffic\. The cameras capture data .+ after the signal turns red\. .+",
+        text,
+    )
+    require(scope and scope[1] in aliases, "unreviewed corridor or operation")
+    require(
+        not re.search(
+            r"\b(no longer|end(?:ed|ing)?|suspended|discontinued|proposed|planned|warning|closed|inactive|removed|retired|pending|only|except|limit(?:ed)?|speed|future)\b",
+            text,
+            re.I,
+        ),
+        "corridor scope changed",
+    )
+    labels = [tidy(item) for item in elements("li", part)]
+    require(
+        labels and len(elements("ul", part)) == 1 and " ".join(labels) == scope[2],
+        "incomplete corridor list",
+    )
+    for label in labels:
+        malformed = label.endswith("&")
+        yield Observation(
+            aliases[scope[1]],
+            label.removesuffix("&").strip(),
+            DIRECTIONS[scope[3].title()],
+            restricted=malformed,
+        )
+
+
 def markup(key, raw):
-    if key == "tampa":
+    if key == "pcpd":
+        part = fragment(raw, "Red Light Camera Safety Program</h1>", "Frequently Asked Questions</h2>")
+        yield from corridor(part, {"Pinecrest Parkway (US 1)": "S Dixie Hwy"})
+    elif key == "tampa":
         part = fragment(raw, "The intersections with camera installations are listed below.", "QUESTIONS:")
         text = tidy(part)
         head = "Each intersection is marked clearly with signs."

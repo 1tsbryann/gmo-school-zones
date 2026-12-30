@@ -70,6 +70,29 @@ class SearchTests(unittest.TestCase):
         self.assertNotEqual(d.rank("ALPR red light camera research"), "inventory")
         self.assertEqual(d.rank("Red light violations"), "report")
 
+    def test_skip_unrelated_public_records_and_recheck_retained_leads(self):
+        urls = [
+            "https://demo.gov/" + suffix
+            for suffix in (
+                "news/Body-Camera-Footage",
+                "dashcam-safety-camera",
+                "photo-enforced-parking-citations",
+                "photo-enforced-speeding-citations",
+                "bus-lane-enforcement",
+                "body-worn-camera-archive",
+            )
+        ]
+        for url in urls:
+            self.assertEqual(d.rank(url), "other")
+        self.assertEqual(d.rank("red-light citations and speeding tickets"), "report")
+        keep = "https://demo.gov/red-light-camera-locations"
+        links = dict.fromkeys(urls + [keep], 20817)
+        civic = {
+            "owners": {"demo.gov": ["FL", "Example"]},
+            "checks": {"demo.gov": {"checked": 20817, "links": links}},
+        }
+        self.assertEqual([r[5] for r in review.catalog_rows({"discovery": {"civic": civic}})], [keep])
+
     def test_no_offsite_requests_or_private_registry_fields(self):
         sample = b"Domain name,Domain type,Organization name,City,State,Security contact email\nexample.gov,City,City of Atlantis,Atlantis,FL,test@invalid\nwrong.gov.evil,City,City of Atlantis,Atlantis,FL,x\n"
         self.assertEqual(d.agencies(sample), {"example.gov": ["FL", "City of Atlantis"]})

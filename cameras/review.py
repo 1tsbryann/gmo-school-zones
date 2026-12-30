@@ -47,10 +47,14 @@ def catalog_rows(data):
     for host, (state, name) in civic.get("owners", {}).items():
         obj = civic["checks"][host]
         for link, last in obj.get("links", {}).items():
+            # Apply the latest lead filter even while this origin is on backoff.
+            category = obj.get("categories", {}).get(link, rank(link))
+            if category == "other":
+                continue
             kind = obj.get("formats", {}).get(link, "PDF" if link.lower().endswith(".pdf") else "link")
             yield (
                 "government",
-                obj.get("categories", {}).get(link, rank(link)),
+                category,
                 kind,
                 state,
                 name,

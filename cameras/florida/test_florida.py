@@ -36,7 +36,7 @@ class Florida(unittest.TestCase):
         self.assertEqual(len(sites), sites_count)
         self.assertEqual(sum(len(site["directions"]) for site in sites), headings_count)
         self.assertEqual(sum("approach" in r for _, _, r, *_ in active), headings_count)
-        self.assertEqual((379, 275, 189), (len(active), sites_count, headings_count))
+        self.assertEqual((384, 275, 194), (len(active), sites_count, headings_count))
         self.assertEqual(
             (496, 302, 285),
             tuple(

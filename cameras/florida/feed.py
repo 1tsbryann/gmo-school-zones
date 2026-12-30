@@ -64,7 +64,7 @@ RECEIPTS = {
 AGENT = "GMO-Maps public camera ledger (+https://github.com/1tsbryann/gmo-school-zones)"
 
 
-DYNAMIC = {"fl-tampa", "fl-hcso", "fl-sib", "fl-mb", "fl-oc", "fl-osc", "fl-lake"}
+DYNAMIC = {"fl-pcpd", "fl-tampa", "fl-hcso", "fl-sib", "fl-mb", "fl-oc", "fl-osc", "fl-lake"}
 
 
 def group_for(source_id: str) -> str:

@@ -55,6 +55,41 @@ class Tables(unittest.TestCase):
         with self.assertRaises(ValueError):
             tables.parse("tampa", numbered.replace(b" 2. ", b" 3. "))
 
+    def test_corridor_scope_and_direction(self):
+        part = """<p>Automated safety photo-enforcement systems have been installed at the following
+        intersections along Main Parkway (US 10):</p><ul><li>8th Street</li><li>11th Avenue</li>
+        <li>20th Court&amp;</li></ul><p>The safety cameras monitor westbound traffic.
+        The cameras capture data on entry after the signal turns red. Police review each case.</p>"""
+        aliases = {"Main Parkway (US 10)": "Bay Rd"}
+        rows = list(tables.corridor(part, aliases))
+        self.assertEqual(["Bay Rd"] * 3, [r.street for r in rows])
+        self.assertEqual([270] * 3, [r.angle for r in rows])
+        self.assertEqual([False, False, True], [r.restricted for r in rows])
+        for altered in (
+            part.replace("westbound", "both directions"),
+            part.replace("US 10", "US 11"),
+            part.replace("8th Street", "8th Street - planned"),
+            part.replace("Police", "Program suspended. Police"),
+            part.replace("installed", "proposed"),
+            part.replace("</ul>", "</ul> Extra Road"),
+        ):
+            with self.assertRaises(ValueError):
+                list(tables.corridor(altered, aliases))
+
+    def test_corridor_seed_and_prior_source_separation(self):
+        data = feed.build()
+        roster = [r for r in data["records"] if r["source"] == "fl-pcpd"]
+        annual = {r["id"]: r["node"] for r in data["records"] if r["source"] == "fl-state-pinecrest"}
+        self.assertEqual(7, len(annual))
+        self.assertEqual(1, sum(r["status"] == "held" for r in roster))
+        paths = [r for r in roster if r["status"] == "confirmed"]
+        self.assertEqual(5, len({r["node"] for r in paths}))
+        for r in paths:
+            self.assertEqual(annual[r["survey"]], r["node"])
+            self.assertEqual(0, r["declared"])
+            self.assertLess(geo.angle(0, r["heading"]), 28)
+        self.assertEqual(["planned"], [r["status"] for r in data["records"] if r["source"] == "fl-pc"])
+
     def test_pdf_grammar_and_controls(self):
         text = """Orange County Red Light Camera & Intersection Information Table
 GPS Coordinates

@@ -129,7 +129,7 @@ def edge_audit(folder, data):
 
 
 def replay(folder, data):
-    """Resolve the six reviewed inventories as if every row were a new arrival."""
+    """Resolve all reviewed inventories as if every row were a new arrival."""
 
     def local_archive(url, expected):
         body = (folder / url.rsplit("/", 1)[1]).read_bytes()

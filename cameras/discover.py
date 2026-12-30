@@ -61,6 +61,11 @@ SKIP = re.compile(
     r"licen[sc]e.plate|webcam|surveillance|\balpr\b|traffic.monitor|school.zone|speed.camera|body.worn|speed.only",
     re.I,
 )
+UNRELATED = re.compile(
+    r"\b(?:dash(?:board)?|body(?: worn)?|helmet)(?: ?cam(?:era)?s?)\b|\bcamera footage\b|"
+    r"\b(?:speeding|parking|bus lane|school bus)(?: camera| violation| enforcement| citation| ticket)s?\b",
+    re.I,
+)
 STUDY = re.compile(
     r"citation|crash|accident|violations?|infraction|ticket|revenue|collision|fatalit|proposal|procurement|request.for|bid.notice|study|[/-]rfp|future|potential|archiv|deactivat|remove|planned|minutes",
     re.I,
@@ -78,6 +83,8 @@ def normal(s):
 
 def rank(title):
     title = re.sub(r"[_/%+-]", " ", up.unquote(title))
+    if not RED.search(title) and (UNRELATED.search(title) or SKIP.search(title)):
+        return "other"
     if STUDY.search(title):
         return "report"
     if RED.search(title) and not SKIP.search(title):

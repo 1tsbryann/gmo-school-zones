@@ -266,7 +266,7 @@ North Miami,city,1249450,Miami-Dade,unknown,unknown,,,,0,0,0,0,0,0,0,,2026-12-30
 North Miami Beach,city,1249475,Miami-Dade,reported,reported,5,5,5,4,3,2,0,0,0,1,fl-state-north-miami-beach|fl-nmb,2026-12-30,Confirm completion and date of NB08 relocation. Neither position cleared.
 Opa-locka,city,1251650,Miami-Dade,reported,reported,3,3,3,3,0,0,0,0,0,0,fl-state-opa-locka,2026-12-30,Police text mentions 8 units with 2017 hearing notice. Check newer changes against 3 FY25 cameras.
 Palmetto Bay,city,1254275,Miami-Dade,unknown,unknown,,,,0,0,0,0,0,0,0,,2026-12-30,"Check authorization, contract award and operational inventory."
-Pinecrest,city,1256625,Miami-Dade,reported,reported,8,8,7,7,0,0,0,0,0,1,fl-state-pinecrest|fl-pc,2026-12-30,Confirm missing FY25 site and distinguish 67th Ave authorization from installation.
+Pinecrest,city,1256625,Miami-Dade,reported,reported,8,8,7,7,5,1,0,0,0,1,fl-state-pinecrest|fl-pc|fl-pcpd,2026-12-30,Resolve the 68th Court reference and missing FY25 site. Check separately for 67th Avenue activation.
 South Miami,city,1267550,Miami-Dade,reported,reported,3,3,4,0,0,0,4,0,0,0,fl-state-south-miami,2026-12-30,Resolve 4 PXIDs vs 3 reported intersections and 2026 contract transition.
 Sunny Isles Beach,city,1269555,Miami-Dade,reported,reported,6,4,4,5,9,2,0,0,3,0,fl-state-sunny-isles-beach|fl-sib,2026-12-30,"Locate the exact signalized pedestrian crossing, kept outside general warnings."
 Surfside,city,1270075,Miami-Dade,unknown,unknown,,,,0,0,0,0,0,0,0,,2026-12-30,"Check authorization, contract award and operational inventory."

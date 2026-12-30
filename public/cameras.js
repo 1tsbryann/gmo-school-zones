@@ -43,7 +43,7 @@ function render(doc) {
       count(d.agencyLinks) + ' from government sites. These may include unrelated or non-US sources. They do not trigger warnings.'
     el('research-health').textContent = count(d.governmentExamined) + ' of ' + count(d.governmentPool) +
       ' eligible .gov domains attempted, including ' + count(d.governmentFailed) + ' unavailable or deferred. ' +
-      count(d.governmentAttempts) + ' attempted in this run. ' + count(d.expiring) + ' sources have records expiring within 14 days.' + (d.errors.length ? ' Checks held: ' + d.errors.join(', ') + '.' : '')
+      count(d.governmentAttempts) + ' attempted in this run. ' + count(d.expiring) + (d.expiring === 1 ? ' source has' : ' sources have') + ' records expiring within 14 days.' + (d.errors.length ? ' Checks held: ' + d.errors.join(', ') + '.' : '')
   }
   const key = new URL(location.href).searchParams.get('area')
   if (states.includes(key)) el('area').value = key
@@ -77,7 +77,7 @@ function render(doc) {
   el('area').addEventListener('change',renderTable)
   el('filter').addEventListener('input',renderTable)
   renderTable()
-  el('gaps').textContent = 'No published sites in ' + states.filter(k => !doc.states[k].sites).join(', ') + '. ' + doc.unassignedCounty+' sites still need county matching. '+doc.withdrawals+' prior source records absent.'
+  el('gaps').textContent = 'No published sites in ' + states.filter(k => !doc.states[k].sites).join(', ') + '. ' + doc.unassignedCounty+' sites still need county matching. '+doc.withdrawals+(doc.withdrawals === 1 ? ' prior source record absent.' : ' prior source records absent.')
   el('health').textContent = (failed.length ? 'Source checks held for review or retry — '+failed.join(', ')+'. ' : 'No collection failures reported. ') + 'Discovery results are research leads only.'
 }
 fetch(url,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r => {
