@@ -4,6 +4,7 @@ AZ,Chandler,city-chandler,inventory parser,2026-12-30,2026-12-30,2027-01-06,,202
 AZ,Mesa,us-az,document monitor,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,16,https://www.mesaaz.gov/Public-Safety/Mesa-Police/About-Mesa-Police/Photo-Safety-Program
 CA,Culver City,gis-culver,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,11,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement
 CA,San Francisco,nat-sf,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,22,https://www.sfmta.com/getting-around/drive-park/red-light-camera-and-other-automated-enforcement
+CA,San José,nat-sj,inventory parser,2026-12-30,2026-12-30,2027-01-02,,2027-01-08,4,4,https://geo.sanjoseca.gov/server/rest/services/DOT/DOT_TrafficSignalsParkingOpsLayers/MapServer/26
 CO,Boulder,nat-boulder,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,12,https://services.arcgis.com/ePKBjXrBZ2vEEgWd/arcgis/rest/services/Red_Light_Cameras_PUBLIC_VIEW/FeatureServer/0
 CO,Denver,city-denver,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,1,https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Police-Department/Traffic-Enforcement-and-Safety/Photo-Radar-Enforcement
 CO,Fort Collins,city-fc,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,4,https://www.fortcollins.gov/Services/Police-and-Public-Safety/Police-Services/Traffic-Enforcement

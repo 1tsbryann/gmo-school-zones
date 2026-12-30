@@ -3,7 +3,7 @@ state,AL,01,Alabama,4,reconcile against agency inventory
 state,AK,02,Alaska,0,unknown - investigate programs
 state,AZ,04,Arizona,27,reconcile against agency inventory
 state,AR,05,Arkansas,0,unknown - investigate programs
-state,CA,06,California,27,reconcile against agency inventory
+state,CA,06,California,31,reconcile against agency inventory
 state,CO,08,Colorado,15,reconcile against agency inventory
 state,CT,09,Connecticut,5,reconcile against agency inventory
 state,DE,10,Delaware,59,reconcile against agency inventory
@@ -284,7 +284,7 @@ county,CA,06077,San Joaquin County,0,unknown - investigate programs
 county,CA,06079,San Luis Obispo County,0,unknown - investigate programs
 county,CA,06081,San Mateo County,0,unknown - investigate programs
 county,CA,06083,Santa Barbara County,0,unknown - investigate programs
-county,CA,06085,Santa Clara County,0,unknown - investigate programs
+county,CA,06085,Santa Clara County,4,reconcile against agency inventory
 county,CA,06087,Santa Cruz County,0,unknown - investigate programs
 county,CA,06089,Shasta County,0,unknown - investigate programs
 county,CA,06091,Sierra County,0,unknown - investigate programs
@@ -4872,7 +4872,7 @@ place,CA,0667042,San Gabriel city,0,unknown - investigate programs
 place,CA,0667056,Sanger city,0,unknown - investigate programs
 place,CA,0667112,San Jacinto city,0,unknown - investigate programs
 place,CA,0667126,San Joaquin city,0,unknown - investigate programs
-place,CA,0668000,San Jose city,0,unknown - investigate programs
+place,CA,0668000,San Jose city,4,reconcile against agency inventory
 place,CA,0668014,San Juan Bautista city,0,unknown - investigate programs
 place,CA,0668028,San Juan Capistrano city,0,unknown - investigate programs
 place,CA,0668084,San Leandro city,0,unknown - investigate programs
