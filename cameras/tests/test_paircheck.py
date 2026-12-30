@@ -210,3 +210,39 @@ class TestPairs(unittest.TestCase):
         result = d.scan({}, old, [], DAY + 1, items={URL: INFO}, visitor=lambda *a, **kw: self.fail())
         self.assertEqual(result["attempted"], 0)
         self.assertIn(child, result["checks"])
+
+    def test_statistical_place_requires_a_unique_full_name(self):
+        registry = (collections.defaultdict(set), collections.defaultdict(set))
+        lookup = lambda state, label: {"5302345"} if (state, label) == ("53", "example") else set()
+        for agency, expected in (
+            ("Example", ("53011", "5302345")),
+            ("Near Example", None),
+            ("Exampel", None),
+        ):
+            self.assertEqual(p.area_for("WA", agency, registry, lambda _: "53011", lookup), expected)
+        self.assertIsNone(
+            p.area_for("WA", "Example", registry, lambda _: "53011", lambda *_: {"5302345", "5302222"})
+        )
+        self.assertIsNone(p.area_for("WA", "Example", registry, lambda _: "41011", lookup))
+
+    def test_only_eligible_unresolved_scopes_retry_once(self):
+        old = dict(
+            checks={URL: entry(reader=d.SCHEMA)},
+            verification={"proofs": {K: {"result": "jurisdiction unresolved"}}},
+        )
+
+        def visit(host, targets, today, deadline, skip):
+            return {URL: dict(sha="abc", kind="html", pages=1, rows=[LEAD], truncated=False)}
+
+        def run(prior):
+            return d.scan({}, prior, [], DAY, visitor=visit, items={URL: INFO})
+
+        retry = run(old)
+        self.assertEqual(retry["attempted"], 1)
+        retry["verification"] = old["verification"]
+        self.assertEqual(run(retry)["attempted"], 0)
+        old["checks"][URL]["error"] = "403"
+        self.assertEqual(run(old)["attempted"], 0)
+        old["checks"][URL].pop("error")
+        old["verification"]["proofs"][K]["result"] = "shared node"
+        self.assertEqual(run(old)["attempted"], 0)

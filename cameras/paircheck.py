@@ -17,6 +17,7 @@ from redline import ROOT, day, date, digest, distance, encode, require
 EDITION = 2026
 MAX_COUNTIES = 36
 MAX_PAIRS = 1200
+SCOPE_VERSION = 2
 
 
 def labels(street):
@@ -65,7 +66,7 @@ def region_index(data):
     return by_name, known
 
 
-def area_for(state, agency, registry, infer):
+def area_for(state, agency, registry, infer, place_named=None):
     """A reference point selects a county file only. Always clip a place to its polygon."""
     name = state, discover.normal(agency)
     by_name, known = registry
@@ -82,7 +83,13 @@ def area_for(state, agency, registry, infer):
             county, place = next(iter(known[name]))
             if place and county in by_name[state, name[1] + "county"]:
                 return county, place
-        return None
+        if not place_named or state not in geography.FIPS:
+            return None
+        # A statistical place is a search boundary, not a legal jurisdiction.
+        # Do not infer by substring, edit distance or nearest town.
+        places = place_named(geography.FIPS[state], name[1])
+        if len(places) != 1:
+            return None
     place = next(iter(places))
     candidates = {county for county, area in known[name] if area == place}
     if len(candidates) > 1:
@@ -98,6 +105,7 @@ class Network:
         self.fetch = fetch
         self.hashes = {}
         self.places = {}
+        self.place_labels = {}
         self.failed = set()
         self.read_state = lru_cache(maxsize=3)(lambda state: self.load("PLACE", state, 32_000_000))
         self.counties = None
@@ -116,6 +124,24 @@ class Network:
         except Exception:
             self.failed.add(state)
             raise
+
+    def place_named(self, state, normalized):
+        if state not in self.place_labels:
+            labels = collections.defaultdict(set)
+            fields, n, first, width, attrs, _ = roads.dbf(*self.state(state), False)
+            for offset in range(first, first + n * width, width):
+                row = attrs[offset : offset + width]
+                if row[:1] != b" ":
+                    continue
+                label = discover.normal(row[fields["NAME"]].decode().strip())
+                geoid = row[fields["GEOID"]].decode()
+                require(
+                    len(geoid) == 7 and geoid.startswith(state) and geoid.isdigit(), "place identifier"
+                )
+                if label:
+                    labels[label].add(geoid)
+            self.place_labels[state] = labels
+        return self.place_labels[state].get(normalized, set())
 
     def infer(self, place):
         if self.counties is None:
@@ -209,6 +235,7 @@ def locate(data, names, today, fetch=get, seconds=320):
                     next(iter(hints)) if len(hints) == 1 else row["agency"],
                     registry,
                     network.infer,
+                    network.place_named,
                 )
                 if len(hints) < 2
                 else None
@@ -272,6 +299,7 @@ def locate(data, names, today, fetch=get, seconds=320):
                     output[k] = {"result": "boundary unavailable", "county": county}
     for v in output.values():
         v["checked"] = today
+        v["scopeVersion"] = SCOPE_VERSION
     return output, network.hashes
 
 
@@ -309,6 +337,7 @@ def collect(section, prior, data, today, names, matches, fetch=get):
         if k not in proofs
         or proofs[k].get("positions") != revisions.get(current[k][0][0])
         or proofs[k].get("primaryOnly")
+        or scope_retry(proofs[k])
         or proofs[k]["checked"] <= today - 45
         or proofs[k]["result"].endswith("unavailable")
         or proofs[k].get("scopeHash") != scope_hash(names[k])
@@ -331,6 +360,13 @@ def collect(section, prior, data, today, names, matches, fetch=get):
     used = {name for v in proofs.values() for name in archives(v)}
     section["verification"] = dict(
         edition=EDITION, proofs=proofs, archives={k: v for k, v in hashes.items() if k in used}
+    )
+
+
+def scope_retry(proof):
+    return (
+        proof.get("result") == "jurisdiction unresolved"
+        and proof.get("scopeVersion", 1) < SCOPE_VERSION
     )
 
 

@@ -341,6 +341,13 @@ def scan(
     roots = {u: v for u, v in roots.items() if u not in excluded}
     # Upgrade each eligible page once. Do not reset host or path denial timers.
     revisit = set()
+    # Only reopen unresolved jurisdictions once when a new geographic reader
+    # can check them. Keep normal timing for other sources and all access holds.
+    missing_scope = {
+        k
+        for k, v in previous.get("verification", {}).get("proofs", {}).items()
+        if paircheck.scope_retry(v)
+    }
     for u, c in before.items():
         if c.get("error") in WAIT:
             continue
@@ -349,6 +356,8 @@ def scan(
             or not c.get("error")
             and any(r[0] in unmatched for r in c.get("rows", []))
         )
+        if not c.get("error") and c.get("scopeVersion", 1) < paircheck.SCOPE_VERSION:
+            upgrade = upgrade or any(r[0] in missing_scope for r in c.get("rows", []))
         parent = before.get(c.get("parent"), {})
         if (
             parent
@@ -358,6 +367,7 @@ def scan(
                 parent.get("error")
                 or parent["checked"] >= c["next"]
                 or upgrade
+                and parent.get("scopeVersion", 1) >= paircheck.SCOPE_VERSION
                 and parent["checked"] >= c["checked"]
             )
         ):
@@ -464,6 +474,7 @@ def scan(
                             )
                     checks[url] = dict(
                         reader=SCHEMA,
+                        scopeVersion=paircheck.SCOPE_VERSION,
                         receipts=tokens,
                         inventory=inventory_flags(meta, doc, rows),
                         state=meta["state"],
@@ -485,6 +496,7 @@ def scan(
                     checks[url] = dict(
                         old,
                         reader=SCHEMA,
+                        scopeVersion=paircheck.SCOPE_VERSION,
                         checked=today,
                         error=code,
                         state=meta["state"],
