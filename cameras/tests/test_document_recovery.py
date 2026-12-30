@@ -213,3 +213,64 @@ class Extraction(unittest.TestCase):
             [("8th Avenue", "Lake Road", "unclear"), ("Green Road", "Oak Lane", "candidate")],
         )
         self.assertFalse(text.extract(html.replace(b"Photo Red Light", b"Speed Camera"))["rows"])
+
+
+class PublicDocumentAliases(unittest.TestCase):
+    def test_empty_parameter_only_on_named_public_document(self):
+        url = ORIGIN + "/DocumentCenter/View/12345/report-PDF?bidId="
+        self.assertEqual(allowed_path(url, HOST), url)
+        for address in (
+            url + "123",
+            url + "&id=123",
+            url + "#fragment",
+            url.replace("/12345/", "/other/"),
+            ORIGIN + "/account?bidId=",
+            url.replace(HOST, "other.gov"),
+        ):
+            with self.assertRaises(ValueError):
+                allowed_path(address, HOST)
+
+    def test_media_redirect_excluded_without_fetching_asset(self):
+        import documents
+        import time
+
+        url = ORIGIN + "/documentcenter/view/17"
+        dest = ORIGIN + "/DocumentCenter/View/17/Program-Video-WMV?bidId="
+
+        class Fetch:
+            def __call__(self, where):
+                if where == POLICY:
+                    return b"User-agent: *\nAllow: /", where
+                if self.allowed(dest):
+                    raise AssertionError("video requested")
+
+        reader = Fetch()
+
+        def visit(host, targets, today, deadline, skip):
+            return documents.visit(host, targets, today, time.monotonic() + 10, reader, skip)
+
+        region = {url: dict(state="IL", agency="Example", origin="discovered")}
+        before = dict(
+            checks={url: dict(reader=2, error="UnsupportedRedirect", checked=20000, next=20007)}
+        )
+        result = documents.scan({}, before, [], 20001, items=region, visitor=visit)
+        self.assertTrue(result["checks"][url]["media"])
+        self.assertEqual(result["checks"][url]["next"], 20091)
+
+    def test_empty_parameter_preserves_policy_and_redirect_bounds(self):
+        import documents
+        from time import monotonic
+
+        url = ORIGIN + "/DocumentCenter/View/11"
+        dest = url + "/Inventory-PDF?bidId="
+
+        class Fetch:
+            def __call__(self, where):
+                if where == POLICY:
+                    return b"User-agent: *\nDisallow: /DocumentCenter/View/11/Inventory", where
+                if self.allowed(dest):
+                    raise AssertionError("blocked target requested")
+                raise civic.CivicIssue("RobotsDenied")
+
+        out = documents.visit(HOST, [url], 20000, monotonic() + 10, Fetch())
+        self.assertEqual(out[url]["error"], "RobotsDenied")

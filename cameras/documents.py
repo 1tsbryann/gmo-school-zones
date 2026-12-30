@@ -43,7 +43,13 @@ def allowed_path(url, host):
         and p.netloc == host
         and re.fullmatch(r"[a-z0-9.-]+", host)
         and "." in host
-        and not p.query
+        and (
+            not p.query
+            or (
+                p.query == "bidId="
+                and re.fullmatch(r"/DocumentCenter/View/[0-9]{1,12}/[a-zA-Z0-9._~-]+", p.path, re.I)
+            )
+        )
         and not p.fragment
         and len(url) <= 400
         and re.fullmatch(r"/[a-zA-Z0-9._~%/-]*", p.path)
@@ -185,18 +191,23 @@ def visit(host, targets, today, deadline, reader=None, skip=()):
 
         def allowed(url):
             try:
-                return bool(allowed_path(url, host)) and civic.permitted_by(rules, url)
+                allowed_path(url, host)
             except ValueError:
                 return False
+            if not civic.permitted_by(rules, url):
+                return False
+            if re.search(r"(?:\.|-)(?:wmv|mov|mp4|avi|webm|mp3)$", up.urlsplit(url).path, re.I):
+                raise civic.CivicIssue("NonDocumentMedia")
+            return True
 
         fetch.allowed = allowed
     except Exception as exc:
         return {url: dict(error=civic.issue(exc)) for url in targets}
 
     def one(url):
-        if not allowed(url):
-            return dict(error="RobotsDenied")
         try:
+            if not allowed(url):
+                return dict(error="RobotsDenied")
             return read(url, fetch)
         except Exception as exc:
             return dict(error=civic.issue(exc))
@@ -356,6 +367,12 @@ def scan(
             or not c.get("error")
             and any(r[0] in unmatched for r in c.get("rows", []))
         )
+        if (
+            c.get("error") == "UnsupportedRedirect"
+            and not c.get("checkedDocumentAlias")
+            and re.fullmatch(r"/DocumentCenter/View/[0-9]{1,12}", up.urlsplit(u).path, re.I)
+        ):
+            upgrade = True
         if not c.get("error") and c.get("scopeVersion", 1) < paircheck.SCOPE_VERSION:
             upgrade = upgrade or any(r[0] in missing_scope for r in c.get("rows", []))
         parent = before.get(c.get("parent"), {})
@@ -463,6 +480,18 @@ def scan(
                 old = before.get(url, {})
                 attempted += 1
                 try:
+                    if doc.get("error") == "NonDocumentMedia":
+                        checks[url] = dict(
+                            reader=SCHEMA,
+                            state=meta["state"],
+                            agency=meta["agency"],
+                            origin="linked" if parent else meta["origin"],
+                            parent=parent,
+                            media=True,
+                            checked=today,
+                            next=today + 90,
+                        )
+                        continue
                     if doc.get("error"):
                         raise civic.CivicIssue(doc["error"])
                     rows = [stamp(r, meta) for r in doc["rows"]]
@@ -499,6 +528,7 @@ def scan(
                         scopeVersion=paircheck.SCOPE_VERSION,
                         checked=today,
                         error=code,
+                        checkedDocumentAlias=True,
                         state=meta["state"],
                         agency=meta["agency"],
                         parent=parent,
@@ -568,7 +598,10 @@ def write(folder, data, table):
                 c["origin"],
                 c.get("parent") or "",
                 fmt,
-                c.get("error", "limited" if c.get("truncated") else "read"),
+                c.get(
+                    "error",
+                    "excluded media" if c.get("media") else "limited" if c.get("truncated") else "read",
+                ),
                 date(c["checked"]),
                 date(c["success"]) if c.get("success") else "",
                 date(c["next"]),
@@ -577,6 +610,9 @@ def write(folder, data, table):
                 c.get("sha", ""),
             ]
         )
+        if c.get("media") and ok:
+            counts["media"] += 1
+            continue
         if not ok:
             counts["failed"] += 1
             continue
