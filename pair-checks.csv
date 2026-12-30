@@ -3,18 +3,18 @@ street_pair_id,state,agency,references,documents,context,roster,receipt,listing,
 010b837afbcdbede5b27d65ea1aed977,FL,Orange County,1,1,candidate,confirmed,True,,no shared eligible road node in jurisdiction,12095,,False,,2026-12-30,current roster overlap
 015f15223dba13ec79bcededc6c3aaf3,PA,Philadelphia,1,1,proposed,,False,,no shared eligible road node in jurisdiction,42101,4260000,False,,2026-12-30,context needs review
 028b60af466fcb28d34e1bdab22dd028,CT,New Britain,1,1,proposed,,False,,shared node,09110,0950370,False,,2026-12-30,context needs review
-0294477cd5b0c20eb3b64e9d706fe4ac,VA,Arlington,2,2,candidate,,False,,jurisdiction unresolved,,,False,,2026-12-30,location unresolved
+0294477cd5b0c20eb3b64e9d706fe4ac,VA,Arlington,2,2,candidate,,False,,shared node,51013,5103000,False,,2026-12-30,junction only
 042aa304d5c5f6e417d629f1774b4233,WA,City of Tacoma,1,1,mixed,,False,,no shared eligible road node in jurisdiction,53053,5370000,False,,2026-12-30,context needs review
 0631948d98bf712d347e8c56af137de6,FL,Lakeland,1,1,candidate,,False,,no shared eligible road node in jurisdiction,12105,1238250,False,,2026-12-30,location unresolved
 0643fb3534f834bdfb792e8ea966339a,FL,Orange County,2,1,candidate,confirmed,True,,shared node,12095,,False,confirmed|excluded,2026-12-30,current roster overlap
 0653198667e05eee917c61115e5128e6,PA,Philadelphia,1,1,unclear,,False,,no shared eligible road node in jurisdiction,42101,4260000,False,,2026-12-30,context needs review
-06f479379cdfb9cbda63a14b81168130,VA,Arlington,6,3,unclear,candidate,False,,jurisdiction unresolved,,,False,,2026-12-30,non-active roster evidence
+06f479379cdfb9cbda63a14b81168130,VA,Arlington,6,3,unclear,candidate,False,,no shared eligible road node in jurisdiction,51013,5103000,False,,2026-12-30,non-active roster evidence
 08e07472cb8e13431cb2c5bae1c4f363,PA,Philadelphia,1,1,candidate,,False,,shared node,42101,4260000,False,confirmed,2026-12-30,near current record
 08f9afbca2307ebb907b46e34f48ca04,GA,Georgia DOT,1,1,candidate,,False,,no shared eligible road node in jurisdiction,13051,1369000,False,,2026-12-30,location unresolved
 095c579084fd945f1ded63f0e6f14ccf,PA,Philadelphia,1,1,ocr,,False,,no shared eligible road node in jurisdiction,42101,4260000,False,,2026-12-30,context needs review
 098dfcb4a3f084d74aa919e258504a83,FL,Miami Gardens,1,1,historical,,False,,shared node,12086,1245060,False,,2026-12-30,context needs review
 0ada73d9970333158a5fa0e8aeec00fc,LA,City of New Orleans,1,1,mixed,confirmed,False,active-listed,shared node,22071,2255000,False,confirmed,2026-12-30,current roster overlap
-0b12aec9f7d1ce11e832d32b70b1c9b9,CT,West Hartford,1,1,unclear,,False,,jurisdiction unresolved,,,False,,2026-12-30,context needs review
+0b12aec9f7d1ce11e832d32b70b1c9b9,CT,West Hartford,1,1,unclear,,False,,shared node,09110,0982660,False,,2026-12-30,context needs review
 0b1c0ca487bf79212feb111a16d3ca02,FL,Hillsborough County,2,2,candidate,held,True,,shared node,12057,,False,confirmed,2026-12-30,non-active roster evidence
 0d2112d14faddc0e40e409328e5ade49,GA,Georgia DOT,1,1,unclear,,False,,ambiguous street expansion,13067,1349756,False,,2026-12-30,context needs review
 0d2f5f455e214d6ca40d6e9b40967013,PA,Philadelphia,1,1,ocr,,False,,no shared eligible road node in jurisdiction,42101,4260000,False,,2026-12-30,context needs review
@@ -33,7 +33,7 @@ street_pair_id,state,agency,references,documents,context,roster,receipt,listing,
 1bddbec72e6ed87a0852d07940ee1ad2,PA,Philadelphia,1,1,candidate,,False,,shared node,42101,4260000,False,confirmed,2026-12-30,near current record
 1c930645ac1d326cbc6afab5035a2b51,CT,New Haven,1,1,candidate,candidate,False,,no shared eligible road node in jurisdiction,09170,0952000,False,,2026-12-30,non-active roster evidence
 1dd560c73f94562e220a3e8a78379d9e,FL,Miami Gardens,4,1,historical,,False,,shared node,12086,1245060,False,,2026-12-30,context needs review
-1e5b53c9d87c918e3f4d298ae7d616df,VA,Arlington,3,3,candidate,candidate,False,,jurisdiction unresolved,,,False,,2026-12-30,non-active roster evidence
+1e5b53c9d87c918e3f4d298ae7d616df,VA,Arlington,3,3,candidate,candidate,False,,no shared eligible road node in jurisdiction,51013,5103000,False,,2026-12-30,non-active roster evidence
 1fabb922c042cfcad8acb66f76af6dd6,FL,Boynton Beach,4,1,candidate,,False,,no shared eligible road node in jurisdiction,12099,1207875,False,,2026-12-30,location unresolved
 1fe1022e9afd513cec96b09d543354b4,FL,Miami Gardens,1,1,historical,,False,,shared node,12086,1245060,False,,2026-12-30,context needs review
 220cea4a312fa6482c3013da862cf75f,VA,Chesapeake,1,1,unclear,,False,,shared node,51550,5116000,False,,2026-12-30,context needs review
@@ -41,10 +41,10 @@ street_pair_id,state,agency,references,documents,context,roster,receipt,listing,
 22866da7a3b2497c027aca3bbbca9b34,CO,Fort Collins,1,1,candidate,candidate,False,,no shared eligible road node in jurisdiction,08069,0827425,False,,2026-12-30,non-active roster evidence
 22c8aead5c1e1c69286ba07957997a2f,FL,Lake Wales,1,1,proposed,,False,,shared node,12105,1238950,False,confirmed,2026-12-30,context needs review
 246ba851007c4db92e2c7fe9ce1c1fd0,WA,City of Des Moines,1,1,unclear,,False,,shared node,53033,5317635,False,confirmed,2026-12-30,context needs review
-2585cd41384c526aed80df28d238e034,VA,Arlington,1,1,candidate,candidate,False,,jurisdiction unresolved,,,False,,2026-12-30,non-active roster evidence
+2585cd41384c526aed80df28d238e034,VA,Arlington,1,1,candidate,candidate,False,,no shared eligible road node in jurisdiction,51013,5103000,False,,2026-12-30,non-active roster evidence
 25dfa5097cee286238ed37036177704e,PA,Philadelphia,1,1,candidate,,False,,shared node,42101,4260000,False,confirmed,2026-12-30,near current record
 27fa0b2b52d28b32cadaac5837e1ec23,VA,Chesapeake,1,1,candidate,,False,,shared node,51550,5116000,False,confirmed,2026-12-30,near current record
-2919f184a61e36d65b8abb5c0c9b7cf4,CT,West Hartford,1,1,unclear,,False,,jurisdiction unresolved,,,False,,2026-12-30,context needs review
+2919f184a61e36d65b8abb5c0c9b7cf4,CT,West Hartford,1,1,unclear,,False,,shared node,09110,0982660,False,,2026-12-30,context needs review
 29c4d73a58c0f9247d811c23dbba6f5e,CT,New Britain,3,1,proposed|unclear,,False,,shared node,09110,0950370,False,,2026-12-30,context needs review
 2af5a2ab4138b075a0036696d2d3623a,PA,Philadelphia,4,3,candidate|ocr,candidate,False,,separated crossing nodes,42101,4260000,False,,2026-12-30,non-active roster evidence
 2b65d5c157defe9e3dfe6d3048a2b4c2,LA,City of New Orleans,1,1,unclear,,False,other-camera,shared node,22071,2255000,False,,2026-12-30,other camera type
@@ -55,7 +55,7 @@ street_pair_id,state,agency,references,documents,context,roster,receipt,listing,
 2f2c58cfc58b1451240c94f7070e8ff2,PA,Philadelphia,1,1,historical,,False,,shared node,42101,4260000,False,,2026-12-30,context needs review
 30a65729ad11f06095151d0eeed396c8,GA,Georgia DOT,1,1,candidate,,False,,shared node,13051,1369000,False,,2026-12-30,junction only
 31de40faff9c54b5781242e5fc13c97e,VA,Falls Church,1,1,historical,,False,,shared node,51610,5127200,False,,2026-12-30,context needs review
-3290f4055d94eddf81262e33a0d71739,VA,Arlington,3,3,candidate,,False,,jurisdiction unresolved,,,False,,2026-12-30,location unresolved
+3290f4055d94eddf81262e33a0d71739,VA,Arlington,3,3,candidate,,False,,no shared eligible road node in jurisdiction,51013,5103000,False,,2026-12-30,location unresolved
 32f3ffdd11db3c565f766c7052d6da1d,CO,Denver,1,1,unclear,,False,,separated crossing nodes,08031,0820000,False,,2026-12-30,context needs review
 345f63ab79196baf2ee2316dd9e0d7af,CO,Denver,1,1,unclear,,False,,separated crossing nodes,08031,0820000,False,,2026-12-30,context needs review
 3463258aff81ee3bb31e71e0a4fe893f,WA,Edmonds,1,1,candidate,candidate,False,,no shared eligible road node in jurisdiction,53061,5320750,False,,2026-12-30,non-active roster evidence
@@ -85,7 +85,7 @@ street_pair_id,state,agency,references,documents,context,roster,receipt,listing,
 5203e4d3af982101b4b988ae8441b3fc,VA,Chesapeake,1,1,candidate,,False,,shared node,51550,5116000,False,confirmed,2026-12-30,near current record
 54962122a181578985a6d54547160c01,GA,Georgia DOT,1,1,unclear,,False,,no shared eligible road node in jurisdiction,13063,,False,,2026-12-30,context needs review
 55efc378e0e69389565213a28e40c797,FL,Miami Gardens,2,1,historical,,False,,shared node,12086,1245060,False,,2026-12-30,context needs review
-55f03911e182760f8533737074e35cc9,CT,West Hartford,1,1,unclear,,False,,jurisdiction unresolved,,,False,,2026-12-30,context needs review
+55f03911e182760f8533737074e35cc9,CT,West Hartford,1,1,unclear,,False,,shared node,09110,0982660,False,,2026-12-30,context needs review
 56d2b0c09a7c233378444efe4fa9c179,PA,Philadelphia,2,2,candidate,candidate,False,,no directionally consistent compact junction,42101,4260000,False,,2026-12-30,non-active roster evidence
 5aa2a186313732ba9a040ef1e13db8aa,VA,Chesapeake,1,1,candidate,,False,,shared node,51550,5116000,False,confirmed,2026-12-30,near current record
 5ad09b06951e774935b2271ab27d3942,GA,Georgia DOT,1,1,candidate,,False,,ambiguous street expansion,13067,1349756,False,,2026-12-30,location unresolved
@@ -102,7 +102,7 @@ street_pair_id,state,agency,references,documents,context,roster,receipt,listing,
 672d4a6692288e2845d12e4208078f9f,FL,Osceola County,2,1,candidate,confirmed,True,,no shared eligible road node in jurisdiction,12097,,False,,2026-12-30,current roster overlap
 676a012196a0f66fadeffd7264f0d2b1,VA,Chesapeake,1,1,candidate,,False,,shared node,51550,5116000,False,confirmed,2026-12-30,near current record
 6a2d25a73f555341aa7904f4b1f0dfbd,LA,City of New Orleans,1,1,unclear,,False,other-camera,shared node,22071,2255000,False,,2026-12-30,other camera type
-6b73fbe6c41cacf4faae979e0b81f79b,CT,West Hartford,1,1,unclear,,False,,jurisdiction unresolved,,,False,,2026-12-30,context needs review
+6b73fbe6c41cacf4faae979e0b81f79b,CT,West Hartford,1,1,unclear,,False,,shared node,09110,0982660,False,,2026-12-30,context needs review
 6c72c8644ab8f378f0687910df7ea750,FL,Orange County,2,1,candidate,confirmed,True,,shared node,12095,,False,confirmed|excluded,2026-12-30,current roster overlap
 6cba6ed58b7891521e810fc2af82c10d,LA,City of New Orleans,1,1,unclear,,False,other-camera,no shared eligible road node in jurisdiction,22071,2255000,False,,2026-12-30,other camera type
 6cbfea63d3739b2de5986bfdd3d88c93,PA,Philadelphia,2,2,proposed|unclear,,False,,shared node,42101,4260000,False,confirmed,2026-12-30,context needs review
@@ -127,7 +127,7 @@ street_pair_id,state,agency,references,documents,context,roster,receipt,listing,
 835e912088165e86a4fbe7fa1bfbf212,CO,Denver,1,1,unclear,,False,,shared node,08031,0820000,False,confirmed,2026-12-30,context needs review
 8460898701352de4e03a94aab79a2075,LA,City of New Orleans,1,1,unclear,,False,other-camera,shared node,22071,2255000,False,,2026-12-30,other camera type
 87f7874878b7c4be5059ff7b169726de,CT,New Britain,1,1,proposed,,False,,no shared eligible road node in jurisdiction,09110,0950370,False,,2026-12-30,context needs review
-88c83439b24b5c18aa63f0d81fe26e2b,VA,Arlington,1,1,unclear,candidate,False,,jurisdiction unresolved,,,False,,2026-12-30,non-active roster evidence
+88c83439b24b5c18aa63f0d81fe26e2b,VA,Arlington,1,1,unclear,candidate,False,,no shared eligible road node in jurisdiction,51013,5103000,False,,2026-12-30,non-active roster evidence
 88ceba6318bbb5d1c5653d7e1d88a6c0,PA,Philadelphia,1,1,unclear,,False,,no shared eligible road node in jurisdiction,42101,4260000,False,,2026-12-30,context needs review
 88e22fda09b79275fd58345426d52dcb,FL,Boynton Beach,1,1,candidate,,False,,shared node,12099,1207875,False,confirmed|excluded,2026-12-30,near current record
 8a755e72160795e7a4b1be05b318996f,FL,Pinecrest,1,1,candidate,confirmed,True,,shared node,12086,1256625,False,confirmed,2026-12-30,current roster overlap
@@ -142,7 +142,7 @@ street_pair_id,state,agency,references,documents,context,roster,receipt,listing,
 8e36829eaaa73bb63b88060b3269d688,HI,Honolulu,2,2,unclear,,False,,shared node,15003,1571550,False,confirmed,2026-12-30,context needs review
 8f13216fb86f3e5aafb11b6604af2d4d,FL,Lakeland,1,1,candidate,,False,,shared node,12105,1238250,False,confirmed|excluded,2026-12-30,near current record
 913bef77151866c60d0a1717d184280d,CT,New Britain,2,1,proposed|unclear,,False,,shared node,09110,0950370,False,,2026-12-30,context needs review
-91f72574f678460e2a59b68087f8d065,CT,West Hartford,1,1,unclear,,False,,jurisdiction unresolved,,,False,,2026-12-30,context needs review
+91f72574f678460e2a59b68087f8d065,CT,West Hartford,1,1,unclear,,False,,shared node,09110,0982660,False,,2026-12-30,context needs review
 92aa0deb535ede16fca096a299cd8311,PA,Philadelphia,1,1,ocr,,False,,shared node,42101,4260000,False,confirmed,2026-12-30,context needs review
 939a2353a891e0a747b2c9d188a48f3b,PA,Philadelphia,1,1,candidate,,False,,no shared eligible road node in jurisdiction,42101,4260000,False,,2026-12-30,location unresolved
 93c313ec98628f56a91f4b818dce3240,CT,New Britain,1,1,unclear,,False,,shared node,09110,0950370,False,,2026-12-30,context needs review
@@ -156,12 +156,12 @@ street_pair_id,state,agency,references,documents,context,roster,receipt,listing,
 9b289e273210dfb6fc71234bcf334506,CT,New Britain,1,1,proposed,,False,,shared node,09110,0950370,False,,2026-12-30,context needs review
 9bd57db115bc61bb7f260852561b43d2,GA,Georgia DOT,1,1,unclear,,False,,no shared eligible road node in jurisdiction,13067,1349756,False,,2026-12-30,context needs review
 9c82fec1dfa636587e55b2de26035a97,FL,Miami Beach,1,1,candidate,confirmed,True,,shared node,12086,1245025,False,confirmed|excluded,2026-12-30,current roster overlap
-a03cede822a51f35b978b8d88fe75799,VA,Arlington,2,2,unclear,,False,,jurisdiction unresolved,,,False,,2026-12-30,context needs review
+a03cede822a51f35b978b8d88fe75799,VA,Arlington,2,2,unclear,,False,,no shared eligible road node in jurisdiction,51013,5103000,False,,2026-12-30,context needs review
 a1c699d1cc15865e6de1f77e9e2c759e,LA,City of New Orleans,1,1,unclear,,False,inactive-listed,shared node,22071,2255000,False,,2026-12-30,inactive listing
 a1d3e1de0595215b34cfe898264a5f12,FL,Lakeland,1,1,candidate,,False,,shared node,12105,1238250,False,confirmed|excluded,2026-12-30,near current record
 a305edb5bbd1d0f68a42bbe500941f08,AZ,Chandler,1,1,mixed,candidate,False,,no shared eligible road node in jurisdiction,04013,0412000,False,,2026-12-30,non-active roster evidence
 a47d732042bcabc703c90f9684ad827d,CT,New Britain,1,1,proposed,,False,,no shared eligible road node in jurisdiction,09110,0950370,False,,2026-12-30,context needs review
-a51d3467de14e507e844a6058e702c78,VA,Arlington,3,3,candidate,candidate,False,,jurisdiction unresolved,,,False,,2026-12-30,non-active roster evidence
+a51d3467de14e507e844a6058e702c78,VA,Arlington,3,3,candidate,candidate,False,,no shared eligible road node in jurisdiction,51013,5103000,False,,2026-12-30,non-active roster evidence
 a54fae189a0b492f35b526a865638396,PA,Philadelphia,2,2,ocr|unclear,,False,,shared node,42101,4260000,False,,2026-12-30,context needs review
 a59478249ea7797b5e6986bb8993ac13,CO,Denver,1,1,unclear,,False,,ambiguous street expansion,08031,0820000,False,,2026-12-30,context needs review
 a6219ded6f409f79e4eda6d4afe30e2a,HI,Honolulu,2,2,unclear,,False,,shared node,15003,1571550,False,confirmed,2026-12-30,context needs review
@@ -179,7 +179,7 @@ b10bed8a79d23d5d450e84429a0dd2b4,GA,Georgia DOT,1,1,historical,,False,,shared no
 b1e26f3fe896aa8a0d6dd8a066346491,FL,Miami Gardens,2,1,historical,,False,,shared node,12086,1245060,False,,2026-12-30,context needs review
 b2ff9babcd97a0789182be8a37ec8595,FL,Hillsborough County,1,1,candidate,,False,,shared node,12057,,False,,2026-12-30,junction only
 b36a6c5617346bea82380fd428e44567,RI,East Providence,2,2,mixed|proposed,,False,,separated crossing nodes,44007,4422960,False,,2026-12-30,context needs review
-b37bcf01d61356af1d4b0dd6121ab492,VA,Arlington,3,3,candidate,candidate,False,,jurisdiction unresolved,,,False,,2026-12-30,non-active roster evidence
+b37bcf01d61356af1d4b0dd6121ab492,VA,Arlington,3,3,candidate,candidate,False,,no shared eligible road node in jurisdiction,51013,5103000,False,,2026-12-30,non-active roster evidence
 b56af99f27ceae525d2b766714dc885e,VA,Chesapeake,1,1,candidate,,False,,shared node,51550,5116000,False,confirmed,2026-12-30,near current record
 b61a1e09bb43b370a669671a2db14747,LA,City of New Orleans,3,1,mixed,candidate|confirmed,False,active-listed,shared node,22071,2255000,False,confirmed,2026-12-30,mixed roster evidence
 b89ef02cb16c3168e4a360ec13689e9d,FL,North Miami Beach,1,1,ocr,,False,,no shared eligible road node in jurisdiction,12086,1249475,False,,2026-12-30,context needs review
@@ -204,7 +204,7 @@ c4be62a337206e3c82c948aebce55326,PA,Philadelphia,1,1,proposed,,False,,shared nod
 c5ef200e7fce7ddfb0cf086d076ec697,CT,New Britain,1,1,proposed,,False,,shared node,09110,0950370,False,,2026-12-30,context needs review
 c63c8918429fa3d1b576239d8c4154ad,PA,Philadelphia,1,1,unclear,,False,,shared node,42101,4260000,False,,2026-12-30,context needs review
 c6a709673fcd2cda2f77f5b1951206f9,FL,Lakeland,1,1,candidate,,False,,shared node,12105,1238250,False,,2026-12-30,junction only
-c74cbf53684f687efcc14eb351f87d8c,VA,Arlington,6,3,candidate,candidate,False,,jurisdiction unresolved,,,False,,2026-12-30,non-active roster evidence
+c74cbf53684f687efcc14eb351f87d8c,VA,Arlington,6,3,candidate,candidate,False,,no shared eligible road node in jurisdiction,51013,5103000,False,,2026-12-30,non-active roster evidence
 c77c362de48ef6d9ae7098759d2d796d,CT,New Britain,2,1,proposed|unclear,,False,,shared node,09110,0950370,False,,2026-12-30,context needs review
 c8f5af0ad1ec863a5606eba08927dfcb,LA,City of New Orleans,2,1,unclear,,False,other-camera,shared node,22071,2255000,False,,2026-12-30,other camera type
 ca3d70b90e41ddd10eba89d1c17e0fcf,FL,Miami Gardens,1,1,historical,,False,,no shared eligible road node in jurisdiction,12086,1245060,False,,2026-12-30,context needs review
@@ -227,7 +227,7 @@ db1ccc9c6ed9edcfcca3edc156be5fec,FL,Osceola County,2,1,candidate,confirmed,True,
 dbe535f547df4bda68169bd906f05010,FL,Boynton Beach,1,1,candidate,,False,,shared node,12099,1207875,False,confirmed|excluded,2026-12-30,near current record
 dff37ad2e4fce3ca92186d2c403d00ef,FL,North Miami Beach,1,1,ocr,,False,,no shared eligible road node in jurisdiction,12086,1249475,False,,2026-12-30,context needs review
 e2c1d939a1ce069482f2f4fe037246c7,CT,New Britain,2,1,proposed|unclear,,False,,no shared eligible road node in jurisdiction,09110,0950370,False,,2026-12-30,context needs review
-e4caac271b22f653b1ef64c04bd8760c,CT,West Hartford,1,1,unclear,,False,,jurisdiction unresolved,,,False,,2026-12-30,context needs review
+e4caac271b22f653b1ef64c04bd8760c,CT,West Hartford,1,1,unclear,,False,,shared node,09110,0982660,False,,2026-12-30,context needs review
 e6e62c122f5a9d071a888383fd8e963f,MD,Anne Arundel County,1,1,proposed,,False,,no shared eligible road node in jurisdiction,24003,,False,,2026-12-30,context needs review
 e723213f3a588bf0c9a29c07a96b1455,HI,Honolulu,2,2,unclear,,False,,shared node,15003,1571550,False,confirmed,2026-12-30,context needs review
 e87fa6d826627277bd88cfe9165e1f49,LA,City of New Orleans,1,1,mixed,confirmed,False,active-listed,shared node,22071,2255000,False,,2026-12-30,current roster overlap
@@ -247,9 +247,10 @@ f5be5f3c351ebfd608413b4cc785884d,PA,Philadelphia,1,1,candidate,,False,,shared no
 f63b4be7ecb69ce51732b13c14abd99e,FL,Lake Wales,1,1,proposed,,False,,ambiguous street expansion,12105,1238950,False,,2026-12-30,context needs review
 f704d03dd9e70ff8a9a3105de6c32726,LA,City of New Orleans,1,1,unclear,,False,other-camera,shared node,22071,2255000,False,,2026-12-30,other camera type
 f708d74ace66111b2330f1504910ad8a,FL,Osceola County,3,1,candidate|unclear,confirmed|held,True,,separated crossing nodes,12097,,False,,2026-12-30,mixed roster evidence
-f795d3c6674ade2d379c8414c24b569e,CT,West Hartford,1,1,unclear,,False,,jurisdiction unresolved,,,False,,2026-12-30,context needs review
+f795d3c6674ade2d379c8414c24b569e,CT,West Hartford,1,1,unclear,,False,,no shared eligible road node in jurisdiction,09110,0982660,False,,2026-12-30,context needs review
 f87b866b175cbf46e6bbc4a31738820b,PA,Philadelphia,1,1,candidate,,False,,no shared eligible road node in jurisdiction,42101,4260000,False,,2026-12-30,location unresolved
 f889a6721b552c24c52c8da9162f137f,FL,Miami Gardens,2,1,historical,,False,,separated crossing nodes,12086,1245060,False,,2026-12-30,context needs review
+f9522889336f302e75f932a3600c8b39,IL,Village of Wheeling,1,1,unclear,,False,,shared node,17031,1781087,False,,2026-12-30,context needs review
 fa3230fc112d8994d13e0209c9df6135,MD,Landover Hills,4,2,candidate,,False,,separated crossing nodes,24033,2445400,False,,2026-12-30,location unresolved
 fa927f7bcb259b02dc29303abac289fc,PA,Philadelphia,2,2,candidate|ocr,,False,,no shared eligible road node in jurisdiction,42101,4260000,False,,2026-12-30,context needs review
 fb9d2b532e1f3aadd09d844959295d77,GA,Georgia DOT,1,1,unclear,,False,,jurisdiction unresolved,,,False,,2026-12-30,context needs review
