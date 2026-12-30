@@ -643,17 +643,31 @@ def survey(domain, previous, today, fetch=None):
         # Check one promising page, storing only its structural signals.
         structured = dict(previous.get("formats", {}))
         signals = dict(previous.get("signals", {}))
+        # A sitemap index rotates through partitions. A retained URL can be
+        # checked independently even if this partition omits it. Respect the
+        # current policy and never renew a URL merely because it is cached.
+        prior_links = {u for u, t in previous.get("links", {}).items() if t >= today - 180}
+        visits = previous.get("inspected", {})
         likely = sorted(
-            u for u in links if hints.get(u, rank(u)) == "inventory" and not u.lower().endswith(".pdf")
+            (
+                u
+                for u in links | prior_links
+                if hints.get(u, rank(u)) == "inventory" and not u.lower().endswith(".pdf") and allowed(u)
+            ),
+            key=lambda u: (visits.get(u, 0), u),
         )
+        inspected = dict(visits)
         if likely and delay <= 10:
-            target = likely[(today // 14) % len(likely)]
+            target = likely[0]
+            inspected[target] = today
             try:
                 body, base = fetch(target)
                 if not allowed(base):
                     raise CivicIssue("AliasRedirect")
                 has_table, extra = references(body, base, allowed, hints)
                 signals[target] = page_signals(body)
+                if signals[target]["red"]:
+                    links.add(target)
                 structured[target] = "table" if has_table else "page"
                 links.update(extra)
             except Exception as exc:
@@ -682,6 +696,7 @@ def survey(domain, previous, today, fetch=None):
             categories={u: category for u, category in hints.items() if u in found},
             formats={u: kind for u, kind in structured.items() if u in found},
             signals={u: value for u, value in signals.items() if u in found},
+            inspected={u: value for u, value in inspected.items() if u in found},
         )
     except Exception as exc:
         error = issue(exc)
@@ -716,7 +731,15 @@ CIVIC_PARSER = 3
 def migration(check):
     """One parser upgrade pass. Do not retry denials, delays or missing DNS."""
     if check.get("parser", 1) >= CIVIC_PARSER:
-        return False
+        # One follow-up for links skipped during partition rotation in v3.
+        # An unread page, a challenge, or a blocked site keeps its retry time.
+        return (
+            "inspected" not in check
+            and not check.get("error")
+            and not check.get("issues")
+            and not check.get("signals")
+            and any(t in ("page", "table") for t in check.get("formats", {}).values())
+        )
     if "error" in check:
         return check["error"] in ("ValueError", "URLError")
     return bool(check.get("formats")) and not check.get("signals")

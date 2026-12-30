@@ -77,6 +77,7 @@ class Screening(unittest.TestCase):
         self.assertEqual(set(batch), {"parsing.gov", "transport.gov", "example.gov"})
         for h in batch:
             prior[h]["parser"] = discover.CIVIC_PARSER
+            prior[h]["inspected"] = {}
         self.assertEqual(discover.priority(hosts, prior, [], DAY, 144), ["new.gov"])
 
     def test_public_tables_include_unavailable_and_unscanned(self):
@@ -103,3 +104,36 @@ class Screening(unittest.TestCase):
                 csvrows = list(csv.DictReader(f))
             self.assertEqual(csvrows[1]["failure_stage"], "robots")
             self.assertEqual(csvrows[1]["next_due"], rl.date(DAY + 90))
+
+    def test_skipped_partition_lead_needs_successful_read(self):
+        original = public_site(formats={URL: "page"}, parser=3)["civic"]["checks"]["example.gov"]
+        self.assertTrue(discover.migration(original))
+        self.assertFalse(discover.migration(dict(original, issues=["Page403"])))
+        self.assertFalse(discover.migration(dict(original, error="403")))
+
+        def get(url):
+            if url.endswith("robots.txt"):
+                return b"User-agent: *\nDisallow: /private", url
+            if url.endswith("sitemap.xml"):
+                return (
+                    b"<urlset><url><loc>https://www.example.gov/different-page</loc></url></urlset>",
+                    url,
+                )
+            self.assertEqual(url, URL)
+            return b"<p>Pay your red-light camera ticket</p>", url
+
+        updated = discover.survey("example.gov", original, DAY + 14, get)
+        self.assertEqual(updated["links"][URL], DAY + 14)
+        self.assertTrue(updated["signals"][URL]["payment"])
+        self.assertFalse(discover.migration(dict(updated, parser=discover.CIVIC_PARSER)))
+
+        def denied(url):
+            if url.endswith("robots.txt"):
+                return b"User-agent: *\nDisallow: /red-light", url
+            if url == URL:
+                self.fail("requested a forbidden retained link")
+            return get(url)
+
+        restricted = discover.survey("example.gov", original, DAY + 14, denied)
+        self.assertEqual(restricted["links"][URL], DAY)
+        self.assertNotIn(URL, restricted["signals"])
