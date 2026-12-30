@@ -1,0 +1,87 @@
+name: Aircraft reference
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 15 * * 4'
+
+permissions:
+  contents: read
+concurrency:
+  group: publish-aviation-v1
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == '1tsbryann/gmo-school-zones' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Exercise synthetic fixtures and check approved sources
+        run: |
+          set -euo pipefail
+          python3.12 -m unittest discover -s aviation -v
+          bash aviation/restore.sh
+          prior=()
+          if test -d build/previous; then prior+=(--prior build/previous); fi
+          python3.12 aviation/harvest.py build/aircraft.tsv "${prior[@]}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: approved-aviation
+          path: build/aircraft.tsv
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: publication
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: approved-aviation
+          path: build
+      - name: Verify previous edition in the signing job
+        run: bash aviation/restore.sh
+      - name: Enforce reviewed identities and sign a complete edition
+        env:
+          GMO_AVIATION_SIGNER: ${{ secrets.GMO_AVIATION_SIGNER }}
+        run: |
+          set -euo pipefail
+          prior=()
+          if test -d build/previous; then prior+=(--prior build/previous); fi
+          python3.12 aviation/channel.py build/stage --candidate build/aircraft.tsv "${prior[@]}"
+      - name: Advance only the reference branch in one fast-forward
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/1tsbryann/gmo-school-zones/commits/main -q .sha)" = "$GITHUB_SHA"
+          test ! -L build/feed/aircraft.gma
+          test ! -L build/feed/status.json
+          cp build/stage/{aircraft.gma,status.json} build/feed/
+          python3.12 aviation/channel.py build/feed
+          gh auth setup-git
+          git -C build/feed add -- aircraft.gma status.json
+          git -C build/feed -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Verified aircraft reference from $GITHUB_SHA"
+          git -C build/feed push origin HEAD:refs/heads/aviation-v1
+          git -C build/feed fetch --depth=1 origin refs/heads/aviation-v1
+          test "$(git -C build/feed rev-parse HEAD)" = "$(git -C build/feed rev-parse FETCH_HEAD)"
+      - name: Verify anonymous downloads by immutable revision
+        run: |
+          set -euo pipefail
+          rev=$(git -C build/feed rev-parse HEAD)
+          mkdir build/roundtrip
+          for file in aircraft.gma status.json; do
+            curl --max-time 30 --retry 3 --retry-all-errors -fsS "https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/$rev/$file" -o "build/roundtrip/$file"
+            cmp "build/stage/$file" "build/roundtrip/$file"
+          done
+          python3.12 aviation/channel.py build/roundtrip
