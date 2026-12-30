@@ -1,0 +1,97 @@
+name: Red-light camera data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7 * * 4'
+
+permissions:
+  contents: read
+concurrency:
+  group: publish-redlight-v1
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == '1tsbryann/gmo-school-zones' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test, restore last signed snapshots, and check due publishers
+        run: |
+          set -euo pipefail
+          python3.12 -m unittest discover -s cameras/tests -v
+          python3.12 -m unittest discover -s cameras/florida -v
+          python3.12 -m unittest discover -s cameras/national -v
+          bash cameras/restore.sh
+          prior=()
+          if test -d build/previous; then prior+=(--prior build/previous); fi
+          python3.12 cameras/harvest.py --out build/candidate.json "${prior[@]}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: camera-candidate
+          path: build/candidate.json
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: publication
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: camera-candidate
+          path: build
+      - name: Independently verify previous publication
+        run: bash cameras/restore.sh
+      - name: Revalidate evidence and sign regional packages
+        env:
+          GMO_REDLINE_SIGNER: ${{ secrets.GMO_REDLINE_SIGNER }}
+        run: |
+          set -euo pipefail
+          prior=()
+          if test -d build/previous; then prior+=(--prior build/previous); fi
+          python3.12 cameras/channel.py build/stage --candidate build/candidate.json "${prior[@]}"
+      - name: Publish a complete generation in one fast-forward
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/1tsbryann/gmo-school-zones/commits/main -q .sha)" = "$GITHUB_SHA"
+          # Keep the preceding generation available while edge caches converge.
+          python3.12 - <<'PY'
+          from pathlib import Path
+          root=Path("build/feed")
+          if (root/"index.gmri").exists():
+              head=(root/"index.gmri").read_bytes()[384:].decode()
+              for f in root.glob("*.gmrc"):
+                  if f.stem.split("-")[1] not in head:
+                      f.unlink()
+          PY
+          cp build/stage/* build/feed/
+          python3.12 cameras/channel.py build/feed
+          gh auth setup-git
+          git -C build/feed add -A
+          git -C build/feed -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Verified camera edition from $GITHUB_SHA"
+          git -C build/feed push origin HEAD:refs/heads/redlight-v1
+          git -C build/feed fetch --depth=1 origin refs/heads/redlight-v1
+          test "$(git -C build/feed rev-parse HEAD)" = "$(git -C build/feed rev-parse FETCH_HEAD)"
+      - name: Verify anonymous distribution by immutable revision
+        run: |
+          set -euo pipefail
+          rev=$(git -C build/feed rev-parse HEAD)
+          mkdir build/roundtrip
+          for path in build/stage/*; do
+            f=$(basename "$path")
+            curl --max-time 30 --retry 3 --retry-all-errors -fsS "https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/$rev/$f" -o "build/roundtrip/$f"
+            cmp "$path" "build/roundtrip/$f"
+          done
+          python3.12 cameras/channel.py build/roundtrip

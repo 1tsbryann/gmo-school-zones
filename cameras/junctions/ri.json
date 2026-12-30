@@ -1,0 +1,292 @@
+{
+  "sources": [
+    {
+      "id": "us-ri",
+      "state": "RI",
+      "jurisdiction": "Providence",
+      "url": "https://www.providenceri.gov/wp-content/uploads/2025/08/PVD25-123-Public-Property-RFP-Municipal-Red-Light-Speed-Camera-System-Five-Year-Contract-with-Five-One-Year-Options-for-Renewal-MT50418.pdf",
+      "license": "Selected agency facts and US Census TIGER/Line 2026 public-domain junctions",
+      "date": "2026-12-30",
+      "unit": "approaches",
+      "reported": 33,
+      "countyFips": "44007",
+      "interval": 14,
+      "tigerSHA256": "61e4d37a1f5844313ab7ce74bcbb77af05535e10b63a27817e3b386747fca9d8",
+      "inventorySHA256": "92f7524f8bfe99ed2e59a1adc338f9e0d870ab572e00791504b56576b0a0fe8e"
+    }
+  ],
+  "records": [
+    {
+      "source": "us-ri",
+      "label": "Raymond & Chalkstone",
+      "heading": 0,
+      "status": "held",
+      "id": "095dd29668c0431a30",
+      "reason": "inactive per RFP"
+    },
+    {
+      "source": "us-ri",
+      "label": "Service Road 8 & Broadway",
+      "heading": 0,
+      "status": "held",
+      "id": "fcb35b4f7426df4950",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Service Road 7 & Broadway",
+      "heading": 180,
+      "status": "held",
+      "id": "a4fde6399494b2f224",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Eaton & Huxley",
+      "heading": 90,
+      "status": "held",
+      "id": "35021bbfdcb9aa298e",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Eaton & Huxley",
+      "heading": 270,
+      "status": "held",
+      "id": "1e65fa0b936d37420b",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Pocasset & Webster",
+      "heading": 90,
+      "status": "held",
+      "id": "2a9fdc921834feac84",
+      "reason": "inactive per RFP"
+    },
+    {
+      "source": "us-ri",
+      "label": "Angell & Gano",
+      "heading": 270,
+      "status": "held",
+      "id": "abaf66579ac3ff0625",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Smith & River",
+      "heading": 90,
+      "status": "held",
+      "id": "726ec02511a315c148",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Broad & Baker",
+      "heading": 180,
+      "status": "held",
+      "id": "56440ce0baa57bdb29",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Admiral & River",
+      "heading": 90,
+      "status": "held",
+      "id": "298821f07e8d23d888",
+      "reason": "inactive per RFP"
+    },
+    {
+      "source": "us-ri",
+      "label": "Roger Williams & ELMWOOD",
+      "heading": 90,
+      "status": "held",
+      "id": "8642ef438d799c919f",
+      "cluster": [
+        "76203456",
+        "76217345"
+      ],
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Roger Williams & ELMWOOD",
+      "heading": 270,
+      "status": "held",
+      "id": "7dcd92cab4339242a5",
+      "cluster": [
+        "76203456",
+        "76217345"
+      ],
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Allens & TERMINAL",
+      "heading": 0,
+      "status": "held",
+      "id": "1f2c931b58d0c31090",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Allens & TERMINAL",
+      "heading": 180,
+      "status": "held",
+      "id": "ec196e2c1f00213e8b",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Atwells & Harris",
+      "heading": 270,
+      "status": "held",
+      "id": "f0e4c8011ec2692c01",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Plainfield & POCASSET",
+      "heading": 270,
+      "status": "held",
+      "id": "cf25a4b8718bf9c061",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Smith & CHALKSTONE",
+      "heading": 90,
+      "status": "held",
+      "id": "3198c89f3eb54e82dc",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "N. Main & BRANCH",
+      "heading": 0,
+      "status": "held",
+      "id": "dba3b84a56f57c4ac0",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "N. Main & BRANCH",
+      "heading": 180,
+      "status": "held",
+      "id": "f3425dc0e65d6868c3",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Branch & Charles",
+      "heading": 270,
+      "status": "held",
+      "id": "8633ebbbe9b2f096cd",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Branch & Charles",
+      "heading": 90,
+      "status": "held",
+      "id": "2472d6cc1d91752de8",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Dean & Rt. 10 (off ramp)",
+      "heading": 0,
+      "status": "held",
+      "id": "2b14d4b668e18525c9",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Pleasant Valley & Valley",
+      "heading": 0,
+      "status": "held",
+      "id": "cfda7bf890acdde1a4",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Pleasant Valley & Valley",
+      "heading": 180,
+      "status": "held",
+      "id": "3120fff6f99f294147",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Dean & Atwells",
+      "heading": 180,
+      "status": "held",
+      "id": "6549f07ffbf5048cf5",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Allens & Ernest",
+      "heading": 0,
+      "status": "held",
+      "id": "916e6442e3d56e6cbd",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Eddy St & Dudley",
+      "heading": 180,
+      "status": "held",
+      "id": "b9daf5a1ac433f8937",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Westminster & Barton St",
+      "heading": 270,
+      "status": "held",
+      "id": "416e99cbaff4abe4b9",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "J Partington Way & Friendship",
+      "heading": 180,
+      "status": "held",
+      "id": "afb74b7e020553de4d",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Dave Gavitt Way & Washington",
+      "heading": 0,
+      "status": "held",
+      "id": "0d45d9a0c1873d66f8",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "N. Main & Doyle Ave/ Randall St",
+      "heading": 180,
+      "status": "held",
+      "id": "9c42931afaaf896a22",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "Westminster & Manton Ave",
+      "heading": 270,
+      "status": "held",
+      "id": "a5b4d6c228dce73c66",
+      "reason": "procurement only"
+    },
+    {
+      "source": "us-ri",
+      "label": "N. Main & Doyle Ave/ Randall St",
+      "heading": 0,
+      "status": "held",
+      "id": "442b0f1fd825a32441",
+      "reason": "procurement only"
+    }
+  ]
+}

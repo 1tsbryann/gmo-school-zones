@@ -1,0 +1,180 @@
+{
+  "nat-davenport": {
+    "source": "https://www.davenportiowa.com/cms/One.aspx?pageId=20622195&portalId=6481456",
+    "reviewed": "2026-12-30",
+    "rows": [
+      [
+        "Harrison St @ 35 St",
+        "S",
+        "confirmed"
+      ],
+      [
+        "Brady St @ Kimberly Rd",
+        "N",
+        "confirmed"
+      ],
+      [
+        "Kimberly Rd @ Brady St",
+        "E W",
+        "confirmed"
+      ],
+      [
+        "Welcome Way @ Kimberly Rd",
+        "S",
+        "confirmed"
+      ],
+      [
+        "Locust St @ Lincoln Ave",
+        "E W",
+        "confirmed"
+      ],
+      [
+        "Veterans Memorial Pkwy @ US 61",
+        "S",
+        "candidate"
+      ],
+      [
+        "53 St @ Elmore Ave",
+        "E W",
+        "confirmed"
+      ],
+      [
+        "Kimberly Rd @ US 61 S near Welcome Way",
+        "E W",
+        "candidate"
+      ]
+    ]
+  },
+  "nat-pg": {
+    "reviewed": "2026-12-30",
+    "source": "https://www.princegeorgescountymd.gov/departments-offices/police/online-services/red-light-enforcement/red-light-camera-locations",
+    "verified": {
+      "901": [
+        "2985cb0fb47c28e228583b09",
+        [
+          "CRAIN HWY",
+          "POINTER RIDGE DR"
+        ]
+      ],
+      "903": [
+        "c0ecccb5300fb8dd4f97ee65",
+        [
+          "ALLENTOWN RD",
+          "BRINKLEY RD"
+        ]
+      ],
+      "904": [
+        "40a3f3135397f8fc20c2a630",
+        [
+          "VETERANS PKWY",
+          "ANNAPOLIS RD"
+        ]
+      ],
+      "905": [
+        "9b312f43ab7ad62d85b3df21",
+        [
+          "RIVERDALE RD",
+          "64 AVE"
+        ]
+      ],
+      "907": [
+        "610eae6cdf97c1eac133d643",
+        [
+          "SILVER HILL RD",
+          "MARLBORO PIKE"
+        ]
+      ],
+      "908": [
+        "3763cddf22440d5392532fc1",
+        [
+          "CRAIN HWY",
+          "OLD INDIAN HEAD RD"
+        ]
+      ],
+      "911": [
+        "ea8fdba789b96c2074572176",
+        [
+          "SILVER HILL RD",
+          "MARLBORO PIKE"
+        ]
+      ],
+      "912": [
+        "ea1e2206749d58713129e11b",
+        [
+          "INDIAN HEAD HWY",
+          "FARMINGTON RD E"
+        ]
+      ],
+      "913": [
+        "3f4ad532cc0e0c1a451b6f61",
+        [
+          "CRAIN HWY",
+          "POINTER RIDGE DR"
+        ]
+      ],
+      "914": [
+        "bb5eca47373deea216875d7f",
+        [
+          "CRAIN HWY",
+          "S OSBORNE RD"
+        ]
+      ],
+      "915": [
+        "9d49fc300350e2d52c27cef2",
+        [
+          "EAST-WEST HWY",
+          "AGER RD"
+        ]
+      ],
+      "917": [
+        "437603391af96bc6765f43b0",
+        [
+          "CRAIN HWY",
+          "MCKENDREE RD"
+        ]
+      ],
+      "918": [
+        "23e1faa5b5d42fe887f3abc5",
+        [
+          "ADELPHI RD",
+          "RIGGS RD"
+        ]
+      ],
+      "919": [
+        "030d0c0acb308cb8f6cb4eda",
+        [
+          "SHERIFF RD",
+          "VILLAGE GREEN DR"
+        ]
+      ],
+      "920": [
+        "eb5aff4d34dc6e0f15b33f76",
+        [
+          "ANNAPOLIS RD",
+          "PRINCESS GARDEN PKWY"
+        ]
+      ],
+      "922": [
+        "5c67eeea6bc60cc7ca812651",
+        [
+          "MARLBORO PIKE",
+          "DONNELL DR"
+        ]
+      ],
+      "923": [
+        "b12a5effe00295bd659dcf6d",
+        [
+          "ALLENTOWN RD",
+          "TEMPLE HILL RD"
+        ]
+      ],
+      "924": [
+        "7f27d6e40020a3bff4f306fa",
+        [
+          "MARLBORO PIKE",
+          "BROOKS DR"
+        ]
+      ]
+    }
+  }
+}

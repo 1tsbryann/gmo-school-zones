@@ -1,6 +1,8 @@
 # GMO school zones
 
 [Explore coverage](https://1tsbryann.github.io/gmo-school-zones/) · [Signed editions](https://github.com/1tsbryann/gmo-school-zones/releases) · [Source checks](https://github.com/1tsbryann/gmo-school-zones/actions/workflows/database.yml) · [Source rights](notices/NOTICE.md)
+[Red-light camera coverage](https://1tsbryann.github.io/gmo-school-zones/cameras.html) · [Camera pipeline and source ledger](cameras/README.md)
+
 
 This project maintains offline school-road observations in the 50 US states and Washington, DC. Coverage varies substantially. Choose a state and county on the dashboard to see what is actually present. The [machine-readable report](https://1tsbryann.github.io/gmo-school-zones/report.json) includes numbers, collection dates and failures. The public project contains only the data pipeline, reporting site and redistributable data.
 

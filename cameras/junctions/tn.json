@@ -1,0 +1,473 @@
+{
+  "sources": [
+    {
+      "id": "us-tn",
+      "state": "TN",
+      "jurisdiction": "Knoxville",
+      "url": "https://knoxvilletnpolice.gov/bureau/red-light-cameras/",
+      "license": "Selected agency facts and US Census TIGER/Line 2026 public-domain junctions",
+      "date": "2026-12-30",
+      "unit": "approaches",
+      "reported": 28,
+      "countyFips": "47093",
+      "interval": 14,
+      "tigerSHA256": "fd440f9119729276a399d64f56aa5589b4287a9d836213a3f467bdb7ac0871d6",
+      "inventorySHA256": "6bff955a405485b18d7834ae64dc855d0deb83d11c99ab44428a6f4eb43b8ca8"
+    }
+  ],
+  "records": [
+    {
+      "source": "us-tn",
+      "label": "Western Ave & Ed Shouse Pkwy",
+      "heading": 270,
+      "status": "held",
+      "id": "9bbea045e5c96303c2",
+      "reason": "Ambiguous junction"
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike & Montvue Rd",
+      "heading": 90,
+      "status": "confirmed",
+      "id": "fef9aa69ec2a74f6ec",
+      "cluster": [
+        "415794435",
+        "423810204"
+      ],
+      "lat": 35.926794,
+      "lon": -84.042192,
+      "node": "415794435",
+      "edges": [
+        637311140,
+        639418278,
+        640165430,
+        657910720
+      ],
+      "streets": [
+        "Kingston Pike",
+        "Montvue Dr"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike & Montvue Rd",
+      "heading": 270,
+      "status": "confirmed",
+      "id": "ae5cf574b06804474f",
+      "cluster": [
+        "415794435",
+        "423810204"
+      ],
+      "lat": 35.926794,
+      "lon": -84.042192,
+      "node": "415794435",
+      "edges": [
+        637311140,
+        639418278,
+        640165430,
+        657910720
+      ],
+      "streets": [
+        "Kingston Pike",
+        "Montvue Dr"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "N Broadway St & Adair Dr",
+      "heading": 0,
+      "status": "confirmed",
+      "id": "9ba5f270a2c6107e75",
+      "lat": 36.024976,
+      "lon": -83.926708,
+      "node": "68122204",
+      "edges": [
+        42617320,
+        42617338,
+        42617343,
+        42617344
+      ],
+      "streets": [
+        "Adair Dr NE",
+        "N Broadway St"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Lovell Rd & Parkside Dr",
+      "heading": 0,
+      "status": "confirmed",
+      "id": "3b7a8d0bc0cbf496c4",
+      "lat": 35.900725,
+      "lon": -84.139881,
+      "node": "68134959",
+      "edges": [
+        42651936,
+        42651937,
+        604670476,
+        639436469
+      ],
+      "streets": [
+        "Lovell Rd",
+        "Parkside Dr"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Parkside Dr & Lovell Rd",
+      "heading": 90,
+      "status": "confirmed",
+      "id": "35af9e14eb5b00d898",
+      "lat": 35.900725,
+      "lon": -84.139881,
+      "node": "68134959",
+      "edges": [
+        42651936,
+        42651937,
+        604670476,
+        639436469
+      ],
+      "streets": [
+        "Lovell Rd",
+        "Parkside Dr"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike (Lht) & Montvue Rd",
+      "heading": 90,
+      "status": "held",
+      "id": "90a9c04e269c1e48f2",
+      "reason": "turn/ramp restriction"
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike (Lht) & Montvue Rd",
+      "heading": 270,
+      "status": "held",
+      "id": "a7b475cfcdcfcaea15",
+      "reason": "turn/ramp restriction"
+    },
+    {
+      "source": "us-tn",
+      "label": "Clinton Hwy & Callahan Dr",
+      "heading": 90,
+      "status": "held",
+      "id": "220d4822f3d0ba513b",
+      "reason": "No exact topology"
+    },
+    {
+      "source": "us-tn",
+      "label": "Clinton Hwy & Callahan Dr",
+      "heading": 270,
+      "status": "held",
+      "id": "d9d2d83536d7f3e153",
+      "reason": "No exact topology"
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike & N Gallaher View",
+      "heading": 90,
+      "status": "confirmed",
+      "id": "4932a30b2e7d517f51",
+      "lat": 35.923119,
+      "lon": -84.058968,
+      "node": "68120359",
+      "edges": [
+        42636915,
+        42675991,
+        604624661,
+        604624665
+      ],
+      "streets": [
+        "Kingston Pike",
+        "N Gallaher View Rd",
+        "S Gallaher View Rd"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike & N Gallaher View",
+      "heading": 270,
+      "status": "confirmed",
+      "id": "b7d18f711ea74c5368",
+      "lat": 35.923119,
+      "lon": -84.058968,
+      "node": "68120359",
+      "edges": [
+        42636915,
+        42675991,
+        604624661,
+        604624665
+      ],
+      "streets": [
+        "Kingston Pike",
+        "N Gallaher View Rd",
+        "S Gallaher View Rd"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike & Mabry Hood Rd",
+      "heading": 90,
+      "status": "confirmed",
+      "id": "557cd618efce02658a",
+      "lat": 35.903644,
+      "lon": -84.116906,
+      "node": "68118384",
+      "edges": [
+        42666645,
+        42677409,
+        42678861
+      ],
+      "streets": [
+        "Kingston Pike",
+        "Mabry Hood Rd"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike & Mabry Hood Rd",
+      "heading": 270,
+      "status": "confirmed",
+      "id": "83df643edbcca7217a",
+      "lat": 35.903644,
+      "lon": -84.116906,
+      "node": "68118384",
+      "edges": [
+        42666645,
+        42677409,
+        42678861
+      ],
+      "streets": [
+        "Kingston Pike",
+        "Mabry Hood Rd"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Western Ave & Copper Kettle St / Ball Camp Pike",
+      "heading": 90,
+      "status": "held",
+      "id": "9f33f02c8a1fd94929",
+      "reason": "Ambiguous junction"
+    },
+    {
+      "source": "us-tn",
+      "label": "Western Ave & Copper Kettle St / Ball Camp Pike",
+      "heading": 270,
+      "status": "held",
+      "id": "119fd68e4a835da662",
+      "reason": "Ambiguous junction"
+    },
+    {
+      "source": "us-tn",
+      "label": "N Cedar Bluff Rd & Park West Blvd / Executive Park Dr",
+      "heading": 0,
+      "status": "confirmed",
+      "id": "3c1beb50f7d09aea6f",
+      "lat": 35.91981,
+      "lon": -84.091595,
+      "node": "68117818",
+      "edges": [
+        42677806,
+        604624706,
+        640165458,
+        647265759
+      ],
+      "streets": [
+        "Executive Park Dr",
+        "N Cedar Bluff Rd",
+        "Park West Blvd"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "N Cedar Bluff Rd & Park West Blvd / Executive Park Dr",
+      "heading": 180,
+      "status": "confirmed",
+      "id": "a784ab783ec53ee188",
+      "lat": 35.91981,
+      "lon": -84.091595,
+      "node": "68117818",
+      "edges": [
+        42677806,
+        604624706,
+        640165458,
+        647265759
+      ],
+      "streets": [
+        "Executive Park Dr",
+        "N Cedar Bluff Rd",
+        "Park West Blvd"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike & Walker Springs Rd",
+      "heading": 90,
+      "status": "confirmed",
+      "id": "d8694b3a107a79af9c",
+      "lat": 35.921383,
+      "lon": -84.06493,
+      "node": "68120345",
+      "edges": [
+        42614692,
+        42636915,
+        42677521
+      ],
+      "streets": [
+        "Kingston Pike",
+        "Walker Springs Rd"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike & Walker Springs Rd",
+      "heading": 270,
+      "status": "confirmed",
+      "id": "c0d62e83fb34a4815f",
+      "lat": 35.921383,
+      "lon": -84.06493,
+      "node": "68120345",
+      "edges": [
+        42614692,
+        42636915,
+        42677521
+      ],
+      "streets": [
+        "Kingston Pike",
+        "Walker Springs Rd"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Parkside Dr & Turkey Cove Ln",
+      "heading": 90,
+      "status": "confirmed",
+      "id": "b77e5e32152e3538f4",
+      "lat": 35.900053,
+      "lon": -84.158087,
+      "node": "402815490",
+      "edges": [
+        640165064,
+        640165694,
+        647259896
+      ],
+      "streets": [
+        "Parkside Dr",
+        "Turkey Cove Ln"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Parkside Dr & Turkey Cove Ln",
+      "heading": 270,
+      "status": "confirmed",
+      "id": "418fc05c8ebeafb5e2",
+      "lat": 35.900053,
+      "lon": -84.158087,
+      "node": "402815490",
+      "edges": [
+        640165064,
+        640165694,
+        647259896
+      ],
+      "streets": [
+        "Parkside Dr",
+        "Turkey Cove Ln"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike & Ebenezer Rd Sw",
+      "heading": 90,
+      "status": "confirmed",
+      "id": "0b35b2970bc4eb3bb1",
+      "lat": 35.913573,
+      "lon": -84.079648,
+      "node": "68118016",
+      "edges": [
+        42611513,
+        42611514,
+        42611515
+      ],
+      "streets": [
+        "Ebenezer Rd",
+        "Kingston Pike"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Kingston Pike & Ebenezer Rd Sw",
+      "heading": 270,
+      "status": "confirmed",
+      "id": "d1145bb38bdc5076ed",
+      "lat": 35.913573,
+      "lon": -84.079648,
+      "node": "68118016",
+      "edges": [
+        42611513,
+        42611514,
+        42611515
+      ],
+      "streets": [
+        "Ebenezer Rd",
+        "Kingston Pike"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "Gallaher View Rd Nw & Bridgedale Dr",
+      "heading": 0,
+      "status": "held",
+      "id": "b0047083f4256c3e9c",
+      "reason": "No exact topology"
+    },
+    {
+      "source": "us-tn",
+      "label": "Western Ave & I-640 / I-75 Sb Offramp",
+      "heading": 90,
+      "status": "held",
+      "id": "208bfc9921d5ea220f",
+      "reason": "turn/ramp restriction"
+    },
+    {
+      "source": "us-tn",
+      "label": "Chapman Hwy & Stone Rd",
+      "heading": 270,
+      "status": "confirmed",
+      "id": "25e27fb265d3b6d250",
+      "lat": 35.927733,
+      "lon": -83.893745,
+      "node": "68127179",
+      "edges": [
+        42625051,
+        42625053,
+        42625054
+      ],
+      "streets": [
+        "Chapman Hwy",
+        "Stone Rd SW"
+      ]
+    },
+    {
+      "source": "us-tn",
+      "label": "N Gallaher View Rd Nw & Walbrook Dr",
+      "heading": 180,
+      "status": "confirmed",
+      "id": "87c264001d3c4a19a2",
+      "lat": 35.925681,
+      "lon": -84.059208,
+      "node": "68120354",
+      "edges": [
+        42675998,
+        657925126
+      ],
+      "streets": [
+        "N Gallaher View Rd",
+        "Walbrook Dr"
+      ]
+    }
+  ]
+}

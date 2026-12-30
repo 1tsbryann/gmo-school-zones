@@ -1,0 +1,234 @@
+{
+  "sources": [
+    {
+      "id": "us-hi",
+      "state": "HI",
+      "jurisdiction": "Honolulu",
+      "url": "https://hidot.hawaii.gov/highways/safety-camera-systems/red-light-safety-program/",
+      "license": "Selected agency facts and US Census TIGER/Line 2026 public-domain junctions",
+      "date": "2026-12-30",
+      "unit": "intersections",
+      "reported": 10,
+      "countyFips": "15003",
+      "interval": 14,
+      "tigerSHA256": "0e4701614406817c0ad666fe7d819855ce05e4330824eb14795e06eb63df0c6e",
+      "inventorySHA256": "1ef056a6b8235cb574000d45112f5fa7ffe68710c292bd8a285f16cec2ec7e9f"
+    }
+  ],
+  "records": [
+    {
+      "source": "us-hi",
+      "label": "Vineyard & Palama",
+      "heading": null,
+      "status": "confirmed",
+      "id": "e9a56eb32cd2abc4db",
+      "cluster": [
+        "404172867",
+        "55572737"
+      ],
+      "lat": 21.323523,
+      "lon": -157.86475,
+      "node": "404172867",
+      "edges": [
+        203235497,
+        616636372,
+        649805003
+      ],
+      "streets": [
+        "N Vineyard Blvd",
+        "Palama St"
+      ]
+    },
+    {
+      "source": "us-hi",
+      "label": "Vineyard & Liliha",
+      "heading": null,
+      "status": "confirmed",
+      "id": "b795bca330c6df5d91",
+      "cluster": [
+        "408556754",
+        "55572833"
+      ],
+      "lat": 21.319976,
+      "lon": -157.862068,
+      "node": "408556754",
+      "edges": [
+        616636812,
+        616636813,
+        616636818
+      ],
+      "streets": [
+        "Liliha St",
+        "N Vineyard Blvd"
+      ]
+    },
+    {
+      "source": "us-hi",
+      "label": "Vineyard & Nuuanu",
+      "heading": null,
+      "status": "confirmed",
+      "id": "e3f58810047d5aa156",
+      "lat": 21.314391,
+      "lon": -157.857828,
+      "node": "55572892",
+      "edges": [
+        203236128,
+        203236174,
+        607820518
+      ],
+      "streets": [
+        "N Vineyard Blvd",
+        "Nuuanu Ave",
+        "S Vineyard Blvd"
+      ]
+    },
+    {
+      "source": "us-hi",
+      "label": "Pali & Vineyard",
+      "heading": null,
+      "status": "confirmed",
+      "id": "0c05e6b5a3f04d4def",
+      "cluster": [
+        "404355698",
+        "404355700",
+        "404357475",
+        "55573075"
+      ],
+      "lat": 21.312832,
+      "lon": -157.856582,
+      "node": "404355698",
+      "edges": [
+        607820518,
+        607820519,
+        607820520,
+        607824307
+      ],
+      "streets": [
+        "Pali Hwy",
+        "S Vineyard Blvd"
+      ]
+    },
+    {
+      "source": "us-hi",
+      "label": "Pali & School",
+      "heading": null,
+      "status": "confirmed",
+      "id": "79aaa899c62857302e",
+      "cluster": [
+        "406833470",
+        "55573071"
+      ],
+      "lat": 21.31484,
+      "lon": -157.854377,
+      "node": "406833470",
+      "edges": [
+        612653729,
+        612653730,
+        612653732,
+        616637272
+      ],
+      "streets": [
+        "Pali Hwy",
+        "S School St"
+      ]
+    },
+    {
+      "source": "us-hi",
+      "label": "Likelike & School",
+      "heading": null,
+      "status": "confirmed",
+      "id": "99a3afac340c4e41d2",
+      "lat": 21.336343,
+      "lon": -157.869772,
+      "node": "55572086",
+      "edges": [
+        607813656,
+        649807003,
+        657048645
+      ],
+      "streets": [
+        "Likelike Hwy",
+        "N School St"
+      ]
+    },
+    {
+      "source": "us-hi",
+      "label": "Ward & King",
+      "heading": null,
+      "status": "confirmed",
+      "id": "7017c65f60e324f5bd",
+      "lat": 21.302004,
+      "lon": -157.850181,
+      "node": "55573457",
+      "edges": [
+        203236562,
+        203236575,
+        652221923,
+        652221928
+      ],
+      "streets": [
+        "S King St",
+        "Ward Ave"
+      ]
+    },
+    {
+      "source": "us-hi",
+      "label": "Kapiolani & Kamakee",
+      "heading": null,
+      "status": "confirmed",
+      "id": "7431a53281d2b6c32f",
+      "lat": 21.296337,
+      "lon": -157.849842,
+      "node": "55573478",
+      "edges": [
+        203236588,
+        203260908,
+        203260910
+      ],
+      "streets": [
+        "Kamakee St",
+        "Kapiolani Blvd"
+      ]
+    },
+    {
+      "source": "us-hi",
+      "label": "Beretania & Piikoi",
+      "heading": null,
+      "status": "confirmed",
+      "id": "b2efa2dc9f27cb5fa1",
+      "lat": 21.301588,
+      "lon": -157.843234,
+      "node": "55573500",
+      "edges": [
+        203237363,
+        203237364,
+        203237365,
+        625066449
+      ],
+      "streets": [
+        "Piikoi St",
+        "S Beretania St"
+      ]
+    },
+    {
+      "source": "us-hi",
+      "label": "McCully & Algaroba",
+      "heading": null,
+      "status": "confirmed",
+      "id": "26ba40668a40218f82",
+      "lat": 21.294097,
+      "lon": -157.830427,
+      "node": "55574282",
+      "edges": [
+        203241631,
+        203241652,
+        203241654,
+        203241655
+      ],
+      "streets": [
+        "Algaroba St",
+        "Mc Cully St"
+      ]
+    }
+  ]
+}

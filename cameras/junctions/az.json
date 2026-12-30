@@ -1,0 +1,359 @@
+{
+  "sources": [
+    {
+      "id": "us-az",
+      "state": "AZ",
+      "jurisdiction": "Mesa",
+      "url": "https://www.mesaaz.gov/Public-Safety/Mesa-Police/About-Mesa-Police/Photo-Safety-Program",
+      "license": "Selected agency facts and US Census TIGER/Line 2026 public-domain junctions",
+      "date": "2026-12-30",
+      "unit": "intersections",
+      "reported": 18,
+      "countyFips": "04013",
+      "interval": 14,
+      "tigerSHA256": "ced3c4679f08534d09b33c47dc1a4e3caa2046f8a3f686cecebd9b1a038d39ff",
+      "inventorySHA256": "628278c887de0e6571bada9cd32cc916424393a82e11a8f26fe99b2f2ac80021"
+    }
+  ],
+  "records": [
+    {
+      "source": "us-az",
+      "label": "Alma School & Guadalupe",
+      "heading": null,
+      "status": "confirmed",
+      "id": "d15a6c3e1732070320",
+      "lat": 33.364232,
+      "lon": -111.859085,
+      "node": "88008949",
+      "edges": [
+        128241599,
+        128241600,
+        128924335,
+        128924336
+      ],
+      "streets": [
+        "S Alma School Rd",
+        "W Guadalupe Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Broadway & Stapley",
+      "heading": null,
+      "status": "confirmed",
+      "id": "326b0e3f02b4daeef1",
+      "lat": 33.407922,
+      "lon": -111.805329,
+      "node": "88012315",
+      "edges": [
+        128245512,
+        128245513,
+        128245515,
+        637414642
+      ],
+      "streets": [
+        "E Broadway Rd",
+        "S Stapley Dr"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Broadway & Extension",
+      "heading": null,
+      "status": "confirmed",
+      "id": "96b4c282dc7865d2b6",
+      "lat": 33.407736,
+      "lon": -111.848375,
+      "node": "88003207",
+      "edges": [
+        128234360,
+        128234645,
+        128234646,
+        128234647
+      ],
+      "streets": [
+        "S Extension Rd",
+        "W Broadway Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Country Club & Southern",
+      "heading": null,
+      "status": "confirmed",
+      "id": "b1ac38042e3802b2e4",
+      "lat": 33.39333,
+      "lon": -111.840053,
+      "node": "88003706",
+      "edges": [
+        128235328,
+        128815086,
+        243919525,
+        655465496
+      ],
+      "streets": [
+        "S Country Club Dr",
+        "W Southern Ave"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Country Club & University",
+      "heading": null,
+      "status": "confirmed",
+      "id": "7ebb1097a7ff14f821",
+      "lat": 33.422376,
+      "lon": -111.839944,
+      "node": "88003869",
+      "edges": [
+        128234824,
+        128234861,
+        128234862,
+        128234863
+      ],
+      "streets": [
+        "N Country Club Dr",
+        "W University Dr"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Ellsworth & Pecos",
+      "heading": null,
+      "status": "held",
+      "id": "ab0a15d0e725c02e9d",
+      "reason": "Ambiguous junction"
+    },
+    {
+      "source": "us-az",
+      "label": "Guadalupe & Carriage",
+      "heading": null,
+      "status": "held",
+      "id": "b58479f8bb46db5642",
+      "reason": "No exact topology"
+    },
+    {
+      "source": "us-az",
+      "label": "Gilbert & Baseline",
+      "heading": null,
+      "status": "confirmed",
+      "id": "b6613e393493eabdb6",
+      "lat": 33.379012,
+      "lon": -111.788354,
+      "node": "88013456",
+      "edges": [
+        128312056,
+        653176504,
+        653303950,
+        657442480
+      ],
+      "streets": [
+        "E Baseline Rd",
+        "N Gilbert Rd",
+        "S Gilbert Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Gilbert & McKellips",
+      "heading": null,
+      "status": "confirmed",
+      "id": "180ecb4c3e88687397",
+      "lat": 33.45176,
+      "lon": -111.787647,
+      "node": "88011263",
+      "edges": [
+        128244692,
+        128331151,
+        128824225,
+        128930409
+      ],
+      "streets": [
+        "E McKellips Rd",
+        "N Gilbert Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Greenfield & Main",
+      "heading": null,
+      "status": "confirmed",
+      "id": "e6223e621b0430f29b",
+      "lat": 33.415498,
+      "lon": -111.736395,
+      "node": "88014934",
+      "edges": [
+        128249308,
+        128249310,
+        128249311,
+        128249318
+      ],
+      "streets": [
+        "E Main St",
+        "N Greenfield Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Power & Broadway",
+      "heading": null,
+      "status": "confirmed",
+      "id": "6f4f0fb29d73110e82",
+      "lat": 33.408595,
+      "lon": -111.684554,
+      "node": "88017123",
+      "edges": [
+        128252458,
+        629131098,
+        642657216,
+        657522973
+      ],
+      "streets": [
+        "E Broadway Rd",
+        "S Power Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Power & Hampton",
+      "heading": null,
+      "status": "confirmed",
+      "id": "fe5bf40b6b1ea8b8e9",
+      "lat": 33.390402,
+      "lon": -111.684782,
+      "node": "88028434",
+      "edges": [
+        128366997,
+        128380790,
+        128965192,
+        642857997
+      ],
+      "streets": [
+        "E Hampton Ave",
+        "Hampton Ave",
+        "S Power Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Power & McKellips",
+      "heading": null,
+      "status": "confirmed",
+      "id": "a7f3cea7866f813aa2",
+      "lat": 33.451669,
+      "lon": -111.68413,
+      "node": "88016813",
+      "edges": [
+        128251345,
+        128251383,
+        128967455,
+        647665842
+      ],
+      "streets": [
+        "E McKellips Rd",
+        "N Power Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Power & Southern",
+      "heading": null,
+      "status": "confirmed",
+      "id": "10abc146d4b89158ec",
+      "lat": 33.39398,
+      "lon": -111.684732,
+      "node": "88017957",
+      "edges": [
+        128341525,
+        128366997,
+        128380795,
+        128965088
+      ],
+      "streets": [
+        "E Southern Ave",
+        "S Power Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Power & Main",
+      "heading": null,
+      "status": "confirmed",
+      "id": "25a6378d235787cf56",
+      "lat": 33.415675,
+      "lon": -111.684516,
+      "node": "88017664",
+      "edges": [
+        128252433,
+        128252434,
+        128252435,
+        128252442
+      ],
+      "streets": [
+        "E Main St",
+        "N Power Rd",
+        "S Power Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Southern & Higley",
+      "heading": null,
+      "status": "confirmed",
+      "id": "9791cbd54de6297e2f",
+      "lat": 33.393853,
+      "lon": -111.719336,
+      "node": "88015969",
+      "edges": [
+        128812874,
+        128925489,
+        128925966,
+        128965499
+      ],
+      "streets": [
+        "E Southern Ave",
+        "S Higley Rd"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "Southern & Stapley",
+      "heading": null,
+      "status": "confirmed",
+      "id": "65cbebc397bc68fbdc",
+      "lat": 33.393372,
+      "lon": -111.805445,
+      "node": "88012419",
+      "edges": [
+        128245898,
+        128246005,
+        128246006,
+        128246053
+      ],
+      "streets": [
+        "E Southern Ave",
+        "S Stapley Dr"
+      ]
+    },
+    {
+      "source": "us-az",
+      "label": "University & Mesa Dr",
+      "heading": null,
+      "status": "confirmed",
+      "id": "7a766cfda1a7f50e40",
+      "lat": 33.422376,
+      "lon": -111.822872,
+      "node": "88004068",
+      "edges": [
+        128235102,
+        128235103,
+        128235104,
+        128245133
+      ],
+      "streets": [
+        "E University Dr",
+        "N Mesa Dr"
+      ]
+    }
+  ]
+}

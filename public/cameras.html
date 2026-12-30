@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153d37">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; connect-src https://raw.githubusercontent.com; form-action 'none'">
+<title>Red-light cameras · GMO Maps</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="school.css">
+<link rel="stylesheet" href="cameras.css">
+<script src="cameras.js" defer></script>
+</head>
+<body>
+<header><div class="frame">
+  <a class="brand" href="./"><img src="mark.svg" alt="" width="39" height="39"><span>GMO <b>Maps</b></span></a>
+  <nav><a href="./">School zones</a><a href="#sources">Sources</a><a href="#data">Downloads</a></nav>
+  <a class="outside" href="https://github.com/1tsbryann/gmo-school-zones/tree/main/cameras">Method ↗</a>
+</div></header>
+<main class="frame">
+<section class="intro"><div><p class="eyebrow">United States · Signed supplement</p>
+<h1>Red-light cameras</h1><p class="introtext">Agency reports matched to road locations. Counts exclude the app’s other camera sources.</p></div>
+<div class="statusbox"><span id="status" role="status">Checking publication</span><span id="version"></span></div></section>
+<div class="camera-grid" id="stats"></div>
+<p class="muted" id="explanation">Intersection totals are estimates. An approach is a direction of travel at a junction. Neither counts physical cameras. Reports cannot tell you whether a camera is operating now.</p>
+<section class="card-rl" id="sources">
+<div class="filters"><h2>Coverage by publisher</h2>
+<select aria-label="State or territory" id="area"><option value="">All states and territories</option></select>
+<input type="search" placeholder="Find a publisher" aria-label="Filter publishers" id="filter"></div>
+<p id="context" class="muted"></p>
+<div class="scroll-rl"><table><thead><tr><th>Agency area</th><th>Reviewed</th><th>Reported</th><th>Sites</th><th>Directions</th><th>Evidence and holds</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="card-rl" id="data"><h2>Coverage gaps and downloads</h2>
+<p id="gaps"></p>
+<p id="health"></p>
+<p><a href="https://raw.githubusercontent.com/1tsbryann/gmo-school-zones/redlight-v1/jurisdictions.csv">National jurisdiction ledger</a> ·
+<a href="https://github.com/1tsbryann/gmo-school-zones/blob/main/cameras/florida/jurisdictions.csv">Florida programs</a> ·
+<a href="https://github.com/1tsbryann/gmo-school-zones/tree/redlight-v1">Signed packages and evidence</a> ·
+<a href="https://github.com/1tsbryann/gmo-school-zones/blob/main/cameras/national/NOTICE.md">Credits and terms</a> ·
+<a href="https://github.com/1tsbryann/gmo-school-zones/actions/workflows/redline.yml">Collection log</a></p>
+<p class="muted">A missing entry means coverage is unknown. Planned, ambiguous, expired and retired entries stay outside warnings. Several agencies can document the same junction. A named direction alone does not qualify for a directional warning.</p>
+</section>
+</main></body></html>
