@@ -11,6 +11,12 @@ from common import ROOT, load, metres
 LOW = re.compile(r"(?:10|15|20|25)\s*mph\s*@\s*(.*)", re.I)
 CLOCK = re.compile(r"(?<!\d)([01]?\d|2[0-3]):([0-5]\d)\s*-\s*([01]?\d|2[0-3]):([0-5]\d)(?!\d)")
 
+# OpenStreetMap opening_hours permits PH and SH on the same object, including separate "off"
+# clauses. Require an explicit school-holiday exclusion. Public holidays alone are insufficient.
+HOLIDAY_OFF = re.compile(
+    r";\s*(?:sh|ph\s*,\s*sh|sh\s*,\s*ph|ph\s+off\s*[;,]\s*sh|sh\s+off\s*[;,]\s*ph)\s+off\s*$"
+)
+
 
 def signal(value):
     m = LOW.fullmatch(value.strip())
@@ -34,10 +40,10 @@ def signal(value):
         and any(690 <= a <= 1020 and b <= 1140 for a, b in periods)
     ):
         return
-    rest = CLOCK.sub("", text)
-    holidays = re.search(r";\s*(?:ph\s*,\s*)?sh\s+off\s*$", rest)
-    if holidays:
-        rest = rest[: holidays.start()]
+    # Check the literal suffix before removing clock ranges. A holiday with its own hours
+    # must never be mistaken for an all-day exclusion.
+    holidays = HOLIDAY_OFF.search(text)
+    rest = CLOCK.sub("", text[: holidays.start()] if holidays else text)
     if not re.fullmatch(r"(?:(?:mo|tu|we|th|fr)|[-,;\s])*", rest):
         return
     return "school-holidays" if holidays else "split"

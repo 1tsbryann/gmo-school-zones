@@ -27,6 +27,49 @@ class Cautions(unittest.TestCase):
         ]:
             self.assertIsNone(screen.signal(s))
 
+    def test_separate_holiday_clauses_are_caution_evidence_only(self):
+        prefix = "20 mph @ (Mo-Fr 07:15-08:30, 14:30-15:45; "
+        for clause in ("PH,SH off", "SH, PH off", "PH off; SH off", "SH off;PH off",
+                       "PH off, SH off", "SH off,PH off", "SH off"):
+            with self.subTest(clause=clause):
+                tag = prefix + clause + ")"
+                self.assertEqual(screen.signal(tag), "school-holidays")
+                tags = dict(name="A Road", highway="secondary")
+                tags["maxspeed:backward:conditional"] = tag
+                self.assertIsNone(community.classify(tags))
+                result = community.classify(tags, screen_timed=True)
+                self.assertEqual(result[1:3], ("reverse", "conditional"))
+                self.assertEqual(result[4], "school-holidays")
+                self.assertIsNone(community.classify({**tags, "bridge": "yes"}, screen_timed=True))
+        for clause in ("PH off", "PH off; SH on", "PH off SH off", "SH off; SH off", "SH 10:00-11:00 off",
+                       "PH 10:00-11:00 off; SH off", "SH off; PH off; wet", "PH off; SH off; Su"):
+            with self.subTest(clause=clause):
+                self.assertIsNone(screen.signal(prefix + clause + ")"))
+
+    def test_school_holiday_exception_still_needs_campus_and_road_support(self):
+        tags = {
+            "name": "A Street",
+            "highway": "secondary",
+            "maxspeed:conditional": "15 mph @ (Mo-Fr 07:30-08:20,14:30-15:20; PH off; SH off)",
+        }
+        way = community.classify(tags, screen_timed=True)
+        self.assertIsNotNone(way)
+        areas = type("Area", (), {"names": {"12001": "Example"}, "locate": lambda _, line: "12001"})()
+        held = []
+        args = ({123: ([1, 2], way, 1)}, {1: [270000000, -800000000], 2: [270004000, -800000000]},
+                areas, 20801, 20800, "FL")
+        with patch("screen.near", return_value={}):
+            self.assertEqual(community.assemble(*args, held)[0], [])
+            self.assertEqual(held, [["12001", 123, "school-holidays"]])
+        with patch("screen.near", return_value={"site": (75, ("1", "A", "ST"), "12001")}):
+            rows, _ = community.assemble(*args)
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual(row["class"], "community")
+        self.assertEqual(row["evidence"]["support"]["site"], "site")
+        self.assertTrue(row["evidence"]["support"]["streetMatch"])
+        self.assertFalse({"mph", "verified", "rule", "times", "ordinary"} & row.keys())
+
     def test_evidence_and_direction(self):
         base = {"name": "A Rd", "highway": "primary", "maxspeed:forward:conditional": SCHEDULE}
         self.assertIsNone(community.classify(base))
