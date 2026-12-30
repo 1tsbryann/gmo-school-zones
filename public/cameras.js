@@ -41,9 +41,36 @@ function render(doc) {
     el('progress').textContent = count(d.arcgis) + ' ArcGIS items and ' + count(d.socrata) +
       ' Socrata entries screened. ' + count(d.reviewLinks) + ' links in the research queue, including ' +
       count(d.agencyLinks) + ' from government sites. These may include unrelated or non-US sources. They do not trigger warnings.'
+    if (d.inventoryAssessments && d.governmentMethods && el('assess')) {
+      el('assess').hidden = false
+      const item = (list, label, number) => {
+        add(el(list),'dt',label)
+        add(el(list),'dd',count(number))
+      }
+      const labels = {
+        known:'Already registered', duplicate:'Related or duplicate map', review:'Point data to verify',
+        mixed:'Mixed camera types', geography:'Location needs review', secondary:'Secondary or unclear source',
+        stale:'Age or status needs review', restricted:'Access or reuse concern', unavailable:'Metadata unavailable',
+        deferred:'Pending check', nonpoint:'No point layer', roster:'Possible agency list', page:'Page to review'
+      }
+      const reasons = {DNS:'No DNS address',Certificate:'Certificate rejected',Connection:'Connection failed',
+        Timeout:'Timed out',TLS:'TLS error',CrawlDelay:'Long crawl delay',RobotsDenied:'Disallowed by robots.txt',
+        OffsiteRedirect:'Redirect to another site', RedirectLoop:'Redirect loop', AliasRedirect:'Change of host',
+        InvalidMarkup:'Unreadable page', InvalidRobots:'Unreadable robots.txt', ConnectionRefused:'Connection refused',
+        RemoteDisconnected:'Site disconnected',RedirectPath:'Redirect path changed'}
+      const order = o => Object.entries(o).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0]))
+      for (const [k,n] of order(d.inventoryAssessments)) item('assessments',labels[k] || k,n)
+      item('origins','Sitemaps read',d.governmentMethods.sitemap || 0)
+      item('origins','Homepage only',d.governmentMethods.homepage || 0)
+      if (d.governmentMethods.unspecified) item('origins','Other checks',d.governmentMethods.unspecified)
+      el('failure-count').textContent = count(d.governmentFailed) + ' unavailable or deferred'
+      for (const [k,n] of order(d.governmentOutcomes)) item('reasons',reasons[k] || (/^\d+$/.test(k) ? 'HTTP '+k : k),n)
+      el('audit-summary').textContent = count(d.inventoryProcessed) + ' of ' + count(d.possibleInventories) +
+        ' inventory leads classified. A map can repeat another dataset or combine several camera types. New sources require confirmation of the operator, reuse rights, current status and road locations.'
+    }
     el('research-health').textContent = count(d.governmentExamined) + ' of ' + count(d.governmentPool) +
       ' eligible .gov domains attempted, including ' + count(d.governmentFailed) + ' unavailable or deferred. ' +
-      count(d.governmentAttempts) + ' attempted in this run. ' + count(d.expiring) + (d.expiring === 1 ? ' source has' : ' sources have') + ' records expiring within 14 days.' + (d.errors.length ? ' Checks held: ' + d.errors.join(', ') + '.' : '')
+      count(d.governmentAttempts) + ' attempted in this run. ' + (d.governmentRetried ? count(d.governmentRecovered) + ' of ' + count(d.governmentRetried) + ' previous failures recovered. ' : '') + count(d.expiring) + (d.expiring === 1 ? ' source has' : ' sources have') + ' records expiring within 14 days.' + (d.errors.length ? ' Checks held: ' + d.errors.join(', ') + '.' : '')
   }
   const key = new URL(location.href).searchParams.get('area')
   if (states.includes(key)) el('area').value = key

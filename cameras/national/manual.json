@@ -176,5 +176,39 @@
         ]
       ]
     }
+  },
+  "nat-sj": {
+    "source": "https://www.sanjoseca.gov/Home/Components/News/News/6938/4699",
+    "reviewed": "2026-12-30",
+    "operation": "https://www.sanjoseca.gov/Home/Components/News/News/7195/5104",
+    "pilot": "https://www.sanjoseca.gov/your-government/departments-offices/transportation/projects/red-light-running-camera-system",
+    "reviewThrough": "2027-01-08",
+    "roads": {
+      "MONTEREY RD": "MONTEREY HWY",
+      "BRANHAM LN": "BRANHAM LN E",
+      "THIRD ST": "3 ST"
+    },
+    "rows": [
+      [
+        "Leigh Ave",
+        "Parkmoor Ave",
+        "SB"
+      ],
+      [
+        "Monterey Rd",
+        "Branham Lane",
+        "SB"
+      ],
+      [
+        "Keyes St",
+        "Third St",
+        "WB"
+      ],
+      [
+        "Bascom Ave",
+        "Camden Ave",
+        "NB"
+      ]
+    ]
   }
 }

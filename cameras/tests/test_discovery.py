@@ -216,7 +216,8 @@ class SearchTests(unittest.TestCase):
                 ("echo", "URLError"),
             )
         }
-        checks["delta.gov"]["parser"] = 2
+        checks["delta.gov"]["parser"] = d.CIVIC_PARSER
+        checks["echo.gov"]["parser"] = d.CIVIC_PARSER
         self.assertEqual(
             d.priority({h: ["FL", "City of Atlantis"] for h in checks}, checks, [], 20817, 144),
             ["alpha.gov"],

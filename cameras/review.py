@@ -136,6 +136,137 @@ def renewals(folder, data, report):
     return expiring
 
 
+def gov_summary(folder, civic):
+    checks = civic.get("checks", {})
+    scanned = set(civic.get("scanned", []))
+    recovered = set(civic.get("recovered", []))
+    previous = civic.get("previousErrors", {})
+    counts = collections.Counter()
+    methods = collections.Counter()
+    recovered_by = collections.Counter()
+    rows = []
+    for host, check in sorted(checks.items()):
+        code = check.get("error", "")
+        if code:
+            counts[{"gaierror": "DNS", "TimeoutError": "Timeout"}.get(code, code)] += 1
+        else:
+            kind = check.get("method", "unspecified")
+            methods[kind] += 1
+            if host in recovered:
+                recovered_by[kind] += 1
+        rows.append(
+            (
+                host,
+                check.get("method", "") if not code else "",
+                code or "ok",
+                date(check["checked"]),
+                date(check["success"]) if check.get("success") else "",
+                date(check["next"]) if check.get("next") else "",
+                len(check.get("links", {})),
+                "yes" if host in scanned else "no",
+                previous.get(host, ""),
+                "yes" if host in recovered else "no",
+                " ".join(check.get("issues", [])),
+                check.get("failedAt", "") if code else "",
+            )
+        )
+    table(
+        folder / "government.csv",
+        [
+            "domain",
+            "method",
+            "outcome",
+            "checked",
+            "last_read",
+            "next_due",
+            "retained_links",
+            "checked_this_run",
+            "previous_problem",
+            "recovered_this_run",
+            "limitations",
+            "failure_stage",
+        ],
+        rows,
+    )
+    return dict(
+        governmentOutcomes=dict(counts),
+        governmentMethods=dict(methods),
+        governmentRecovered=len(recovered),
+        governmentRecoveryMethods=dict(recovered_by),
+        governmentRetried=len(scanned & previous.keys()),
+    )
+
+
+def screening_summary(folder, discovery, leads):
+    screen = discovery.get("screening", {})
+    checks = screen.get("checks", {})
+    counts = collections.Counter()
+    rows = []
+
+    def flag(data, key):
+        return ("yes" if data[key] else "no") if isinstance(data.get(key), bool) else ""
+
+    for kind, category, fmt, st, agency, url, *_ in leads:
+        if category != "inventory":
+            continue
+        check = checks.get(url, {})
+        status = check.get("status", "deferred")
+        counts[status] += 1
+        rows.append(
+            (
+                status,
+                check.get("reason", "Not yet screened"),
+                st or check.get("state", ""),
+                agency,
+                kind,
+                fmt,
+                url,
+                check.get("publisher", ""),
+                check.get("rights", ""),
+                check.get("shape", ""),
+                flag(check, "directionField"),
+                flag(check, "statusField"),
+                check.get("county", ""),
+                check.get("modified", ""),
+                check.get("comparedRows", ""),
+                check.get("nearKnown", ""),
+                date(check["checked"]) if check.get("checked") else "",
+                date(check["next"]) if check.get("next") else "",
+            )
+        )
+    table(
+        folder / "screening.csv",
+        [
+            "assessment",
+            "reason",
+            "state_hint",
+            "agency",
+            "catalog",
+            "format",
+            "link",
+            "publisher_hint",
+            "terms_hint",
+            "geometry_hint",
+            "direction_field",
+            "status_field",
+            "county_hint",
+            "metadata_modified",
+            "point_rows_checked",
+            "within_40m_of_existing",
+            "checked",
+            "next_due",
+        ],
+        sorted(
+            rows,
+            key=lambda r: (r[0] not in ("review", "roster", "mixed"), r[2] != "FL", r[0], r[2], r[6]),
+        ),
+    )
+    return dict(
+        inventoryAssessments=dict(counts),
+        inventoryProcessed=sum(counts.values()) - counts["deferred"] - counts["unavailable"],
+    )
+
+
 def write(folder, data, report):
     expiring = renewals(folder, data, report)
     d = data.get("discovery", {})
@@ -203,6 +334,8 @@ def write(folder, data, report):
         rows,
     )
     return dict(
+        **gov_summary(folder, civic),
+        **screening_summary(folder, d, leads),
         expiring=expiring,
         arcgis=arc.get("total", 0),
         socrata=soc.get("total", 0),

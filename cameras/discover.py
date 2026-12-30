@@ -238,8 +238,9 @@ def safe_url(url, domain):
         and not p.fragment
         and len(url) <= 360
         and re.fullmatch(r"/[a-zA-Z0-9._~%/-]*", p.path)
+        and not p.path.startswith("//")
         and ".." not in up.unquote(p.path)
-        and not re.search("%(?:0|2f|5c)", p.path, re.I),
+        and not re.search("%(?:0|1|25|2f|5c|7f)", p.path, re.I),
         "outside civic origin",
     )
     return url
@@ -248,6 +249,35 @@ def safe_url(url, domain):
 class LocalOnly(req.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
+
+
+class CivicIssue(ValueError):
+    """Only constant reason codes from the collector are exposed to the public."""
+
+
+def issue(exc):
+    import ssl
+
+    if isinstance(exc, HTTPError):
+        return str(exc.code)
+    if isinstance(exc, CivicIssue):
+        return str(exc)
+    reason = getattr(exc, "reason", exc)
+    if isinstance(reason, socket.gaierror):
+        return "DNS"
+    if isinstance(reason, ssl.SSLCertVerificationError):
+        return "Certificate"
+    if isinstance(reason, ssl.SSLError):
+        return "TLS"
+    if isinstance(reason, TimeoutError):
+        return "Timeout"
+    if isinstance(reason, ConnectionRefusedError):
+        return "ConnectionRefused"
+    if isinstance(reason, OSError):
+        return "Connection"
+    if isinstance(exc, (ElementTree.ParseError, ValueError)):
+        return "InvalidMarkup"
+    return "RequestFailed"
 
 
 def civic_fetch(domain):
@@ -260,25 +290,56 @@ def civic_fetch(domain):
             safe_url(url, domain)
             host = up.urlsplit(url).hostname
             addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
-            require(
-                addresses and all(ipaddress.ip_address(a[4][0]).is_global for a in addresses),
-                "nonpublic address",
-            )
-            time.sleep(max(0, getattr(fetch, "delay", 1.1) + last - time.monotonic()))
+            if not addresses or not all(
+                ip.is_global and not ip.is_multicast
+                for ip in (ipaddress.ip_address(a[4][0]) for a in addresses)
+            ):
+                raise CivicIssue("NonPublicAddress")
+            time.sleep(max(0, fetch.delay + last - time.monotonic()))
             last = time.monotonic()
+            robots = up.urlsplit(url).path == "/robots.txt"
             try:
-                return request(url, 3_000_000, 6, opener.open), url
+                # Empty robots responses can be legitimate. Never parse a truncated policy.
+                cap = 512_000 if robots else 3_000_000
+                request = req.Request(url, headers={"User-Agent": AGENT, "Accept-Encoding": "identity"})
+                with opener.open(request, timeout=8) as response:
+                    if response.status not in ((200, 204) if robots else (200,)):
+                        raise CivicIssue("IncompleteResponse")
+                    body = response.read(cap + 1)
+                    if len(body) > cap:
+                        raise CivicIssue("ResponseTooLarge")
+                    size = response.headers.get("Content-Length")
+                    if size and (not size.isdigit() or int(size) != len(body)):
+                        raise CivicIssue("IncompleteResponse")
+                    if re.search(
+                        rb"<title[^>]*>\s*(?:Access Denied|Just a moment|Attention Required|Forbidden|Sign In|Verify you are human)",
+                        body[:65536],
+                        re.I,
+                    ):
+                        raise CivicIssue("AccessChallenge")
+                    return body, url
             except HTTPError as e:
-                if e.code not in (301, 302, 307, 308) or not e.headers.get("Location"):
+                if e.code not in (301, 302, 303, 307, 308) or not e.headers.get("Location"):
                     raise
                 dest = up.urljoin(url, e.headers["Location"])
-                require(
-                    up.urlsplit(url).path.rstrip("/") == up.urlsplit(dest).path.rstrip("/"),
-                    "redirect path change",
-                )
+                try:
+                    safe_url(dest, domain)
+                except ValueError:
+                    if up.urlsplit(dest).netloc in (domain, "www." + domain):
+                        raise CivicIssue("UnsupportedRedirect") from None
+                    raise CivicIssue("OffsiteRedirect") from None
+                if robots:
+                    if up.urlsplit(dest).path != "/robots.txt":
+                        raise CivicIssue("RobotsRedirect")
+                elif not fetch.allowed(dest):
+                    if up.urlsplit(dest).netloc != host:
+                        raise CivicIssue("AliasRedirect")
+                    raise CivicIssue("RobotsDenied")
                 url = dest
-        raise ValueError("redirect loop")
+        raise CivicIssue("RedirectLoop")
 
+    fetch.allowed = lambda url: False
+    fetch.delay = 1.1
     return fetch
 
 
@@ -354,85 +415,175 @@ def references(content, base, allowed, hints):
 
 
 def survey(domain, previous, today, fetch=None):
-    fetch = fetch or civic_fetch(domain)
-    try:
-        origin = "https://www." + domain
-        robot = RobotFileParser()
-        try:
-            try:
-                txt, actual = fetch(origin + "/robots.txt")
-            except socket.gaierror:
-                # Some CISA entries have an apex only. Never retry a denied request on an alias.
-                origin = "https://" + domain
-                txt, actual = fetch(origin + "/robots.txt")
-            require(len(txt) < 512000 and b"<html" not in txt.lower(), "robots response")
-            origin = "https://" + up.urlsplit(actual).netloc
-            robot.parse(txt.decode(errors="replace").splitlines())
-        except HTTPError as e:
-            if e.code != 404:
-                raise
-            robot.parse([])
-        pace = robot.request_rate(AGENT)
-        delay = max(1.1, robot.crawl_delay(AGENT) or 0, pace.seconds / pace.requests if pace else 0)
-        if delay > 10:
-            return dict(previous, checked=today, next=today + 90, error="CrawlDelay")
+    from fnmatch import fnmatchcase
 
-        if delay > 1.1:
-            fetch.delay = delay + 0.1
+    from leadcheck import page_signals
+
+    fetch = fetch or civic_fetch(domain)
+    origin = "https://www." + domain
+    alias = "https://" + domain
+    issues = set()
+    stage = "robots"
+    wildcard_denials = {}
+
+    def policy(origin):
+        robots = RobotFileParser()
+        try:
+            txt, actual = fetch(origin + "/robots.txt")
+            safe_url(actual, domain)
+            if (
+                up.urlsplit(actual).path != "/robots.txt"
+                or len(txt) > 512000
+                or re.search(rb"<(?:!doctype|html|head|body)\b", txt, re.I)
+            ):
+                raise CivicIssue("InvalidRobots")
+            origin = "https://" + up.urlsplit(actual).netloc
+            robots.parse(txt.decode("utf-8-sig", errors="replace").splitlines())
+        except HTTPError as exc:
+            if exc.code != 404:
+                raise
+            # A canonical host can return a 404 after a robots redirect.
+            if exc.url:
+                actual = safe_url(exc.url, domain)
+                origin = "https://" + up.urlsplit(actual).netloc
+            robots.parse([])
+        # Python 3.12 interprets "*" and "$" literally in robots paths.
+        # Add a conservative veto for applicable wildcard exclusions.
+        entry = next((e for e in robots.entries if e.applies_to(AGENT)), robots.default_entry)
+        patterns = []
+        for rule in entry.rulelines if entry else ():
+            path = up.unquote(rule.path)
+            if not rule.allowance and ("*" in path or path.endswith("$")):
+                patterns.append((path[:-1] if path.endswith("$") else path + "*").replace("?", "[?]"))
+        wildcard_denials[robots] = patterns
+        pace = robots.request_rate(AGENT)
+        if pace and not pace.requests:
+            raise CivicIssue("CrawlDelay")
+        delay = max(1.1, robots.crawl_delay(AGENT) or 0, pace.seconds / pace.requests if pace else 0)
+        if delay > 20:
+            raise CivicIssue("CrawlDelay")
+        if hasattr(fetch, "delay"):
+            fetch.delay = max(fetch.delay, delay + 0.1 if delay > 1.1 else 1.1)
+        return origin, robots, delay
+
+    try:
+        try:
+            origin, robot, delay = policy(origin)
+        except OSError as exc:
+            # Only use the registered apex if the www connection could not
+            # be established. Never follow a denial or relax TLS verification.
+            if isinstance(exc, HTTPError) or issue(exc) not in (
+                "DNS",
+                "Certificate",
+                "TLS",
+                "ConnectionRefused",
+                "Timeout",
+            ):
+                raise
+            issues.add("WWW" + issue(exc))
+            origin, robot, delay = policy(alias)
+
+        def permitted(url):
+            path = up.unquote(up.urlsplit(url).path)
+            return robot.can_fetch(AGENT, url) and not any(
+                fnmatchcase(path, pattern) for pattern in wildcard_denials[robot]
+            )
 
         def allowed(url):
             try:
                 safe_url(url, domain)
-                return up.urlsplit(url).netloc == up.urlsplit(origin).netloc and robot.can_fetch(
-                    AGENT, url
-                )
+                return up.urlsplit(url).netloc == up.urlsplit(origin).netloc and permitted(url)
             except ValueError:
                 return False
 
-        declared = robot.site_maps() or [origin + "/sitemap.xml"]
+        if hasattr(fetch, "allowed"):
+            fetch.allowed = allowed
 
-        # Local-government CMS templates also publish root-relative sitemap paths.
-        # Resolve first, then enforce the same origin, path and robots rules.
+        # Resolve local and legacy HTTP references only as HTTPS, never fetch
+        # an insecure or third-party URL.
+        def normalize(item, base):
+            normalized = up.urljoin(base, item)
+            if normalized.startswith("http://"):
+                normalized = "https://" + normalized[7:]
+            return safe_url(normalized, domain)
+
         def local_links(items, base):
             for item in items:
                 try:
-                    normalized = up.urljoin(base, item)
+                    normalized = normalize(item, base)
                     if allowed(normalized):
                         yield normalized
                 except ValueError:
                     continue
 
-        todo = [
-            u
-            for u in local_links(declared, origin + "/")
-            if re.search(r"/[^/]*sitemap[^/]*(?:\.xml(?:\.gz)?|/)$", u, re.I)
-        ]
+        def declared_maps():
+            declared = robot.site_maps() or [origin + "/sitemap.xml"]
+            return [
+                u
+                for u in local_links(declared, origin + "/")
+                if re.search(r"/[^/]*sitemap[^/]*(?:\.xml(?:\.gz)?|/)$", u, re.I)
+            ][:16]
+
+        # A sitemap explicitly hosted on the other registered alias requires
+        # that host's own policy as well. Never switch after a denial.
+        todo = declared_maps()
+        if not todo and robot.site_maps() and allowed(origin + "/"):
+            for entry in robot.site_maps()[:16]:
+                try:
+                    target = normalize(entry, origin + "/")
+                except ValueError:
+                    continue
+                alternative = "https://" + up.urlsplit(target).netloc
+                if (
+                    alternative != origin
+                    and permitted(target)
+                    and re.search(r"/[^/]*sitemap[^/]*\.xml(?:\.gz)?$", target, re.I)
+                ):
+                    origin, robot, delay = policy(alternative)
+                    todo = [target] if allowed(target) else declared_maps()
+                    break
+
         hints = dict(previous.get("categories", {}))
-        if not todo:
-            raise ValueError("no permitted sitemap")
         index = previous.get("cursor", 0)
         links = set()
         scanned = 0
         partial = False
         checked_sitemap = False
-        while todo and scanned < 3:
+        stage = "sitemap"
+        # A slow host gets at most the index and one page at its requested pace.
+        page_budget = 2 if delay > 10 else 3
+        while todo and scanned < page_budget:
             url = todo.pop(0)
             try:
                 content, actual = fetch(url)
-                require(allowed(actual), "origin change")
+                if not allowed(actual):
+                    raise CivicIssue("AliasRedirect")
                 kind, urls = sitemap(content)
-                checked_sitemap = True
-            except (HTTPError, ValueError, ElementTree.ParseError) as e:
-                if isinstance(e, HTTPError) and e.code != 404:
+            except (HTTPError, ValueError, ElementTree.ParseError, gzip.BadGzipFile, EOFError) as exc:
+                if isinstance(exc, HTTPError) and exc.code != 404:
                     raise
-                # A missing sitemap is common. Check the agency's public home page once.
-                if scanned or not allowed(origin + "/"):
+                issues.add(issue(exc))
+                partial = True
+                if isinstance(exc, CivicIssue) and str(exc) in ("RobotsDenied", "AccessChallenge"):
                     raise
-                body, base = fetch(origin + "/")
-                require(allowed(base), "origin change")
-                _, found = references(body, base, allowed, hints)
-                links.update(found)
-                break
+                if (
+                    isinstance(exc, CivicIssue)
+                    and str(exc) == "AliasRedirect"
+                    and scanned == 0
+                    and allowed(origin + "/")
+                ):
+                    alternative = alias if origin != alias else "https://www." + domain
+                    stage = "robots"
+                    canonical, rules, wait = policy(alternative)
+                    if canonical == alternative:
+                        origin, robot, delay = canonical, rules, wait
+                        page_budget = 2 if delay > 10 else 3
+                        todo = declared_maps()
+                        stage = "sitemap"
+                        scanned += 1
+                        continue
+                scanned += 1
+                continue
             scanned += 1
             urls = list(local_links(urls, actual))
             if kind == "sitemapindex":
@@ -440,37 +591,75 @@ def survey(domain, previous, today, fetch=None):
                     {u for u in urls if re.search(r"\.xml(\.gz)?$", u, re.I)},
                     key=lambda u: (not re.search("page|police|transport|safety", u, re.I), u),
                 )
-                require(pages, "empty sitemap index")
+                if not pages:
+                    issues.add("NoLocalPartitions")
+                    break
                 index %= len(pages)
                 todo = pages[index:] + pages[:index]
-                partial = len(pages) > 3 - scanned
-                index = (index + 3 - scanned) % len(pages)
+                partial = partial or len(pages) > page_budget - scanned
+                index = (index + page_budget - scanned) % len(pages)
             else:
+                if not urls:
+                    issues.add("NoLocalLinks")
+                    continue
+                checked_sitemap = True
                 for u in urls:
-                    if (
-                        allowed(u)
-                        and (RED.search(up.unquote(u).replace("-", " ")) or BROADER.search(u))
-                        and rank(u) != "other"
-                    ):
+                    if (RED.search(up.unquote(u).replace("-", " ")) or BROADER.search(u)) and rank(
+                        u
+                    ) != "other":
                         links.add(u)
-        # Look for supporting PDF or map links from one high-confidence public page.
-        # Discovery never calls a third-party target or imports these into the warning set.
-        structured = {
-            u: kind for u, kind in previous.get("formats", {}).items() if u in previous.get("links", {})
-        }
+
+        if not checked_sitemap:
+            # A missing or unusable sitemap does not preclude checking a
+            # permitted public home page. Count this as a limited check.
+            if not allowed(origin + "/"):
+                raise CivicIssue("RobotsDenied")
+            if not scanned:
+                issues.add("NoLocalSitemap")
+            stage = "homepage"
+            try:
+                body, base = fetch(origin + "/")
+            except CivicIssue as exc:
+                if str(exc) != "AliasRedirect" or "AliasRedirect" in issues:
+                    raise
+                alternate = alias if origin != alias else "https://www." + domain
+                stage = "robots"
+                origin, robot, delay = policy(alternate)
+                if origin != alternate or not allowed(origin + "/"):
+                    raise CivicIssue("RobotsDenied")
+                stage = "homepage"
+                body, base = fetch(origin + "/")
+            if not allowed(base):
+                raise CivicIssue("AliasRedirect")
+            if not re.search(rb"<a\s", body, re.I) or re.search(
+                rb"<title[^>]*>\s*(?:Access Denied|Just a moment|Attention Required|Forbidden|Error|Not Found|404|Please Wait|Sign In)",
+                body,
+                re.I,
+            ):
+                raise CivicIssue("NoUsableHomepage")
+            _, found = references(body, base, allowed, hints)
+            links.update(found)
+            partial = True
+        # Check one promising page, storing only its structural signals.
+        structured = dict(previous.get("formats", {}))
+        signals = dict(previous.get("signals", {}))
         likely = sorted(
             u for u in links if hints.get(u, rank(u)) == "inventory" and not u.lower().endswith(".pdf")
         )
-        if likely:
+        if likely and delay <= 10:
             target = likely[(today // 14) % len(likely)]
             try:
                 body, base = fetch(target)
-                require(allowed(base), "origin change")
+                if not allowed(base):
+                    raise CivicIssue("AliasRedirect")
                 has_table, extra = references(body, base, allowed, hints)
+                signals[target] = page_signals(body)
                 structured[target] = "table" if has_table else "page"
                 links.update(extra)
-            except Exception:
+            except Exception as exc:
+                issues.add("Page" + issue(exc))
                 structured[target] = "unread"
+                signals.pop(target, None)
         # Index partitions rotate. Absence in one partition never means a closure.
         found = {u: t for u, t in previous.get("links", {}).items() if t >= today - 180}
         found.update({u: today for u in links})
@@ -478,20 +667,59 @@ def survey(domain, previous, today, fetch=None):
         return dict(
             checked=today,
             success=today,
-            next=today + (14 if partial or found else 90),
+            next=today
+            + (
+                90
+                if issues & {"Page401", "Page403", "Page429", "Page451", "PageAccessChallenge"}
+                else 14
+                if partial or found
+                else 90
+            ),
             links=found,
             cursor=index,
             method="sitemap" if checked_sitemap else "homepage",
+            issues=sorted(issues),
             categories={u: category for u, category in hints.items() if u in found},
             formats={u: kind for u, kind in structured.items() if u in found},
+            signals={u: value for u, value in signals.items() if u in found},
         )
     except Exception as exc:
+        error = issue(exc)
+        wait = 28
+        if error in (
+            "401",
+            "403",
+            "404",
+            "410",
+            "451",
+            "RobotsDenied",
+            "AccessChallenge",
+            "CrawlDelay",
+            "NonPublicAddress",
+        ):
+            wait = 90
+        elif error in ("Connection", "Timeout", "ConnectionRefused", "500", "502", "503", "504"):
+            wait = 7
         return dict(
             previous,
             checked=today,
-            next=today + (90 if getattr(exc, "code", None) in (403, 404, 410) else 28),
-            error=str(getattr(exc, "code", type(exc).__name__)),
+            next=today + wait,
+            error=error,
+            failedAt=stage,
+            issues=sorted(issues),
         )
+
+
+CIVIC_PARSER = 3
+
+
+def migration(check):
+    """One parser upgrade pass. Do not retry denials, delays or missing DNS."""
+    if check.get("parser", 1) >= CIVIC_PARSER:
+        return False
+    if "error" in check:
+        return check["error"] in ("ValueError", "URLError")
+    return bool(check.get("formats")) and not check.get("signals")
 
 
 def priority(directory, checks, sources, today, budget):
@@ -507,16 +735,13 @@ def priority(directory, checks, sources, today, budget):
         tier = 0 if st == "FL" and key in south else 1 if st == "FL" else 2 if (st, key) in known else 3
         return tier, checks.get(host, {}).get("checked", 0), digest((host + "gmo").encode())
 
-    def needs_parse(host):
-        # One migration for sites rejected by the earlier XML parser. Preserve
-        # all denial, crawl delay and network backoff windows.
-        record = checks.get(host, {})
-        return record.get("error") == "ValueError" and record.get("parser", 1) < 2
+    # Finish a bounded migration before rotating to new domains, so that the
+    # pre/post diagnostic counts describe the same government website cohort.
+    upgrade = [h for h in checks if h in directory and migration(checks[h])]
+    if upgrade:
+        return sorted(upgrade, key=score)[:budget]
 
-    due = sorted(
-        (h for h in directory if checks.get(h, {}).get("next", 0) <= today or needs_parse(h)),
-        key=lambda h: (not needs_parse(h), score(h)),
-    )
+    due = sorted((h for h in directory if checks.get(h, {}).get("next", 0) <= today), key=score)
     local = [h for h in due if score(h)[0] < 3]
     rest = [h for h in due if score(h)[0] == 3]
     return (local[: budget // 2] + rest + local[budget // 2 :])[:budget]
@@ -532,27 +757,39 @@ def discover(today, last, sources, budget=144, fetch=request):
         require(1000 < len(domains) < 45000, "unexpected registry")
         checks = {k: v for k, v in prior.get("checks", {}).items() if k in domains}
         selected = priority(domains, checks, sources, today, budget)
+        previous_errors = {host: v["error"] for host, v in checks.items() if v.get("error")}
         deadline = time.monotonic() + 300
 
         def check(host):
             if time.monotonic() < deadline:
-                return dict(survey(host, checks.get(host, {}), today), parser=2)
+                return dict(survey(host, checks.get(host, {}), today), parser=CIVIC_PARSER)
 
-        attempted = 0
+        scanned = set()
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
             for k, v in zip(selected, pool.map(check, selected)):
                 if v:
                     checks[k] = v
-                    attempted += 1
+                    scanned.add(k)
         out["civic"] = dict(
             checked=today,
             success=today,
             total=len(domains),
             checks=checks,
             owners={h: domains[h] for h, v in checks.items() if v.get("links")},
-            attempted=attempted,
+            attempted=len(scanned),
+            scanned=sorted(scanned),
+            previousErrors=previous_errors,
+            recovered=sorted(h for h in scanned & previous_errors.keys() if "error" not in checks[h]),
         )
     except Exception as exc:
-        out["civic"] = dict(prior, error=type(exc).__name__, checked=today, attempted=0)
+        out["civic"] = dict(
+            prior,
+            error=type(exc).__name__,
+            checked=today,
+            attempted=0,
+            scanned=[],
+            recovered=[],
+            previousErrors={},
+        )
         print("::warning::Retained civic search", type(exc).__name__)
     return out

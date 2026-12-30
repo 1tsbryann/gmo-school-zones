@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 import geography
+import leadcheck
 from discover import discover
 from join import crosswalks
 from redline import ROOT, day, digest, encode, inspect, require, validate
@@ -57,9 +58,7 @@ def guard(previous, candidate, today):
         )
         for i in old.keys() & new.keys():
             p, q = old[i], new[i]
-            require(
-                abs(p["lat"] - q["lat"]) + abs(p["lon"] - q["lon"]) < 0.003, "moved source identity"
-            )
+            require(abs(p["lat"] - q["lat"]) + abs(p["lon"] - q["lon"]) < 0.003, "moved source identity")
 
 
 def run(group, today, selected=None, refresh=False, prior=None):
@@ -210,6 +209,14 @@ def gather(previous, today, online, force=False):
             result[k].extend(current[k])
     last = previous.get("discovery", {})
     result["discovery"] = discover(today, last, result["sources"]) if online else last
+    if online:
+        result["discovery"]["screening"] = leadcheck.collect(
+            result["discovery"],
+            result["sources"],
+            last.get("screening", {}),
+            today,
+            records=result["records"],
+        )
     result["discovery"] = dict(
         result["discovery"], crosswalks=crosswalks(last.get("crosswalks", {}), today, online)
     )

@@ -823,7 +823,133 @@ def chicago(src):
         )
 
 
+def reviewed_mixed(src):
+    """A shared layer may contain several enforcement programs. No GIS row can approve itself."""
+    fact = json.loads((HERE / "manual.json").read_text())[src["id"]]
+    start, end = (dt.date.fromisoformat(src[k]) for k in ("pilotStart", "reviewThrough"))
+    need(
+        fact["operation"] == src["programEvidence"]
+        and start <= dt.date.fromisoformat(fact["reviewed"]) <= end
+        and fact["reviewThrough"] == end.isoformat(),
+        "pilot evidence changed",
+    )
+    meta = json.loads(get(src["url"] + "?f=json"))
+    need(
+        meta.get("name") == src["layerName"]
+        and meta.get("type") == "Feature Layer"
+        and meta.get("geometryType") == "esriGeometryPoint",
+        "unexpected mixed camera layer",
+    )
+    fields = [
+        "INTID",
+        "LOCATION",
+        "TRAVELDIRECTION",
+        "CAMERATYPE",
+        "STATUS",
+        "WORKINGORDER",
+        "INSTALLDATE",
+        "LASTUPDATE",
+    ]
+    need(set(fields) <= {r["name"] for r in meta["fields"]}, "mixed layer schema")
+    query = urllib.parse.urlencode(
+        dict(where="1=1", outFields=",".join(fields), outSR=4326, returnGeometry="true", f="json")
+    )
+    raw = get(src["url"] + "/query?" + query)
+    data = json.loads(raw)
+    need(
+        not data.get("exceededTransferLimit")
+        and 0 < len(data["features"]) < 1000
+        and data["geometryType"] == "esriGeometryPoint"
+        and data["spatialReference"]["wkid"] == 4326,
+        "incomplete or reprojected layer",
+    )
+    src["receipt"] = digest(raw)
+    src["inventoryRows"] = len(data["features"])
+    roads = get(src["context"], 40_000_000)
+    need(digest(roads) == src["streetSHA256"], "unreviewed road edition")
+    pairs = lookup(nodes(roads, src["county"]))
+    yield from mixed_rows(src, fact, data["features"], pairs, start, end)
+
+
+def mixed_rows(src, fact, features, pairs, start, end):
+    def arm(a, b, d):
+        return (*sorted((street(a), street(b))), d)
+
+    approved = {arm(*row): row for row in fact["rows"]}
+    need(len(approved) == len(fact["rows"]), "ambiguous review")
+    seen = set()
+    for f in features:
+        attrs = f["attributes"]
+        if attrs["CAMERATYPE"] != "Red Light":
+            continue
+        site = attrs["INTID"]
+        need(type(site) is int and site > 0, "invalid mixed camera identifier")
+        label = compact(attrs["LOCATION"])
+        bits = re.split(r"\s+(?:&|and)\s+", label)
+        angle = attrs["TRAVELDIRECTION"]
+        need(
+            len(bits) == 2 and angle in ("NB", "SB", "EB", "WB"),
+            "mixed direction or unknown street pair",
+        )
+        token = arm(*bits, angle)
+        need(token not in seen, "duplicate mixed movement")
+        seen.add(token)
+        if attrs["STATUS"] in ("Inactive", "Removed", "Retired", "Disabled"):
+            yield record(src, site, label, status="inactive")
+            continue
+        # This layer publishes null STATUS. WORKINGORDER is a display sequence,
+        # never proof of operation. Require separate dated city confirmation.
+        if (
+            attrs["STATUS"] is not None
+            or attrs["WORKINGORDER"] != 0
+            or token not in approved
+            or TODAY > end
+        ):
+            yield record(src, site, label, status="held", reason="needs renewed city corroboration")
+            continue
+        install = attrs["INSTALLDATE"]
+        if TODAY < start or (
+            install is not None
+            and dt.datetime.fromtimestamp(install / 1000, dt.timezone.utc).date() > TODAY
+        ):
+            yield record(src, site, label, status="planned")
+            continue
+        primary, cross, direction = approved[token]
+        names = tuple(fact["roads"].get(street(n), street(n)) for n in [primary, cross])
+        point = f.get("geometry") or {}
+        near = []
+        if point.get("x") is not None and point.get("y") is not None:
+            for x, y in pairs.get(names, ()):
+                distance = math.hypot(
+                    (point["x"] - x) * 111320 * math.cos(math.radians(y)), (point["y"] - y) * 111320
+                )
+                if distance <= 25:
+                    near.append((distance, x, y))
+        if not near or any(
+            math.hypot((x - u) * 111320 * math.cos(math.radians(y)), (y - v) * 111320) > 35
+            for _, x, y in near
+            for _, u, v in near
+        ):
+            yield record(
+                src, site, label, status="candidate", reason="no corroborating federal junction"
+            )
+            continue
+        _, x, y = min(near)
+        yield record(
+            src,
+            site,
+            primary + " @ " + cross,
+            y,
+            x,
+            heading(direction),
+            precision="intersection",
+            observed=fact["reviewed"],
+            activation=str(start),
+        )
+
+
 ADAPTERS = {
+    "nat-sj": reviewed_mixed,
     "nat-nyc": new_york,
     "nat-chicago": chicago,
     "nat-phila": phila,
@@ -852,7 +978,9 @@ def main():
         for k in out:
             out[k].extend(result[k])
     need(out["sources"], "unknown source")
-    args.out.write_text(json.dumps(out, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n")
+    args.out.write_text(
+        json.dumps(out, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n"
+    )
 
 
 if __name__ == "__main__":

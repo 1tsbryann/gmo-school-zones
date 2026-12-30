@@ -371,5 +371,30 @@
     "manual": "2026-12-30",
     "reviewNote": "Historical county inventory. Only manually corroborated police approaches at consistent Census nodes. Recent roster only partially retrieved.",
     "police": "https://www.princegeorgescountymd.gov/departments-offices/police/online-services/red-light-enforcement/red-light-camera-locations"
+  },
+  {
+    "id": "nat-sj",
+    "state": "CA",
+    "jurisdiction": "San José",
+    "url": "https://geo.sanjoseca.gov/server/rest/services/DOT/DOT_TrafficSignalsParkingOpsLayers/MapServer/26",
+    "bounds": [
+      37.14,
+      -122.1,
+      37.51,
+      -121.56
+    ],
+    "county": "06085",
+    "unit": "red-light approaches in a mixed enforcement layer",
+    "interval": 3,
+    "reviewThrough": "2027-01-08",
+    "pilotStart": "2026-01-09",
+    "layerName": "Speed Safety Cameras",
+    "terms": "https://www.census.gov/programs-surveys/geography/guidance/tiger-data-products-guide.html",
+    "context": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_06085_edges.zip",
+    "streetSHA256": "1a2d7a559698a993a891266a0d21ebb6ae38a7c8c8870ea97b2e6bf77fc80c92",
+    "license": "City of San José DOT public installation facts independently reviewed against the city launch and operational notices. Location references from U.S. Census Bureau TIGER/Line 2026. No GIS geometry or map assets redistributed. No endorsement or express license for city materials.",
+    "shortLicense": "San José DOT public facts. US Census TIGER/Line 2026 reference points.",
+    "programEvidence": "https://www.sanjoseca.gov/Home/Components/News/News/7195/5104",
+    "mapOrigin": "https://www.arcgis.com/home/item.html?id=ef31ac38ad414a2091922bb95993faa4"
   }
 ]
