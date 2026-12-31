@@ -93,7 +93,7 @@ MD,Prince George's County,gis-pg,dated snapshot,2026-12-30,,,,2027-03-30,0,40,ht
 MD,Prince George's County,nat-pg,dated snapshot,2026-12-30,2026-12-30,2027-01-29,,2027-02-28,0,18,https://data.princegeorgescountymd.gov/d/3a3p-zwvz,,
 MD,Rockville,nat-rockville,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,8,https://www.rockvillemd.gov/services/pay-a-red-light-camera-citation/,,
 MD,Takoma Park,gis-takoma,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,7,https://takomaparkmd.gov/1999/Red-Light-Camera-Enforcement-Program,,
-NY,New York City,nat-nyc,inventory parser,2026-12-30,2026-12-30,2026-12-31,,2027-01-02,638,638,https://data.cityofnewyork.us/d/pvqr-7yc4,2026-10-08,2026-12-15
+NY,New York City,nat-nyc,inventory parser,2026-12-30,2026-12-31,2027-01-01,,2027-01-02,638,638,https://data.cityofnewyork.us/d/pvqr-7yc4,2026-10-08,2026-12-15
 NY,White Plains,gis-white,inventory parser,2026-12-30,2026-12-30,2027-01-13,,2027-03-30,0,13,https://cityofwhiteplains.com/1065/Photo-Enforced-Traffic-Laws,,
 NY,Yonkers,gis-yonkers,dated snapshot,2026-12-30,,,,2027-03-30,0,30,https://www.yonkersny.gov/489/Red-Light-Cameras---How-It-Works-Locatio,,
 OR,Medford,nat-medford,inventory parser,2026-12-30,2026-12-30,2027-01-06,,2027-03-30,0,5,https://services.arcgis.com/ogdeCdziRfIzuoFs/arcgis/rest/services/Red_Light_Speed_Camera/FeatureServer/0,,
