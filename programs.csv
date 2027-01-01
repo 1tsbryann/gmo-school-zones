@@ -8,7 +8,9 @@ CA,San José,mapped,4,0,nat-sj
 CO,Boulder,mapped,10,0,nat-boulder
 CO,Denver,mapped,1,0,city-denver
 CO,Fort Collins,mapped,4,0,city-fc
+CT,City of Middletown,unverified web lead,0,1,
 CT,New Haven,mapped,5,0,city-nh
+CT,Town of Winchester,unverified web lead,0,2,
 DC,Washington,mapped,50,0,nat-dc
 DE,Delaware DOT,mapped,59,0,nat-de
 FL,Aventura,mapped,7,0,fl-av fl-state-aventura

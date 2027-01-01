@@ -251,6 +251,9 @@ arcgis,mixed,Feature Service,,,https://www.arcgis.com/home/item.html?id=fc8daba9
 arcgis,report,Web Map,,,https://www.arcgis.com/home/item.html?id=ff56f80944b446b687d80a70f16e85ba,2026-12-30,new or modified,"check authority, type, operating status, rights and geometry"
 government,mixed,link,AZ,City Of Mesa,https://www.mesaaz.gov/Public-Safety/Mesa-Police/About-Mesa-Police/Photo-Safety-Program,2026-12-30,found,known URL
 government,mixed,link,CA,City of Culver City,https://www.culvercitypd.gov/Bureau-Information/Patrol-Bureau/Photo-Enforcement,2026-12-30,found,known URL
+government,mixed,link,CT,City of Middletown,https://www.middletownct.gov/1456/Automated-Traffic-Enforcement-Safety-Dev,2027-01-01,found,"check authority, type, operating status, rights and geometry"
+government,mixed,link,CT,Town of Winchester,https://winchesterct.gov/articles/public-hearing---automated-traffic-enforcement-safety-devices-atesd-on-december-18th-at-6-00-pm,2027-01-01,found,"check authority, type, operating status, rights and geometry"
+government,mixed,link,CT,Town of Winchester,https://winchesterct.gov/articles/traffic-notice-automated-speed-enforcement-on-route-8,2027-01-01,found,"check authority, type, operating status, rights and geometry"
 government,mixed,link,LA,City of New Orleans,https://nola.gov/find-safety-camera-locations/,2026-12-30,found,"check authority, type, operating status, rights and geometry"
 government,report,link,LA,City of New Orleans,https://nola.gov/next/directory/services/tickets/camera-safety-tickets/pay-a-camera-safety-ticket/,2026-12-30,found,"check authority, type, operating status, rights and geometry"
 government,mixed,link,LA,City of New Orleans,https://nola.gov/next/public-works/topics/traffic-camera-safety-program/,2026-12-30,found,"check authority, type, operating status, rights and geometry"
